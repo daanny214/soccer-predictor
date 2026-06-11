@@ -1,3 +1,175 @@
+import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarDays,
+  FlaskConical,
+  LineChart,
+  ShieldAlert,
+  Trophy,
+} from "lucide-react";
+import { cupRace, data, nextMatchday } from "@/lib/data";
+import { fmtDate, pct1, slugify } from "@/lib/format";
+import { FixtureCard } from "@/components/FixtureCard";
+import { TeamBadge } from "@/components/TeamBadge";
+
 export default function Home() {
-  return <div className="py-16" />; // placeholder — home page lands in the next commit
+  const race = cupRace.slice(0, 10);
+  const maxCup = race[0].win_cup;
+  const matchday = nextMatchday();
+  const holdout = data.backtest.holdout;
+
+  return (
+    <div>
+      {/* hero */}
+      <section className="pitchlines -mx-4 border-b border-line px-4 py-16 sm:-mx-6 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="label mb-4">
+            FIFA World Cup 2026 · 48 teams · 104 matches
+          </p>
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+            Honest probabilities for{" "}
+            <span className="text-pitch">every match</span> of the World Cup.
+          </h1>
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-mut">
+            No sure odds. No guaranteed tips. Just calibrated forecasts from{" "}
+            <span className="num text-ink">
+              {data.tournament.simulations.toLocaleString()}
+            </span>{" "}
+            tournament simulations on 150 years of match data — with the
+            model&apos;s full track record published for anyone to check.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/forecast"
+              className="inline-flex items-center gap-2 rounded-lg bg-pitch px-4 py-2.5 text-[14px] font-bold text-[#04130c] transition-opacity hover:opacity-90"
+            >
+              Tournament forecast
+              <ArrowRight size={16} strokeWidth={2.5} />
+            </Link>
+            <Link
+              href="/track-record"
+              className="inline-flex items-center gap-2 rounded-lg border border-line2 px-4 py-2.5 text-[14px] font-semibold text-mut transition-colors hover:bg-panel2 hover:text-ink"
+            >
+              <LineChart size={16} />
+              See the track record
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* title race */}
+      <section className="py-14">
+        <div className="mb-6 flex items-end justify-between">
+          <div>
+            <p className="label mb-1.5">The title race</p>
+            <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
+              <Trophy size={22} className="text-gold" />
+              Who lifts the cup?
+            </h2>
+          </div>
+          <Link
+            href="/forecast"
+            className="flex items-center gap-1 text-[13px] font-semibold text-mut hover:text-ink"
+          >
+            All 48 teams <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <ol className="overflow-hidden rounded-xl border border-line bg-panel">
+          {race.map((t, i) => (
+            <li key={t.team} className={i > 0 ? "border-t border-line" : ""}>
+              <Link
+                href={`/team/${slugify(t.team)}`}
+                className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-panel2"
+              >
+                <span className="num w-5 text-right text-[13px] text-dim">
+                  {i + 1}
+                </span>
+                <TeamBadge team={t.team} size="sm" />
+                <span className="w-40 shrink-0 truncate text-[14px] font-semibold sm:w-56">
+                  {t.team}
+                </span>
+                <span className="h-[10px] flex-1 overflow-hidden rounded-full bg-panel2">
+                  <span
+                    className="block h-full rounded-full bg-gradient-to-r from-gold/70 to-gold"
+                    style={{ width: `${(t.win_cup / maxCup) * 100}%` }}
+                  />
+                </span>
+                <span className="num w-14 text-right text-[13px] font-semibold">
+                  {pct1(t.win_cup)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* next match day */}
+      <section className="py-4">
+        <div className="mb-6 flex items-end justify-between">
+          <div>
+            <p className="label mb-1.5">Match day</p>
+            <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
+              <CalendarDays size={22} className="text-pitch" />
+              {fmtDate(matchday.date)}
+            </h2>
+          </div>
+          <Link
+            href="/fixtures"
+            className="flex items-center gap-1 text-[13px] font-semibold text-mut hover:text-ink"
+          >
+            All fixtures <ArrowRight size={14} />
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {matchday.fixtures.map((f) => (
+            <FixtureCard key={f.id} fixture={f} />
+          ))}
+        </div>
+      </section>
+
+      {/* trust strip */}
+      <section className="grid gap-4 py-14 md:grid-cols-3">
+        <Link
+          href="/track-record"
+          className="group rounded-xl border border-line bg-panel p-5 transition-colors hover:border-line2"
+        >
+          <LineChart size={18} className="mb-3 text-pitch" />
+          <h3 className="mb-1.5 text-[15px] font-bold">Proven calibration</h3>
+          <p className="text-[13px] leading-relaxed text-mut">
+            Validated on{" "}
+            <span className="num text-ink">
+              {holdout.n_matches.toLocaleString()}
+            </span>{" "}
+            internationals out-of-sample. When we say 65%, it happens about
+            65% of the time — see the curve.
+          </p>
+        </Link>
+        <Link
+          href="/how-it-works"
+          className="group rounded-xl border border-line bg-panel p-5 transition-colors hover:border-line2"
+        >
+          <FlaskConical size={18} className="mb-3 text-away" />
+          <h3 className="mb-1.5 text-[15px] font-bold">Open method</h3>
+          <p className="text-[13px] leading-relaxed text-mut">
+            Elo ratings, a Poisson goals model and a simulated bracket — the
+            whole approach explained in plain English, nothing hidden.
+          </p>
+        </Link>
+        <Link
+          href="/responsible"
+          className="group rounded-xl border border-line bg-panel p-5 transition-colors hover:border-line2"
+        >
+          <ShieldAlert size={18} className="mb-3 text-gold" />
+          <h3 className="mb-1.5 text-[15px] font-bold">
+            Estimates, not guarantees
+          </h3>
+          <p className="text-[13px] leading-relaxed text-mut">
+            Probabilities are not promises. A 75% favourite still loses one
+            match in four. 18+, play responsibly.
+          </p>
+        </Link>
+      </section>
+    </div>
+  );
 }
