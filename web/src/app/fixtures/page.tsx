@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CalendarDays, ChevronRight } from "lucide-react";
+import { fixturesByDate } from "@/lib/data";
+import { fmtDate, pct } from "@/lib/format";
+import { TeamBadge } from "@/components/TeamBadge";
+import { ProbBar } from "@/components/ProbBar";
+
+export const metadata: Metadata = {
+  title: "Fixtures & predictions",
+  description:
+    "Every 2026 World Cup group fixture with modelled win, draw and loss probabilities.",
+};
+
+export default function FixturesPage() {
+  const days = fixturesByDate();
+  return (
+    <div className="py-12">
+      <p className="label mb-1.5">Group stage · all 72 fixtures</p>
+      <h1 className="mb-2 text-3xl font-extrabold tracking-tight">
+        Fixtures &amp; predictions
+      </h1>
+      <p className="mb-10 max-w-xl text-[14px] text-mut">
+        Modelled probabilities for every group match. Bars show home win,
+        draw and away win chances. Tap a fixture for goals markets,
+        scorelines and the reasoning.
+      </p>
+
+      <div className="space-y-10">
+        {days.map(({ date, fixtures }) => (
+          <section key={date}>
+            <h2 className="mb-3 flex items-center gap-2 text-[14px] font-bold text-mut">
+              <CalendarDays size={15} className="text-pitch" />
+              {fmtDate(date)}
+            </h2>
+            <ol className="overflow-hidden rounded-xl border border-line bg-panel">
+              {fixtures.map((f, i) => (
+                <li key={f.id} className={i > 0 ? "border-t border-line" : ""}>
+                  <Link
+                    href={`/match/${f.id}`}
+                    className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3.5 transition-colors hover:bg-panel2 sm:grid-cols-[6rem_1fr_minmax(8rem,12rem)_1fr_auto]"
+                  >
+                    <span className="label hidden sm:block">
+                      Group {f.group}
+                    </span>
+
+                    <span className="flex min-w-0 items-center gap-2 sm:justify-end">
+                      <span className="order-2 truncate text-[14px] font-semibold sm:order-1">
+                        {f.home}
+                      </span>
+                      <span className="order-1 sm:order-2">
+                        <TeamBadge team={f.home} size="sm" host={!f.neutral} />
+                      </span>
+                    </span>
+
+                    <span className="col-span-2 row-start-2 sm:col-span-1 sm:row-start-auto">
+                      {f.result ? (
+                        <span className="num block text-center text-[14px] font-bold">
+                          {f.result.home_score}–{f.result.away_score}
+                        </span>
+                      ) : (
+                        <ProbBar probs={f.probs} />
+                      )}
+                    </span>
+
+                    <span className="flex min-w-0 items-center justify-end gap-2 sm:justify-start">
+                      <TeamBadge team={f.away} size="sm" />
+                      <span className="truncate text-[14px] font-semibold">
+                        {f.away}
+                      </span>
+                    </span>
+
+                    <span className="num hidden items-center gap-2 text-[11.5px] text-dim sm:flex">
+                      {pct(f.probs.home)} / {pct(f.probs.draw)} /{" "}
+                      {pct(f.probs.away)}
+                      <ChevronRight size={14} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
