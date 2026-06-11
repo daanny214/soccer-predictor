@@ -35,6 +35,7 @@ jobs:
 
       - name: Download latest results
         run: |
+          mkdir -p engine/data
           curl -sSfL --retry 3 \
             -o engine/data/results.csv \
             https://raw.githubusercontent.com/martj42/international_results/master/results.csv
