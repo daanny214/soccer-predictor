@@ -12,7 +12,7 @@ export function FormDots({ form }: { form: string[] }) {
       {form.map((r, i) => (
         <span
           key={i}
-          className={`num inline-flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border text-[10px] font-semibold ${STYLES[r] ?? STYLES.D}`}
+          className={`num inline-flex h-4.5 w-4.5 items-center justify-center rounded-[5px] border text-[10px] font-semibold ${STYLES[r] ?? STYLES.D}`}
         >
           {r}
         </span>

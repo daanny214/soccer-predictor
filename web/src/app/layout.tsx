@@ -31,7 +31,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${archivo.variable} ${plexMono.variable}`}>
-      <body className="font-sans antialiased">
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla)
+          inject attributes into <body> before React hydrates */}
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <Nav />
         <main className="mx-auto max-w-6xl px-4 sm:px-6">{children}</main>
         <Footer

@@ -159,7 +159,7 @@ export default async function MatchPage({
                   {label}
                 </dt>
                 <dd className="flex flex-1 items-center gap-3">
-                  <span className="h-[8px] flex-1 overflow-hidden rounded-full bg-panel2">
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-panel2">
                     <span
                       className="block h-full rounded-full bg-away"
                       style={{ width: `${p * 100}%` }}
@@ -185,7 +185,7 @@ export default async function MatchPage({
                 <span className="num w-12 shrink-0 text-[14px] font-bold">
                   {s.score}
                 </span>
-                <span className="h-[8px] flex-1 overflow-hidden rounded-full bg-panel2">
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-panel2">
                   <span
                     className="block h-full rounded-full bg-gold/80"
                     style={{ width: `${(s.p / maxScoreP) * 100}%` }}

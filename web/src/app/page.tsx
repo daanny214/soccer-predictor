@@ -89,9 +89,9 @@ export default function Home() {
                 <span className="w-40 shrink-0 truncate text-[14px] font-semibold sm:w-56">
                   {t.team}
                 </span>
-                <span className="h-[10px] flex-1 overflow-hidden rounded-full bg-panel2">
+                <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-panel2">
                   <span
-                    className="block h-full rounded-full bg-gradient-to-r from-gold/70 to-gold"
+                    className="block h-full rounded-full bg-linear-to-r from-gold/70 to-gold"
                     style={{ width: `${(t.win_cup / maxCup) * 100}%` }}
                   />
                 </span>

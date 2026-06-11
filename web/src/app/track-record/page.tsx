@@ -98,7 +98,7 @@ export default function TrackRecordPage() {
                   {b.label}
                 </dt>
                 <dd className="flex flex-1 items-center gap-3">
-                  <span className="h-[8px] flex-1 overflow-hidden rounded-full bg-panel2">
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-panel2">
                     <span
                       className={`block h-full rounded-full ${b.cls}`}
                       style={{ width: `${(b.brier / maxBrier) * 100}%` }}

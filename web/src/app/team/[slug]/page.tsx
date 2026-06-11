@@ -100,7 +100,7 @@ export default async function TeamPage({
                   {label}
                 </dt>
                 <dd className="flex flex-1 items-center gap-3">
-                  <span className="h-[9px] flex-1 overflow-hidden rounded-full bg-panel2">
+                  <span className="h-2.25 flex-1 overflow-hidden rounded-full bg-panel2">
                     <span
                       className={`block h-full rounded-full ${
                         key === "win_cup" ? "bg-gold" : "bg-pitch"
