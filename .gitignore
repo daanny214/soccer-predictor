@@ -1,0 +1,13 @@
+# python
+engine/.venv/
+__pycache__/
+.pytest_cache/
+
+# data: downloaded fresh by the refresh workflow / locally via curl
+engine/data/results.csv
+
+# frontend (phase 3)
+node_modules/
+.next/
+
+.DS_Store

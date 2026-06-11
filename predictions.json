@@ -1,0 +1,4700 @@
+{
+  "generated_at": "2026-06-11T22:42:24Z",
+  "model_version": "elo-dc-1.0",
+  "ratings": [
+    {
+      "team": "Spain",
+      "group": "H",
+      "elo": 2211,
+      "rank": 1,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "Argentina",
+      "group": "J",
+      "elo": 2189,
+      "rank": 2,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "France",
+      "group": "I",
+      "elo": 2122,
+      "rank": 3,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "England",
+      "group": "L",
+      "elo": 2087,
+      "rank": 4,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "team": "Brazil",
+      "group": "C",
+      "elo": 2068,
+      "rank": 5,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "team": "Colombia",
+      "group": "K",
+      "elo": 2063,
+      "rank": 6,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "team": "Portugal",
+      "group": "K",
+      "elo": 2031,
+      "rank": 7,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "team": "Ecuador",
+      "group": "E",
+      "elo": 2026,
+      "rank": 8,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "team": "Netherlands",
+      "group": "F",
+      "elo": 2012,
+      "rank": 9,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "Germany",
+      "group": "E",
+      "elo": 2007,
+      "rank": 10,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "Japan",
+      "group": "F",
+      "elo": 1993,
+      "rank": 11,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "Morocco",
+      "group": "C",
+      "elo": 1984,
+      "rank": 12,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "Mexico",
+      "group": "A",
+      "elo": 1976,
+      "rank": 13,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "team": "Uruguay",
+      "group": "H",
+      "elo": 1974,
+      "rank": 14,
+      "form": [
+        "D",
+        "D",
+        "L",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "team": "Belgium",
+      "group": "G",
+      "elo": 1972,
+      "rank": 15,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "Croatia",
+      "group": "L",
+      "elo": 1964,
+      "rank": 16,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "Turkey",
+      "group": "D",
+      "elo": 1963,
+      "rank": 17,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "Switzerland",
+      "group": "B",
+      "elo": 1961,
+      "rank": 18,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "team": "Norway",
+      "group": "I",
+      "elo": 1957,
+      "rank": 19,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "team": "Paraguay",
+      "group": "D",
+      "elo": 1918,
+      "rank": 20,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "team": "Senegal",
+      "group": "I",
+      "elo": 1914,
+      "rank": 21,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "team": "Australia",
+      "group": "D",
+      "elo": 1902,
+      "rank": 22,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "team": "Iran",
+      "group": "G",
+      "elo": 1898,
+      "rank": 23,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "team": "Canada",
+      "group": "B",
+      "elo": 1895,
+      "rank": 24,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "team": "Austria",
+      "group": "J",
+      "elo": 1894,
+      "rank": 25,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "team": "Algeria",
+      "group": "J",
+      "elo": 1884,
+      "rank": 26,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "team": "South Korea",
+      "group": "A",
+      "elo": 1881,
+      "rank": 27,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "team": "Panama",
+      "group": "L",
+      "elo": 1848,
+      "rank": 28,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "Scotland",
+      "group": "C",
+      "elo": 1834,
+      "rank": 29,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "team": "United States",
+      "group": "D",
+      "elo": 1825,
+      "rank": 30,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "team": "Uzbekistan",
+      "group": "K",
+      "elo": 1821,
+      "rank": 31,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "Ivory Coast",
+      "group": "E",
+      "elo": 1814,
+      "rank": 32,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "team": "Egypt",
+      "group": "G",
+      "elo": 1810,
+      "rank": 33,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "Czech Republic",
+      "group": "A",
+      "elo": 1796,
+      "rank": 34,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "team": "Jordan",
+      "group": "J",
+      "elo": 1775,
+      "rank": 35,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "team": "Sweden",
+      "group": "F",
+      "elo": 1765,
+      "rank": 36,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "DR Congo",
+      "group": "K",
+      "elo": 1763,
+      "rank": 37,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "team": "Tunisia",
+      "group": "F",
+      "elo": 1738,
+      "rank": 38,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "Iraq",
+      "group": "I",
+      "elo": 1738,
+      "rank": 39,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "team": "New Zealand",
+      "group": "G",
+      "elo": 1732,
+      "rank": 40,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "team": "Haiti",
+      "group": "C",
+      "elo": 1697,
+      "rank": 41,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "team": "Saudi Arabia",
+      "group": "H",
+      "elo": 1691,
+      "rank": 42,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "team": "South Africa",
+      "group": "A",
+      "elo": 1662,
+      "rank": 43,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "team": "Cape Verde",
+      "group": "H",
+      "elo": 1653,
+      "rank": 44,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "group": "B",
+      "elo": 1649,
+      "rank": 45,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "team": "Ghana",
+      "group": "L",
+      "elo": 1624,
+      "rank": 46,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "team": "Curaçao",
+      "group": "E",
+      "elo": 1601,
+      "rank": 47,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "team": "Qatar",
+      "group": "B",
+      "elo": 1566,
+      "rank": 48,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "D",
+        "L"
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "M01",
+      "stage": "group",
+      "group": "A",
+      "date": "2026-06-11T00:00:00Z",
+      "venue": "Mexico City",
+      "neutral": false,
+      "home": "Mexico",
+      "away": "South Africa",
+      "probs": {
+        "home": 0.8089,
+        "draw": 0.1364,
+        "away": 0.0547
+      },
+      "goals": {
+        "over25": 0.6113,
+        "under25": 0.3887,
+        "btts": 0.3981
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1439
+        },
+        {
+          "score": "3-0",
+          "p": 0.1248
+        },
+        {
+          "score": "1-0",
+          "p": 0.1075
+        },
+        {
+          "score": "4-0",
+          "p": 0.0812
+        },
+        {
+          "score": "2-1",
+          "p": 0.08
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Mexico rated 414 Elo points above South Africa; home advantage."
+    },
+    {
+      "id": "M02",
+      "stage": "group",
+      "group": "A",
+      "date": "2026-06-11T00:00:00Z",
+      "venue": "Zapopan",
+      "neutral": true,
+      "home": "South Korea",
+      "away": "Czech Republic",
+      "probs": {
+        "home": 0.4505,
+        "draw": 0.2809,
+        "away": 0.2686
+      },
+      "goals": {
+        "over25": 0.4397,
+        "under25": 0.5603,
+        "btts": 0.4915
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1331
+        },
+        {
+          "score": "1-0",
+          "p": 0.1168
+        },
+        {
+          "score": "0-0",
+          "p": 0.0939
+        },
+        {
+          "score": "2-1",
+          "p": 0.0892
+        },
+        {
+          "score": "2-0",
+          "p": 0.0867
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "South Korea rated 84 Elo points above Czech Republic; neutral venue."
+    },
+    {
+      "id": "M03",
+      "stage": "group",
+      "group": "B",
+      "date": "2026-06-12T00:00:00Z",
+      "venue": "Toronto",
+      "neutral": false,
+      "home": "Canada",
+      "away": "Bosnia and Herzegovina",
+      "probs": {
+        "home": 0.7453,
+        "draw": 0.1727,
+        "away": 0.0821
+      },
+      "goals": {
+        "over25": 0.5592,
+        "under25": 0.4408,
+        "btts": 0.4249
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1411
+        },
+        {
+          "score": "1-0",
+          "p": 0.1193
+        },
+        {
+          "score": "3-0",
+          "p": 0.1078
+        },
+        {
+          "score": "2-1",
+          "p": 0.0892
+        },
+        {
+          "score": "1-1",
+          "p": 0.0818
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Canada rated 345 Elo points above Bosnia and Herzegovina; home advantage."
+    },
+    {
+      "id": "M04",
+      "stage": "group",
+      "group": "D",
+      "date": "2026-06-12T00:00:00Z",
+      "venue": "Inglewood",
+      "neutral": false,
+      "home": "United States",
+      "away": "Paraguay",
+      "probs": {
+        "home": 0.3638,
+        "draw": 0.2893,
+        "away": 0.3469
+      },
+      "goals": {
+        "over25": 0.432,
+        "under25": 0.568,
+        "btts": 0.4962
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1371
+        },
+        {
+          "score": "1-0",
+          "p": 0.1034
+        },
+        {
+          "score": "0-1",
+          "p": 0.1003
+        },
+        {
+          "score": "0-0",
+          "p": 0.0967
+        },
+        {
+          "score": "2-1",
+          "p": 0.0796
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "United States and Paraguay rated nearly even on Elo; home advantage."
+    },
+    {
+      "id": "M05",
+      "stage": "group",
+      "group": "B",
+      "date": "2026-06-13T00:00:00Z",
+      "venue": "Santa Clara",
+      "neutral": true,
+      "home": "Qatar",
+      "away": "Switzerland",
+      "probs": {
+        "home": 0.0615,
+        "draw": 0.1464,
+        "away": 0.792
+      },
+      "goals": {
+        "over25": 0.5961,
+        "under25": 0.4039,
+        "btts": 0.4059
+      },
+      "scorelines": [
+        {
+          "score": "0-2",
+          "p": 0.1438
+        },
+        {
+          "score": "0-3",
+          "p": 0.1204
+        },
+        {
+          "score": "0-1",
+          "p": 0.1112
+        },
+        {
+          "score": "1-2",
+          "p": 0.0829
+        },
+        {
+          "score": "0-4",
+          "p": 0.0756
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Switzerland rated 395 Elo points above Qatar; neutral venue."
+    },
+    {
+      "id": "M06",
+      "stage": "group",
+      "group": "C",
+      "date": "2026-06-13T00:00:00Z",
+      "venue": "East Rutherford",
+      "neutral": true,
+      "home": "Brazil",
+      "away": "Morocco",
+      "probs": {
+        "home": 0.4495,
+        "draw": 0.2811,
+        "away": 0.2694
+      },
+      "goals": {
+        "over25": 0.4395,
+        "under25": 0.5605,
+        "btts": 0.4916
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1331
+        },
+        {
+          "score": "1-0",
+          "p": 0.1167
+        },
+        {
+          "score": "0-0",
+          "p": 0.094
+        },
+        {
+          "score": "2-1",
+          "p": 0.0891
+        },
+        {
+          "score": "2-0",
+          "p": 0.0865
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Brazil rated 83 Elo points above Morocco; neutral venue."
+    },
+    {
+      "id": "M07",
+      "stage": "group",
+      "group": "C",
+      "date": "2026-06-13T00:00:00Z",
+      "venue": "Foxborough",
+      "neutral": true,
+      "home": "Haiti",
+      "away": "Scotland",
+      "probs": {
+        "home": 0.221,
+        "draw": 0.2677,
+        "away": 0.5113
+      },
+      "goals": {
+        "over25": 0.4521,
+        "under25": 0.5479,
+        "btts": 0.4842
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1268
+        },
+        {
+          "score": "0-1",
+          "p": 0.1232
+        },
+        {
+          "score": "0-2",
+          "p": 0.1003
+        },
+        {
+          "score": "1-2",
+          "p": 0.0936
+        },
+        {
+          "score": "0-0",
+          "p": 0.0895
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Scotland rated 136 Elo points above Haiti; neutral venue."
+    },
+    {
+      "id": "M08",
+      "stage": "group",
+      "group": "D",
+      "date": "2026-06-13T00:00:00Z",
+      "venue": "Vancouver",
+      "neutral": true,
+      "home": "Australia",
+      "away": "Turkey",
+      "probs": {
+        "home": 0.2912,
+        "draw": 0.2849,
+        "away": 0.4239
+      },
+      "goals": {
+        "over25": 0.436,
+        "under25": 0.564,
+        "btts": 0.4937
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.135
+        },
+        {
+          "score": "0-1",
+          "p": 0.1132
+        },
+        {
+          "score": "0-0",
+          "p": 0.0952
+        },
+        {
+          "score": "1-0",
+          "p": 0.0888
+        },
+        {
+          "score": "1-2",
+          "p": 0.0866
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Turkey rated 61 Elo points above Australia; neutral venue."
+    },
+    {
+      "id": "M09",
+      "stage": "group",
+      "group": "E",
+      "date": "2026-06-14T00:00:00Z",
+      "venue": "Houston",
+      "neutral": true,
+      "home": "Germany",
+      "away": "Curaçao",
+      "probs": {
+        "home": 0.8023,
+        "draw": 0.1404,
+        "away": 0.0573
+      },
+      "goals": {
+        "over25": 0.6052,
+        "under25": 0.3948,
+        "btts": 0.4012
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1439
+        },
+        {
+          "score": "3-0",
+          "p": 0.1231
+        },
+        {
+          "score": "1-0",
+          "p": 0.109
+        },
+        {
+          "score": "2-1",
+          "p": 0.0812
+        },
+        {
+          "score": "4-0",
+          "p": 0.0789
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Germany rated 406 Elo points above Curaçao; neutral venue."
+    },
+    {
+      "id": "M10",
+      "stage": "group",
+      "group": "E",
+      "date": "2026-06-14T00:00:00Z",
+      "venue": "Philadelphia",
+      "neutral": true,
+      "home": "Ivory Coast",
+      "away": "Ecuador",
+      "probs": {
+        "home": 0.1607,
+        "draw": 0.2393,
+        "away": 0.6
+      },
+      "goals": {
+        "over25": 0.4806,
+        "under25": 0.5194,
+        "btts": 0.4677
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1277
+        },
+        {
+          "score": "0-2",
+          "p": 0.1189
+        },
+        {
+          "score": "1-1",
+          "p": 0.1133
+        },
+        {
+          "score": "1-2",
+          "p": 0.0963
+        },
+        {
+          "score": "0-0",
+          "p": 0.08
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Ecuador rated 212 Elo points above Ivory Coast; neutral venue."
+    },
+    {
+      "id": "M11",
+      "stage": "group",
+      "group": "F",
+      "date": "2026-06-14T00:00:00Z",
+      "venue": "Arlington",
+      "neutral": true,
+      "home": "Netherlands",
+      "away": "Japan",
+      "probs": {
+        "home": 0.3768,
+        "draw": 0.2889,
+        "away": 0.3343
+      },
+      "goals": {
+        "over25": 0.4323,
+        "under25": 0.5677,
+        "btts": 0.496
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1369
+        },
+        {
+          "score": "1-0",
+          "p": 0.1057
+        },
+        {
+          "score": "0-1",
+          "p": 0.0978
+        },
+        {
+          "score": "0-0",
+          "p": 0.0966
+        },
+        {
+          "score": "2-1",
+          "p": 0.0813
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Netherlands and Japan rated nearly even on Elo; neutral venue."
+    },
+    {
+      "id": "M12",
+      "stage": "group",
+      "group": "F",
+      "date": "2026-06-14T00:00:00Z",
+      "venue": "Guadalupe",
+      "neutral": true,
+      "home": "Sweden",
+      "away": "Tunisia",
+      "probs": {
+        "home": 0.3853,
+        "draw": 0.2885,
+        "away": 0.3262
+      },
+      "goals": {
+        "over25": 0.4327,
+        "under25": 0.5673,
+        "btts": 0.4957
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1367
+        },
+        {
+          "score": "1-0",
+          "p": 0.1072
+        },
+        {
+          "score": "0-0",
+          "p": 0.0965
+        },
+        {
+          "score": "0-1",
+          "p": 0.0962
+        },
+        {
+          "score": "2-1",
+          "p": 0.0823
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Sweden rated 27 Elo points above Tunisia; neutral venue."
+    },
+    {
+      "id": "M13",
+      "stage": "group",
+      "group": "G",
+      "date": "2026-06-15T00:00:00Z",
+      "venue": "Seattle",
+      "neutral": true,
+      "home": "Belgium",
+      "away": "Egypt",
+      "probs": {
+        "home": 0.5411,
+        "draw": 0.2593,
+        "away": 0.1996
+      },
+      "goals": {
+        "over25": 0.4603,
+        "under25": 0.5397,
+        "btts": 0.4794
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1254
+        },
+        {
+          "score": "1-1",
+          "p": 0.1228
+        },
+        {
+          "score": "2-0",
+          "p": 0.1068
+        },
+        {
+          "score": "2-1",
+          "p": 0.095
+        },
+        {
+          "score": "0-0",
+          "p": 0.0867
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Belgium rated 161 Elo points above Egypt; neutral venue."
+    },
+    {
+      "id": "M14",
+      "stage": "group",
+      "group": "G",
+      "date": "2026-06-15T00:00:00Z",
+      "venue": "Inglewood",
+      "neutral": true,
+      "home": "Iran",
+      "away": "New Zealand",
+      "probs": {
+        "home": 0.547,
+        "draw": 0.2575,
+        "away": 0.1956
+      },
+      "goals": {
+        "over25": 0.4621,
+        "under25": 0.5379,
+        "btts": 0.4784
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1258
+        },
+        {
+          "score": "1-1",
+          "p": 0.122
+        },
+        {
+          "score": "2-0",
+          "p": 0.108
+        },
+        {
+          "score": "2-1",
+          "p": 0.0953
+        },
+        {
+          "score": "0-0",
+          "p": 0.0861
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Iran rated 166 Elo points above New Zealand; neutral venue."
+    },
+    {
+      "id": "M15",
+      "stage": "group",
+      "group": "H",
+      "date": "2026-06-15T00:00:00Z",
+      "venue": "Atlanta",
+      "neutral": true,
+      "home": "Spain",
+      "away": "Cape Verde",
+      "probs": {
+        "home": 0.9103,
+        "draw": 0.0699,
+        "away": 0.0198
+      },
+      "goals": {
+        "over25": 0.7353,
+        "under25": 0.2647,
+        "btts": 0.3365
+      },
+      "scorelines": [
+        {
+          "score": "3-0",
+          "p": 0.1429
+        },
+        {
+          "score": "2-0",
+          "p": 0.126
+        },
+        {
+          "score": "4-0",
+          "p": 0.1216
+        },
+        {
+          "score": "5-0",
+          "p": 0.0827
+        },
+        {
+          "score": "1-0",
+          "p": 0.0725
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Spain rated 557 Elo points above Cape Verde; neutral venue."
+    },
+    {
+      "id": "M16",
+      "stage": "group",
+      "group": "H",
+      "date": "2026-06-15T00:00:00Z",
+      "venue": "Miami Gardens",
+      "neutral": true,
+      "home": "Saudi Arabia",
+      "away": "Uruguay",
+      "probs": {
+        "home": 0.1147,
+        "draw": 0.2056,
+        "away": 0.6798
+      },
+      "goals": {
+        "over25": 0.5181,
+        "under25": 0.4819,
+        "btts": 0.4469
+      },
+      "scorelines": [
+        {
+          "score": "0-2",
+          "p": 0.133
+        },
+        {
+          "score": "0-1",
+          "p": 0.1258
+        },
+        {
+          "score": "1-1",
+          "p": 0.0974
+        },
+        {
+          "score": "1-2",
+          "p": 0.0945
+        },
+        {
+          "score": "0-3",
+          "p": 0.0904
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Uruguay rated 283 Elo points above Saudi Arabia; neutral venue."
+    },
+    {
+      "id": "M17",
+      "stage": "group",
+      "group": "I",
+      "date": "2026-06-16T00:00:00Z",
+      "venue": "East Rutherford",
+      "neutral": true,
+      "home": "France",
+      "away": "Senegal",
+      "probs": {
+        "home": 0.5957,
+        "draw": 0.2409,
+        "away": 0.1634
+      },
+      "goals": {
+        "over25": 0.479,
+        "under25": 0.521,
+        "btts": 0.4686
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1276
+        },
+        {
+          "score": "2-0",
+          "p": 0.118
+        },
+        {
+          "score": "1-1",
+          "p": 0.1141
+        },
+        {
+          "score": "2-1",
+          "p": 0.0963
+        },
+        {
+          "score": "0-0",
+          "p": 0.0805
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "France rated 208 Elo points above Senegal; neutral venue."
+    },
+    {
+      "id": "M18",
+      "stage": "group",
+      "group": "I",
+      "date": "2026-06-16T00:00:00Z",
+      "venue": "Foxborough",
+      "neutral": true,
+      "home": "Iraq",
+      "away": "Norway",
+      "probs": {
+        "home": 0.1557,
+        "draw": 0.2361,
+        "away": 0.6082
+      },
+      "goals": {
+        "over25": 0.4839,
+        "under25": 0.5161,
+        "btts": 0.4658
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1278
+        },
+        {
+          "score": "0-2",
+          "p": 0.1205
+        },
+        {
+          "score": "1-1",
+          "p": 0.1119
+        },
+        {
+          "score": "1-2",
+          "p": 0.0964
+        },
+        {
+          "score": "0-0",
+          "p": 0.079
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Norway rated 219 Elo points above Iraq; neutral venue."
+    },
+    {
+      "id": "M19",
+      "stage": "group",
+      "group": "J",
+      "date": "2026-06-16T00:00:00Z",
+      "venue": "Kansas City",
+      "neutral": true,
+      "home": "Argentina",
+      "away": "Algeria",
+      "probs": {
+        "home": 0.7035,
+        "draw": 0.1942,
+        "away": 0.1023
+      },
+      "goals": {
+        "over25": 0.5318,
+        "under25": 0.4682,
+        "btts": 0.4395
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1364
+        },
+        {
+          "score": "1-0",
+          "p": 0.124
+        },
+        {
+          "score": "3-0",
+          "p": 0.0966
+        },
+        {
+          "score": "2-1",
+          "p": 0.093
+        },
+        {
+          "score": "1-1",
+          "p": 0.092
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Argentina rated 305 Elo points above Algeria; neutral venue."
+    },
+    {
+      "id": "M20",
+      "stage": "group",
+      "group": "J",
+      "date": "2026-06-16T00:00:00Z",
+      "venue": "Santa Clara",
+      "neutral": true,
+      "home": "Austria",
+      "away": "Jordan",
+      "probs": {
+        "home": 0.4915,
+        "draw": 0.2726,
+        "away": 0.2359
+      },
+      "goals": {
+        "over25": 0.4474,
+        "under25": 0.5526,
+        "btts": 0.4869
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1291
+        },
+        {
+          "score": "1-0",
+          "p": 0.1214
+        },
+        {
+          "score": "2-0",
+          "p": 0.0959
+        },
+        {
+          "score": "2-1",
+          "p": 0.0924
+        },
+        {
+          "score": "0-0",
+          "p": 0.0911
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Austria rated 119 Elo points above Jordan; neutral venue."
+    },
+    {
+      "id": "M21",
+      "stage": "group",
+      "group": "K",
+      "date": "2026-06-17T00:00:00Z",
+      "venue": "Houston",
+      "neutral": true,
+      "home": "Portugal",
+      "away": "DR Congo",
+      "probs": {
+        "home": 0.6644,
+        "draw": 0.2126,
+        "away": 0.123
+      },
+      "goals": {
+        "over25": 0.5099,
+        "under25": 0.4901,
+        "btts": 0.4514
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1306
+        },
+        {
+          "score": "1-0",
+          "p": 0.1267
+        },
+        {
+          "score": "1-1",
+          "p": 0.1007
+        },
+        {
+          "score": "2-1",
+          "p": 0.0952
+        },
+        {
+          "score": "3-0",
+          "p": 0.0864
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Portugal rated 269 Elo points above DR Congo; neutral venue."
+    },
+    {
+      "id": "M22",
+      "stage": "group",
+      "group": "K",
+      "date": "2026-06-17T00:00:00Z",
+      "venue": "Mexico City",
+      "neutral": true,
+      "home": "Uzbekistan",
+      "away": "Colombia",
+      "probs": {
+        "home": 0.1397,
+        "draw": 0.2254,
+        "away": 0.6348
+      },
+      "goals": {
+        "over25": 0.4955,
+        "under25": 0.5045,
+        "btts": 0.4593
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1276
+        },
+        {
+          "score": "0-2",
+          "p": 0.1255
+        },
+        {
+          "score": "1-1",
+          "p": 0.1068
+        },
+        {
+          "score": "1-2",
+          "p": 0.0961
+        },
+        {
+          "score": "0-3",
+          "p": 0.079
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Colombia rated 242 Elo points above Uzbekistan; neutral venue."
+    },
+    {
+      "id": "M23",
+      "stage": "group",
+      "group": "L",
+      "date": "2026-06-17T00:00:00Z",
+      "venue": "Arlington",
+      "neutral": true,
+      "home": "England",
+      "away": "Croatia",
+      "probs": {
+        "home": 0.4956,
+        "draw": 0.2716,
+        "away": 0.2328
+      },
+      "goals": {
+        "over25": 0.4483,
+        "under25": 0.5517,
+        "btts": 0.4864
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1287
+        },
+        {
+          "score": "1-0",
+          "p": 0.1218
+        },
+        {
+          "score": "2-0",
+          "p": 0.0968
+        },
+        {
+          "score": "2-1",
+          "p": 0.0926
+        },
+        {
+          "score": "0-0",
+          "p": 0.0908
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "England rated 123 Elo points above Croatia; neutral venue."
+    },
+    {
+      "id": "M24",
+      "stage": "group",
+      "group": "L",
+      "date": "2026-06-17T00:00:00Z",
+      "venue": "Toronto",
+      "neutral": true,
+      "home": "Ghana",
+      "away": "Panama",
+      "probs": {
+        "home": 0.1527,
+        "draw": 0.2342,
+        "away": 0.6131
+      },
+      "goals": {
+        "over25": 0.486,
+        "under25": 0.514,
+        "btts": 0.4647
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1278
+        },
+        {
+          "score": "0-2",
+          "p": 0.1214
+        },
+        {
+          "score": "1-1",
+          "p": 0.111
+        },
+        {
+          "score": "1-2",
+          "p": 0.0963
+        },
+        {
+          "score": "0-0",
+          "p": 0.0783
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Panama rated 223 Elo points above Ghana; neutral venue."
+    },
+    {
+      "id": "M25",
+      "stage": "group",
+      "group": "A",
+      "date": "2026-06-18T00:00:00Z",
+      "venue": "Atlanta",
+      "neutral": true,
+      "home": "Czech Republic",
+      "away": "South Africa",
+      "probs": {
+        "home": 0.5087,
+        "draw": 0.2683,
+        "away": 0.2229
+      },
+      "goals": {
+        "over25": 0.4515,
+        "under25": 0.5485,
+        "btts": 0.4845
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1271
+        },
+        {
+          "score": "1-0",
+          "p": 0.123
+        },
+        {
+          "score": "2-0",
+          "p": 0.0997
+        },
+        {
+          "score": "2-1",
+          "p": 0.0935
+        },
+        {
+          "score": "0-0",
+          "p": 0.0897
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Czech Republic rated 134 Elo points above South Africa; neutral venue."
+    },
+    {
+      "id": "M26",
+      "stage": "group",
+      "group": "A",
+      "date": "2026-06-18T00:00:00Z",
+      "venue": "Zapopan",
+      "neutral": false,
+      "home": "Mexico",
+      "away": "South Korea",
+      "probs": {
+        "home": 0.5809,
+        "draw": 0.2462,
+        "away": 0.1729
+      },
+      "goals": {
+        "over25": 0.4734,
+        "under25": 0.5266,
+        "btts": 0.4718
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1273
+        },
+        {
+          "score": "1-1",
+          "p": 0.1166
+        },
+        {
+          "score": "2-0",
+          "p": 0.1151
+        },
+        {
+          "score": "2-1",
+          "p": 0.0962
+        },
+        {
+          "score": "0-0",
+          "p": 0.0823
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Mexico rated 195 Elo points above South Korea; home advantage."
+    },
+    {
+      "id": "M27",
+      "stage": "group",
+      "group": "B",
+      "date": "2026-06-18T00:00:00Z",
+      "venue": "Inglewood",
+      "neutral": true,
+      "home": "Switzerland",
+      "away": "Bosnia and Herzegovina",
+      "probs": {
+        "home": 0.7106,
+        "draw": 0.1906,
+        "away": 0.0987
+      },
+      "goals": {
+        "over25": 0.5361,
+        "under25": 0.4639,
+        "btts": 0.4372
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1373
+        },
+        {
+          "score": "1-0",
+          "p": 0.1234
+        },
+        {
+          "score": "3-0",
+          "p": 0.0985
+        },
+        {
+          "score": "2-1",
+          "p": 0.0924
+        },
+        {
+          "score": "1-1",
+          "p": 0.0903
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Switzerland rated 311 Elo points above Bosnia and Herzegovina; neutral venue."
+    },
+    {
+      "id": "M28",
+      "stage": "group",
+      "group": "B",
+      "date": "2026-06-18T00:00:00Z",
+      "venue": "Vancouver",
+      "neutral": false,
+      "home": "Canada",
+      "away": "Qatar",
+      "probs": {
+        "home": 0.8215,
+        "draw": 0.1288,
+        "away": 0.0498
+      },
+      "goals": {
+        "over25": 0.6234,
+        "under25": 0.3766,
+        "btts": 0.392
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1435
+        },
+        {
+          "score": "3-0",
+          "p": 0.128
+        },
+        {
+          "score": "1-0",
+          "p": 0.1044
+        },
+        {
+          "score": "4-0",
+          "p": 0.0856
+        },
+        {
+          "score": "2-1",
+          "p": 0.0777
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Canada rated 428 Elo points above Qatar; home advantage."
+    },
+    {
+      "id": "M29",
+      "stage": "group",
+      "group": "C",
+      "date": "2026-06-19T00:00:00Z",
+      "venue": "Foxborough",
+      "neutral": true,
+      "home": "Scotland",
+      "away": "Morocco",
+      "probs": {
+        "home": 0.2087,
+        "draw": 0.263,
+        "away": 0.5282
+      },
+      "goals": {
+        "over25": 0.4566,
+        "under25": 0.5434,
+        "btts": 0.4815
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1246
+        },
+        {
+          "score": "0-1",
+          "p": 0.1246
+        },
+        {
+          "score": "0-2",
+          "p": 0.104
+        },
+        {
+          "score": "1-2",
+          "p": 0.0945
+        },
+        {
+          "score": "0-0",
+          "p": 0.0879
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Morocco rated 151 Elo points above Scotland; neutral venue."
+    },
+    {
+      "id": "M30",
+      "stage": "group",
+      "group": "C",
+      "date": "2026-06-19T00:00:00Z",
+      "venue": "Philadelphia",
+      "neutral": true,
+      "home": "Brazil",
+      "away": "Haiti",
+      "probs": {
+        "home": 0.7694,
+        "draw": 0.1594,
+        "away": 0.0712
+      },
+      "goals": {
+        "over25": 0.5774,
+        "under25": 0.4226,
+        "btts": 0.4155
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1429
+        },
+        {
+          "score": "1-0",
+          "p": 0.1155
+        },
+        {
+          "score": "3-0",
+          "p": 0.1143
+        },
+        {
+          "score": "2-1",
+          "p": 0.0862
+        },
+        {
+          "score": "1-1",
+          "p": 0.0755
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Brazil rated 370 Elo points above Haiti; neutral venue."
+    },
+    {
+      "id": "M31",
+      "stage": "group",
+      "group": "D",
+      "date": "2026-06-19T00:00:00Z",
+      "venue": "Seattle",
+      "neutral": false,
+      "home": "United States",
+      "away": "Australia",
+      "probs": {
+        "home": 0.3814,
+        "draw": 0.2887,
+        "away": 0.3299
+      },
+      "goals": {
+        "over25": 0.4325,
+        "under25": 0.5675,
+        "btts": 0.4958
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1368
+        },
+        {
+          "score": "1-0",
+          "p": 0.1065
+        },
+        {
+          "score": "0-1",
+          "p": 0.097
+        },
+        {
+          "score": "0-0",
+          "p": 0.0965
+        },
+        {
+          "score": "2-1",
+          "p": 0.0819
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "United States and Australia rated nearly even on Elo; home advantage."
+    },
+    {
+      "id": "M32",
+      "stage": "group",
+      "group": "D",
+      "date": "2026-06-19T00:00:00Z",
+      "venue": "Santa Clara",
+      "neutral": true,
+      "home": "Turkey",
+      "away": "Paraguay",
+      "probs": {
+        "home": 0.4057,
+        "draw": 0.2869,
+        "away": 0.3074
+      },
+      "goals": {
+        "over25": 0.4341,
+        "under25": 0.5659,
+        "btts": 0.4949
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1359
+        },
+        {
+          "score": "1-0",
+          "p": 0.1105
+        },
+        {
+          "score": "0-0",
+          "p": 0.0959
+        },
+        {
+          "score": "0-1",
+          "p": 0.0923
+        },
+        {
+          "score": "2-1",
+          "p": 0.0847
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Turkey rated 45 Elo points above Paraguay; neutral venue."
+    },
+    {
+      "id": "M33",
+      "stage": "group",
+      "group": "E",
+      "date": "2026-06-20T00:00:00Z",
+      "venue": "Toronto",
+      "neutral": true,
+      "home": "Germany",
+      "away": "Ivory Coast",
+      "probs": {
+        "home": 0.5778,
+        "draw": 0.2473,
+        "away": 0.1749
+      },
+      "goals": {
+        "over25": 0.4723,
+        "under25": 0.5277,
+        "btts": 0.4725
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1272
+        },
+        {
+          "score": "1-1",
+          "p": 0.1172
+        },
+        {
+          "score": "2-0",
+          "p": 0.1144
+        },
+        {
+          "score": "2-1",
+          "p": 0.0961
+        },
+        {
+          "score": "0-0",
+          "p": 0.0827
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Germany rated 193 Elo points above Ivory Coast; neutral venue."
+    },
+    {
+      "id": "M34",
+      "stage": "group",
+      "group": "E",
+      "date": "2026-06-20T00:00:00Z",
+      "venue": "Kansas City",
+      "neutral": true,
+      "home": "Ecuador",
+      "away": "Curaçao",
+      "probs": {
+        "home": 0.8187,
+        "draw": 0.1305,
+        "away": 0.0508
+      },
+      "goals": {
+        "over25": 0.6207,
+        "under25": 0.3793,
+        "btts": 0.3934
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1436
+        },
+        {
+          "score": "3-0",
+          "p": 0.1273
+        },
+        {
+          "score": "1-0",
+          "p": 0.1051
+        },
+        {
+          "score": "4-0",
+          "p": 0.0846
+        },
+        {
+          "score": "2-1",
+          "p": 0.0782
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Ecuador rated 425 Elo points above Curaçao; neutral venue."
+    },
+    {
+      "id": "M35",
+      "stage": "group",
+      "group": "F",
+      "date": "2026-06-20T00:00:00Z",
+      "venue": "Houston",
+      "neutral": true,
+      "home": "Netherlands",
+      "away": "Sweden",
+      "probs": {
+        "home": 0.6403,
+        "draw": 0.2232,
+        "away": 0.1366
+      },
+      "goals": {
+        "over25": 0.498,
+        "under25": 0.502,
+        "btts": 0.4579
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1275
+        },
+        {
+          "score": "2-0",
+          "p": 0.1264
+        },
+        {
+          "score": "1-1",
+          "p": 0.1057
+        },
+        {
+          "score": "2-1",
+          "p": 0.096
+        },
+        {
+          "score": "3-0",
+          "p": 0.0804
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Netherlands rated 247 Elo points above Sweden; neutral venue."
+    },
+    {
+      "id": "M36",
+      "stage": "group",
+      "group": "F",
+      "date": "2026-06-20T00:00:00Z",
+      "venue": "Guadalupe",
+      "neutral": true,
+      "home": "Tunisia",
+      "away": "Japan",
+      "probs": {
+        "home": 0.1316,
+        "draw": 0.2195,
+        "away": 0.6489
+      },
+      "goals": {
+        "over25": 0.5021,
+        "under25": 0.4979,
+        "btts": 0.4557
+      },
+      "scorelines": [
+        {
+          "score": "0-2",
+          "p": 0.128
+        },
+        {
+          "score": "0-1",
+          "p": 0.1273
+        },
+        {
+          "score": "1-1",
+          "p": 0.104
+        },
+        {
+          "score": "1-2",
+          "p": 0.0957
+        },
+        {
+          "score": "0-3",
+          "p": 0.0825
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Japan rated 255 Elo points above Tunisia; neutral venue."
+    },
+    {
+      "id": "M37",
+      "stage": "group",
+      "group": "G",
+      "date": "2026-06-21T00:00:00Z",
+      "venue": "Inglewood",
+      "neutral": true,
+      "home": "Belgium",
+      "away": "Iran",
+      "probs": {
+        "home": 0.4378,
+        "draw": 0.2829,
+        "away": 0.2793
+      },
+      "goals": {
+        "over25": 0.4378,
+        "under25": 0.5622,
+        "btts": 0.4927
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.134
+        },
+        {
+          "score": "1-0",
+          "p": 0.1151
+        },
+        {
+          "score": "0-0",
+          "p": 0.0946
+        },
+        {
+          "score": "2-1",
+          "p": 0.088
+        },
+        {
+          "score": "0-1",
+          "p": 0.0861
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Belgium rated 73 Elo points above Iran; neutral venue."
+    },
+    {
+      "id": "M38",
+      "stage": "group",
+      "group": "G",
+      "date": "2026-06-21T00:00:00Z",
+      "venue": "Vancouver",
+      "neutral": true,
+      "home": "New Zealand",
+      "away": "Egypt",
+      "probs": {
+        "home": 0.2744,
+        "draw": 0.2821,
+        "away": 0.4435
+      },
+      "goals": {
+        "over25": 0.4386,
+        "under25": 0.5614,
+        "btts": 0.4922
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1336
+        },
+        {
+          "score": "0-1",
+          "p": 0.1159
+        },
+        {
+          "score": "0-0",
+          "p": 0.0943
+        },
+        {
+          "score": "1-2",
+          "p": 0.0885
+        },
+        {
+          "score": "0-2",
+          "p": 0.0852
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Egypt rated 78 Elo points above New Zealand; neutral venue."
+    },
+    {
+      "id": "M39",
+      "stage": "group",
+      "group": "H",
+      "date": "2026-06-21T00:00:00Z",
+      "venue": "Atlanta",
+      "neutral": true,
+      "home": "Spain",
+      "away": "Saudi Arabia",
+      "probs": {
+        "home": 0.8879,
+        "draw": 0.0856,
+        "away": 0.0265
+      },
+      "goals": {
+        "over25": 0.7015,
+        "under25": 0.2985,
+        "btts": 0.3532
+      },
+      "scorelines": [
+        {
+          "score": "3-0",
+          "p": 0.1413
+        },
+        {
+          "score": "2-0",
+          "p": 0.1338
+        },
+        {
+          "score": "4-0",
+          "p": 0.1119
+        },
+        {
+          "score": "1-0",
+          "p": 0.0825
+        },
+        {
+          "score": "5-0",
+          "p": 0.0709
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Spain rated 519 Elo points above Saudi Arabia; neutral venue."
+    },
+    {
+      "id": "M40",
+      "stage": "group",
+      "group": "H",
+      "date": "2026-06-21T00:00:00Z",
+      "venue": "Miami Gardens",
+      "neutral": true,
+      "home": "Uruguay",
+      "away": "Cape Verde",
+      "probs": {
+        "home": 0.7204,
+        "draw": 0.1857,
+        "away": 0.0939
+      },
+      "goals": {
+        "over25": 0.5423,
+        "under25": 0.4577,
+        "btts": 0.4339
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1385
+        },
+        {
+          "score": "1-0",
+          "p": 0.1224
+        },
+        {
+          "score": "3-0",
+          "p": 0.1011
+        },
+        {
+          "score": "2-1",
+          "p": 0.0916
+        },
+        {
+          "score": "1-1",
+          "p": 0.088
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Uruguay rated 321 Elo points above Cape Verde; neutral venue."
+    },
+    {
+      "id": "M41",
+      "stage": "group",
+      "group": "I",
+      "date": "2026-06-22T00:00:00Z",
+      "venue": "Philadelphia",
+      "neutral": true,
+      "home": "France",
+      "away": "Iraq",
+      "probs": {
+        "home": 0.7823,
+        "draw": 0.1521,
+        "away": 0.0656
+      },
+      "goals": {
+        "over25": 0.5878,
+        "under25": 0.4122,
+        "btts": 0.4101
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1436
+        },
+        {
+          "score": "3-0",
+          "p": 0.1178
+        },
+        {
+          "score": "1-0",
+          "p": 0.1132
+        },
+        {
+          "score": "2-1",
+          "p": 0.0844
+        },
+        {
+          "score": "4-0",
+          "p": 0.0725
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "France rated 384 Elo points above Iraq; neutral venue."
+    },
+    {
+      "id": "M42",
+      "stage": "group",
+      "group": "I",
+      "date": "2026-06-22T00:00:00Z",
+      "venue": "East Rutherford",
+      "neutral": true,
+      "home": "Norway",
+      "away": "Senegal",
+      "probs": {
+        "home": 0.4033,
+        "draw": 0.2871,
+        "away": 0.3096
+      },
+      "goals": {
+        "over25": 0.4339,
+        "under25": 0.5661,
+        "btts": 0.495
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.136
+        },
+        {
+          "score": "1-0",
+          "p": 0.1101
+        },
+        {
+          "score": "0-0",
+          "p": 0.096
+        },
+        {
+          "score": "0-1",
+          "p": 0.0928
+        },
+        {
+          "score": "2-1",
+          "p": 0.0844
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Norway rated 43 Elo points above Senegal; neutral venue."
+    },
+    {
+      "id": "M43",
+      "stage": "group",
+      "group": "J",
+      "date": "2026-06-22T00:00:00Z",
+      "venue": "Arlington",
+      "neutral": true,
+      "home": "Argentina",
+      "away": "Austria",
+      "probs": {
+        "home": 0.6923,
+        "draw": 0.1996,
+        "away": 0.1081
+      },
+      "goals": {
+        "over25": 0.5252,
+        "under25": 0.4748,
+        "btts": 0.4431
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1349
+        },
+        {
+          "score": "1-0",
+          "p": 0.125
+        },
+        {
+          "score": "1-1",
+          "p": 0.0946
+        },
+        {
+          "score": "2-1",
+          "p": 0.0937
+        },
+        {
+          "score": "3-0",
+          "p": 0.0936
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Argentina rated 294 Elo points above Austria; neutral venue."
+    },
+    {
+      "id": "M44",
+      "stage": "group",
+      "group": "J",
+      "date": "2026-06-22T00:00:00Z",
+      "venue": "Santa Clara",
+      "neutral": true,
+      "home": "Jordan",
+      "away": "Algeria",
+      "probs": {
+        "home": 0.2454,
+        "draw": 0.2753,
+        "away": 0.4792
+      },
+      "goals": {
+        "over25": 0.4448,
+        "under25": 0.5552,
+        "btts": 0.4885
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1304
+        },
+        {
+          "score": "0-1",
+          "p": 0.1202
+        },
+        {
+          "score": "0-2",
+          "p": 0.0932
+        },
+        {
+          "score": "0-0",
+          "p": 0.0921
+        },
+        {
+          "score": "1-2",
+          "p": 0.0915
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Algeria rated 109 Elo points above Jordan; neutral venue."
+    },
+    {
+      "id": "M45",
+      "stage": "group",
+      "group": "K",
+      "date": "2026-06-23T00:00:00Z",
+      "venue": "Houston",
+      "neutral": true,
+      "home": "Portugal",
+      "away": "Uzbekistan",
+      "probs": {
+        "home": 0.5987,
+        "draw": 0.2397,
+        "away": 0.1615
+      },
+      "goals": {
+        "over25": 0.4802,
+        "under25": 0.5198,
+        "btts": 0.468
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1277
+        },
+        {
+          "score": "2-0",
+          "p": 0.1186
+        },
+        {
+          "score": "1-1",
+          "p": 0.1136
+        },
+        {
+          "score": "2-1",
+          "p": 0.0963
+        },
+        {
+          "score": "0-0",
+          "p": 0.0802
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Portugal rated 211 Elo points above Uzbekistan; neutral venue."
+    },
+    {
+      "id": "M46",
+      "stage": "group",
+      "group": "K",
+      "date": "2026-06-23T00:00:00Z",
+      "venue": "Zapopan",
+      "neutral": true,
+      "home": "Colombia",
+      "away": "DR Congo",
+      "probs": {
+        "home": 0.6986,
+        "draw": 0.1966,
+        "away": 0.1048
+      },
+      "goals": {
+        "over25": 0.5289,
+        "under25": 0.4711,
+        "btts": 0.4411
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1357
+        },
+        {
+          "score": "1-0",
+          "p": 0.1245
+        },
+        {
+          "score": "3-0",
+          "p": 0.0953
+        },
+        {
+          "score": "2-1",
+          "p": 0.0933
+        },
+        {
+          "score": "1-1",
+          "p": 0.0931
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Colombia rated 300 Elo points above DR Congo; neutral venue."
+    },
+    {
+      "id": "M47",
+      "stage": "group",
+      "group": "L",
+      "date": "2026-06-23T00:00:00Z",
+      "venue": "Foxborough",
+      "neutral": true,
+      "home": "England",
+      "away": "Ghana",
+      "probs": {
+        "home": 0.8485,
+        "draw": 0.1117,
+        "away": 0.0397
+      },
+      "goals": {
+        "over25": 0.652,
+        "under25": 0.348,
+        "btts": 0.3777
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1414
+        },
+        {
+          "score": "3-0",
+          "p": 0.1343
+        },
+        {
+          "score": "1-0",
+          "p": 0.0967
+        },
+        {
+          "score": "4-0",
+          "p": 0.0957
+        },
+        {
+          "score": "2-1",
+          "p": 0.0718
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "England rated 463 Elo points above Ghana; neutral venue."
+    },
+    {
+      "id": "M48",
+      "stage": "group",
+      "group": "L",
+      "date": "2026-06-23T00:00:00Z",
+      "venue": "Toronto",
+      "neutral": true,
+      "home": "Panama",
+      "away": "Croatia",
+      "probs": {
+        "home": 0.2385,
+        "draw": 0.2734,
+        "away": 0.4881
+      },
+      "goals": {
+        "over25": 0.4467,
+        "under25": 0.5533,
+        "btts": 0.4874
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1295
+        },
+        {
+          "score": "0-1",
+          "p": 0.1211
+        },
+        {
+          "score": "0-2",
+          "p": 0.0952
+        },
+        {
+          "score": "1-2",
+          "p": 0.0921
+        },
+        {
+          "score": "0-0",
+          "p": 0.0914
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Croatia rated 116 Elo points above Panama; neutral venue."
+    },
+    {
+      "id": "M49",
+      "stage": "group",
+      "group": "A",
+      "date": "2026-06-24T00:00:00Z",
+      "venue": "Mexico City",
+      "neutral": false,
+      "home": "Mexico",
+      "away": "Czech Republic",
+      "probs": {
+        "home": 0.6766,
+        "draw": 0.207,
+        "away": 0.1164
+      },
+      "goals": {
+        "over25": 0.5164,
+        "under25": 0.4836,
+        "btts": 0.4478
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1325
+        },
+        {
+          "score": "1-0",
+          "p": 0.126
+        },
+        {
+          "score": "1-1",
+          "p": 0.0981
+        },
+        {
+          "score": "2-1",
+          "p": 0.0946
+        },
+        {
+          "score": "3-0",
+          "p": 0.0895
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Mexico rated 280 Elo points above Czech Republic; home advantage."
+    },
+    {
+      "id": "M50",
+      "stage": "group",
+      "group": "A",
+      "date": "2026-06-24T00:00:00Z",
+      "venue": "Guadalupe",
+      "neutral": true,
+      "home": "South Africa",
+      "away": "South Korea",
+      "probs": {
+        "home": 0.1561,
+        "draw": 0.2364,
+        "away": 0.6075
+      },
+      "goals": {
+        "over25": 0.4836,
+        "under25": 0.5164,
+        "btts": 0.466
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1278
+        },
+        {
+          "score": "0-2",
+          "p": 0.1203
+        },
+        {
+          "score": "1-1",
+          "p": 0.112
+        },
+        {
+          "score": "1-2",
+          "p": 0.0964
+        },
+        {
+          "score": "0-0",
+          "p": 0.079
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "South Korea rated 218 Elo points above South Africa; neutral venue."
+    },
+    {
+      "id": "M51",
+      "stage": "group",
+      "group": "B",
+      "date": "2026-06-24T00:00:00Z",
+      "venue": "Vancouver",
+      "neutral": false,
+      "home": "Canada",
+      "away": "Switzerland",
+      "probs": {
+        "home": 0.3928,
+        "draw": 0.288,
+        "away": 0.3192
+      },
+      "goals": {
+        "over25": 0.4332,
+        "under25": 0.5668,
+        "btts": 0.4955
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1364
+        },
+        {
+          "score": "1-0",
+          "p": 0.1084
+        },
+        {
+          "score": "0-0",
+          "p": 0.0963
+        },
+        {
+          "score": "0-1",
+          "p": 0.0948
+        },
+        {
+          "score": "2-1",
+          "p": 0.0832
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Canada rated 34 Elo points above Switzerland; home advantage."
+    },
+    {
+      "id": "M52",
+      "stage": "group",
+      "group": "B",
+      "date": "2026-06-24T00:00:00Z",
+      "venue": "Seattle",
+      "neutral": true,
+      "home": "Bosnia and Herzegovina",
+      "away": "Qatar",
+      "probs": {
+        "home": 0.4491,
+        "draw": 0.2811,
+        "away": 0.2697
+      },
+      "goals": {
+        "over25": 0.4394,
+        "under25": 0.5606,
+        "btts": 0.4917
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1332
+        },
+        {
+          "score": "1-0",
+          "p": 0.1166
+        },
+        {
+          "score": "0-0",
+          "p": 0.094
+        },
+        {
+          "score": "2-1",
+          "p": 0.089
+        },
+        {
+          "score": "2-0",
+          "p": 0.0864
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Bosnia and Herzegovina rated 83 Elo points above Qatar; neutral venue."
+    },
+    {
+      "id": "M53",
+      "stage": "group",
+      "group": "C",
+      "date": "2026-06-24T00:00:00Z",
+      "venue": "Miami Gardens",
+      "neutral": true,
+      "home": "Scotland",
+      "away": "Brazil",
+      "probs": {
+        "home": 0.1452,
+        "draw": 0.2293,
+        "away": 0.6254
+      },
+      "goals": {
+        "over25": 0.4913,
+        "under25": 0.5087,
+        "btts": 0.4617
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1277
+        },
+        {
+          "score": "0-2",
+          "p": 0.1237
+        },
+        {
+          "score": "1-1",
+          "p": 0.1086
+        },
+        {
+          "score": "1-2",
+          "p": 0.0962
+        },
+        {
+          "score": "0-3",
+          "p": 0.0768
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Brazil rated 234 Elo points above Scotland; neutral venue."
+    },
+    {
+      "id": "M54",
+      "stage": "group",
+      "group": "C",
+      "date": "2026-06-24T00:00:00Z",
+      "venue": "Atlanta",
+      "neutral": true,
+      "home": "Morocco",
+      "away": "Haiti",
+      "probs": {
+        "home": 0.6842,
+        "draw": 0.2035,
+        "away": 0.1123
+      },
+      "goals": {
+        "over25": 0.5206,
+        "under25": 0.4794,
+        "btts": 0.4456
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1337
+        },
+        {
+          "score": "1-0",
+          "p": 0.1256
+        },
+        {
+          "score": "1-1",
+          "p": 0.0964
+        },
+        {
+          "score": "2-1",
+          "p": 0.0942
+        },
+        {
+          "score": "3-0",
+          "p": 0.0915
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Morocco rated 287 Elo points above Haiti; neutral venue."
+    },
+    {
+      "id": "M55",
+      "stage": "group",
+      "group": "D",
+      "date": "2026-06-25T00:00:00Z",
+      "venue": "Inglewood",
+      "neutral": false,
+      "home": "United States",
+      "away": "Turkey",
+      "probs": {
+        "home": 0.3154,
+        "draw": 0.2877,
+        "away": 0.3969
+      },
+      "goals": {
+        "over25": 0.4334,
+        "under25": 0.5666,
+        "btts": 0.4953
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1363
+        },
+        {
+          "score": "0-1",
+          "p": 0.1091
+        },
+        {
+          "score": "0-0",
+          "p": 0.0962
+        },
+        {
+          "score": "1-0",
+          "p": 0.094
+        },
+        {
+          "score": "1-2",
+          "p": 0.0837
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Turkey rated 38 Elo points above United States; home advantage."
+    },
+    {
+      "id": "M56",
+      "stage": "group",
+      "group": "D",
+      "date": "2026-06-25T00:00:00Z",
+      "venue": "Santa Clara",
+      "neutral": true,
+      "home": "Paraguay",
+      "away": "Australia",
+      "probs": {
+        "home": 0.3728,
+        "draw": 0.2891,
+        "away": 0.3381
+      },
+      "goals": {
+        "over25": 0.4322,
+        "under25": 0.5678,
+        "btts": 0.496
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1369
+        },
+        {
+          "score": "1-0",
+          "p": 0.105
+        },
+        {
+          "score": "0-1",
+          "p": 0.0986
+        },
+        {
+          "score": "0-0",
+          "p": 0.0966
+        },
+        {
+          "score": "2-1",
+          "p": 0.0808
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Paraguay and Australia rated nearly even on Elo; neutral venue."
+    },
+    {
+      "id": "M57",
+      "stage": "group",
+      "group": "E",
+      "date": "2026-06-25T00:00:00Z",
+      "venue": "Philadelphia",
+      "neutral": true,
+      "home": "Curaçao",
+      "away": "Ivory Coast",
+      "probs": {
+        "home": 0.1596,
+        "draw": 0.2386,
+        "away": 0.6018
+      },
+      "goals": {
+        "over25": 0.4814,
+        "under25": 0.5186,
+        "btts": 0.4673
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1277
+        },
+        {
+          "score": "0-2",
+          "p": 0.1192
+        },
+        {
+          "score": "1-1",
+          "p": 0.113
+        },
+        {
+          "score": "1-2",
+          "p": 0.0964
+        },
+        {
+          "score": "0-0",
+          "p": 0.0798
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Ivory Coast rated 213 Elo points above Curaçao; neutral venue."
+    },
+    {
+      "id": "M58",
+      "stage": "group",
+      "group": "E",
+      "date": "2026-06-25T00:00:00Z",
+      "venue": "East Rutherford",
+      "neutral": true,
+      "home": "Ecuador",
+      "away": "Germany",
+      "probs": {
+        "home": 0.3763,
+        "draw": 0.2889,
+        "away": 0.3348
+      },
+      "goals": {
+        "over25": 0.4323,
+        "under25": 0.5677,
+        "btts": 0.496
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1369
+        },
+        {
+          "score": "1-0",
+          "p": 0.1056
+        },
+        {
+          "score": "0-1",
+          "p": 0.0979
+        },
+        {
+          "score": "0-0",
+          "p": 0.0966
+        },
+        {
+          "score": "2-1",
+          "p": 0.0812
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Ecuador and Germany rated nearly even on Elo; neutral venue."
+    },
+    {
+      "id": "M59",
+      "stage": "group",
+      "group": "F",
+      "date": "2026-06-25T00:00:00Z",
+      "venue": "Arlington",
+      "neutral": true,
+      "home": "Japan",
+      "away": "Sweden",
+      "probs": {
+        "home": 0.6181,
+        "draw": 0.2323,
+        "away": 0.1497
+      },
+      "goals": {
+        "over25": 0.4881,
+        "under25": 0.5119,
+        "btts": 0.4635
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1278
+        },
+        {
+          "score": "2-0",
+          "p": 0.1224
+        },
+        {
+          "score": "1-1",
+          "p": 0.11
+        },
+        {
+          "score": "2-1",
+          "p": 0.0963
+        },
+        {
+          "score": "0-0",
+          "p": 0.0777
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Japan rated 228 Elo points above Sweden; neutral venue."
+    },
+    {
+      "id": "M60",
+      "stage": "group",
+      "group": "F",
+      "date": "2026-06-25T00:00:00Z",
+      "venue": "Kansas City",
+      "neutral": true,
+      "home": "Tunisia",
+      "away": "Netherlands",
+      "probs": {
+        "home": 0.1196,
+        "draw": 0.2098,
+        "away": 0.6706
+      },
+      "goals": {
+        "over25": 0.5131,
+        "under25": 0.4869,
+        "btts": 0.4496
+      },
+      "scorelines": [
+        {
+          "score": "0-2",
+          "p": 0.1316
+        },
+        {
+          "score": "0-1",
+          "p": 0.1264
+        },
+        {
+          "score": "1-1",
+          "p": 0.0994
+        },
+        {
+          "score": "1-2",
+          "p": 0.0949
+        },
+        {
+          "score": "0-3",
+          "p": 0.088
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Netherlands rated 274 Elo points above Tunisia; neutral venue."
+    },
+    {
+      "id": "M61",
+      "stage": "group",
+      "group": "G",
+      "date": "2026-06-26T00:00:00Z",
+      "venue": "Seattle",
+      "neutral": true,
+      "home": "Egypt",
+      "away": "Iran",
+      "probs": {
+        "home": 0.2649,
+        "draw": 0.2801,
+        "away": 0.455
+      },
+      "goals": {
+        "over25": 0.4404,
+        "under25": 0.5596,
+        "btts": 0.4911
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1327
+        },
+        {
+          "score": "0-1",
+          "p": 0.1174
+        },
+        {
+          "score": "0-0",
+          "p": 0.0937
+        },
+        {
+          "score": "1-2",
+          "p": 0.0896
+        },
+        {
+          "score": "0-2",
+          "p": 0.0877
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Iran rated 88 Elo points above Egypt; neutral venue."
+    },
+    {
+      "id": "M62",
+      "stage": "group",
+      "group": "G",
+      "date": "2026-06-26T00:00:00Z",
+      "venue": "Vancouver",
+      "neutral": true,
+      "home": "New Zealand",
+      "away": "Belgium",
+      "probs": {
+        "home": 0.1414,
+        "draw": 0.2266,
+        "away": 0.632
+      },
+      "goals": {
+        "over25": 0.4942,
+        "under25": 0.5058,
+        "btts": 0.4601
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1277
+        },
+        {
+          "score": "0-2",
+          "p": 0.1249
+        },
+        {
+          "score": "1-1",
+          "p": 0.1074
+        },
+        {
+          "score": "1-2",
+          "p": 0.0961
+        },
+        {
+          "score": "0-3",
+          "p": 0.0784
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Belgium rated 240 Elo points above New Zealand; neutral venue."
+    },
+    {
+      "id": "M63",
+      "stage": "group",
+      "group": "H",
+      "date": "2026-06-26T00:00:00Z",
+      "venue": "Houston",
+      "neutral": true,
+      "home": "Cape Verde",
+      "away": "Saudi Arabia",
+      "probs": {
+        "home": 0.3147,
+        "draw": 0.2876,
+        "away": 0.3976
+      },
+      "goals": {
+        "over25": 0.4335,
+        "under25": 0.5665,
+        "btts": 0.4953
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1363
+        },
+        {
+          "score": "0-1",
+          "p": 0.1092
+        },
+        {
+          "score": "0-0",
+          "p": 0.0962
+        },
+        {
+          "score": "1-0",
+          "p": 0.0938
+        },
+        {
+          "score": "1-2",
+          "p": 0.0838
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Saudi Arabia rated 38 Elo points above Cape Verde; neutral venue."
+    },
+    {
+      "id": "M64",
+      "stage": "group",
+      "group": "H",
+      "date": "2026-06-26T00:00:00Z",
+      "venue": "Zapopan",
+      "neutral": true,
+      "home": "Uruguay",
+      "away": "Spain",
+      "probs": {
+        "home": 0.1435,
+        "draw": 0.2281,
+        "away": 0.6285
+      },
+      "goals": {
+        "over25": 0.4926,
+        "under25": 0.5074,
+        "btts": 0.461
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1277
+        },
+        {
+          "score": "0-2",
+          "p": 0.1243
+        },
+        {
+          "score": "1-1",
+          "p": 0.108
+        },
+        {
+          "score": "1-2",
+          "p": 0.0962
+        },
+        {
+          "score": "0-3",
+          "p": 0.0775
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Spain rated 237 Elo points above Uruguay; neutral venue."
+    },
+    {
+      "id": "M65",
+      "stage": "group",
+      "group": "I",
+      "date": "2026-06-26T00:00:00Z",
+      "venue": "Foxborough",
+      "neutral": true,
+      "home": "Norway",
+      "away": "France",
+      "probs": {
+        "home": 0.1968,
+        "draw": 0.258,
+        "away": 0.5452
+      },
+      "goals": {
+        "over25": 0.4615,
+        "under25": 0.5385,
+        "btts": 0.4787
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1257
+        },
+        {
+          "score": "1-1",
+          "p": 0.1222
+        },
+        {
+          "score": "0-2",
+          "p": 0.1076
+        },
+        {
+          "score": "1-2",
+          "p": 0.0952
+        },
+        {
+          "score": "0-0",
+          "p": 0.0863
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "France rated 165 Elo points above Norway; neutral venue."
+    },
+    {
+      "id": "M66",
+      "stage": "group",
+      "group": "I",
+      "date": "2026-06-26T00:00:00Z",
+      "venue": "Toronto",
+      "neutral": true,
+      "home": "Senegal",
+      "away": "Iraq",
+      "probs": {
+        "home": 0.5579,
+        "draw": 0.254,
+        "away": 0.1881
+      },
+      "goals": {
+        "over25": 0.4655,
+        "under25": 0.5345,
+        "btts": 0.4764
+      },
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1264
+        },
+        {
+          "score": "1-1",
+          "p": 0.1203
+        },
+        {
+          "score": "2-0",
+          "p": 0.1103
+        },
+        {
+          "score": "2-1",
+          "p": 0.0956
+        },
+        {
+          "score": "0-0",
+          "p": 0.0849
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Senegal rated 176 Elo points above Iraq; neutral venue."
+    },
+    {
+      "id": "M67",
+      "stage": "group",
+      "group": "J",
+      "date": "2026-06-27T00:00:00Z",
+      "venue": "Kansas City",
+      "neutral": true,
+      "home": "Algeria",
+      "away": "Austria",
+      "probs": {
+        "home": 0.344,
+        "draw": 0.2893,
+        "away": 0.3668
+      },
+      "goals": {
+        "over25": 0.432,
+        "under25": 0.568,
+        "btts": 0.4961
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.137
+        },
+        {
+          "score": "0-1",
+          "p": 0.104
+        },
+        {
+          "score": "1-0",
+          "p": 0.0997
+        },
+        {
+          "score": "0-0",
+          "p": 0.0967
+        },
+        {
+          "score": "1-2",
+          "p": 0.08
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Algeria and Austria rated nearly even on Elo; neutral venue."
+    },
+    {
+      "id": "M68",
+      "stage": "group",
+      "group": "J",
+      "date": "2026-06-27T00:00:00Z",
+      "venue": "Arlington",
+      "neutral": true,
+      "home": "Jordan",
+      "away": "Argentina",
+      "probs": {
+        "home": 0.0547,
+        "draw": 0.1365,
+        "away": 0.8089
+      },
+      "goals": {
+        "over25": 0.6112,
+        "under25": 0.3888,
+        "btts": 0.3982
+      },
+      "scorelines": [
+        {
+          "score": "0-2",
+          "p": 0.1439
+        },
+        {
+          "score": "0-3",
+          "p": 0.1248
+        },
+        {
+          "score": "0-1",
+          "p": 0.1075
+        },
+        {
+          "score": "0-4",
+          "p": 0.0812
+        },
+        {
+          "score": "1-2",
+          "p": 0.08
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Argentina rated 414 Elo points above Jordan; neutral venue."
+    },
+    {
+      "id": "M69",
+      "stage": "group",
+      "group": "K",
+      "date": "2026-06-27T00:00:00Z",
+      "venue": "Miami Gardens",
+      "neutral": true,
+      "home": "Colombia",
+      "away": "Portugal",
+      "probs": {
+        "home": 0.3901,
+        "draw": 0.2882,
+        "away": 0.3217
+      },
+      "goals": {
+        "over25": 0.433,
+        "under25": 0.567,
+        "btts": 0.4956
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1365
+        },
+        {
+          "score": "1-0",
+          "p": 0.108
+        },
+        {
+          "score": "0-0",
+          "p": 0.0964
+        },
+        {
+          "score": "0-1",
+          "p": 0.0953
+        },
+        {
+          "score": "2-1",
+          "p": 0.0829
+        }
+      ],
+      "confidence": "close_match",
+      "rationale": "Colombia rated 31 Elo points above Portugal; neutral venue."
+    },
+    {
+      "id": "M70",
+      "stage": "group",
+      "group": "K",
+      "date": "2026-06-27T00:00:00Z",
+      "venue": "Atlanta",
+      "neutral": true,
+      "home": "DR Congo",
+      "away": "Uzbekistan",
+      "probs": {
+        "home": 0.2946,
+        "draw": 0.2854,
+        "away": 0.42
+      },
+      "goals": {
+        "over25": 0.4356,
+        "under25": 0.5644,
+        "btts": 0.494
+      },
+      "scorelines": [
+        {
+          "score": "1-1",
+          "p": 0.1352
+        },
+        {
+          "score": "0-1",
+          "p": 0.1127
+        },
+        {
+          "score": "0-0",
+          "p": 0.0954
+        },
+        {
+          "score": "1-0",
+          "p": 0.0895
+        },
+        {
+          "score": "1-2",
+          "p": 0.0862
+        }
+      ],
+      "confidence": "slight_favourite",
+      "rationale": "Uzbekistan rated 58 Elo points above DR Congo; neutral venue."
+    },
+    {
+      "id": "M71",
+      "stage": "group",
+      "group": "L",
+      "date": "2026-06-27T00:00:00Z",
+      "venue": "East Rutherford",
+      "neutral": true,
+      "home": "Panama",
+      "away": "England",
+      "probs": {
+        "home": 0.1417,
+        "draw": 0.2268,
+        "away": 0.6315
+      },
+      "goals": {
+        "over25": 0.494,
+        "under25": 0.506,
+        "btts": 0.4602
+      },
+      "scorelines": [
+        {
+          "score": "0-1",
+          "p": 0.1277
+        },
+        {
+          "score": "0-2",
+          "p": 0.1249
+        },
+        {
+          "score": "1-1",
+          "p": 0.1075
+        },
+        {
+          "score": "1-2",
+          "p": 0.0961
+        },
+        {
+          "score": "0-3",
+          "p": 0.0782
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "England rated 239 Elo points above Panama; neutral venue."
+    },
+    {
+      "id": "M72",
+      "stage": "group",
+      "group": "L",
+      "date": "2026-06-27T00:00:00Z",
+      "venue": "Philadelphia",
+      "neutral": true,
+      "home": "Croatia",
+      "away": "Ghana",
+      "probs": {
+        "home": 0.7396,
+        "draw": 0.1757,
+        "away": 0.0847
+      },
+      "goals": {
+        "over25": 0.5552,
+        "under25": 0.4448,
+        "btts": 0.427
+      },
+      "scorelines": [
+        {
+          "score": "2-0",
+          "p": 0.1406
+        },
+        {
+          "score": "1-0",
+          "p": 0.1201
+        },
+        {
+          "score": "3-0",
+          "p": 0.1062
+        },
+        {
+          "score": "2-1",
+          "p": 0.0898
+        },
+        {
+          "score": "1-1",
+          "p": 0.0832
+        }
+      ],
+      "confidence": "strong_favourite",
+      "rationale": "Croatia rated 340 Elo points above Ghana; neutral venue."
+    }
+  ],
+  "tournament": {
+    "simulations": 50000,
+    "teams": [
+      {
+        "team": "Spain",
+        "win_group": 0.8077,
+        "advance": 0.9965,
+        "reach_r32": 0.9965,
+        "reach_r16": 0.7738,
+        "reach_qf": 0.5902,
+        "reach_sf": 0.4768,
+        "reach_final": 0.3503,
+        "win_cup": 0.2402
+      },
+      {
+        "team": "Argentina",
+        "win_group": 0.7822,
+        "advance": 0.9823,
+        "reach_r32": 0.9823,
+        "reach_r16": 0.6997,
+        "reach_qf": 0.5583,
+        "reach_sf": 0.4186,
+        "reach_final": 0.2957,
+        "win_cup": 0.1844
+      },
+      {
+        "team": "France",
+        "win_group": 0.6265,
+        "advance": 0.9581,
+        "reach_r32": 0.9581,
+        "reach_r16": 0.7146,
+        "reach_qf": 0.4885,
+        "reach_sf": 0.3277,
+        "reach_final": 0.1825,
+        "win_cup": 0.1039
+      },
+      {
+        "team": "England",
+        "win_group": 0.6112,
+        "advance": 0.9713,
+        "reach_r32": 0.9713,
+        "reach_r16": 0.6749,
+        "reach_qf": 0.3847,
+        "reach_sf": 0.2319,
+        "reach_final": 0.1254,
+        "win_cup": 0.0636
+      },
+      {
+        "team": "Brazil",
+        "win_group": 0.5586,
+        "advance": 0.9493,
+        "reach_r32": 0.9493,
+        "reach_r16": 0.6028,
+        "reach_qf": 0.3776,
+        "reach_sf": 0.2213,
+        "reach_final": 0.1088,
+        "win_cup": 0.0529
+      },
+      {
+        "team": "Colombia",
+        "win_group": 0.4874,
+        "advance": 0.9287,
+        "reach_r32": 0.9287,
+        "reach_r16": 0.6136,
+        "reach_qf": 0.3421,
+        "reach_sf": 0.1822,
+        "reach_final": 0.1001,
+        "win_cup": 0.0471
+      },
+      {
+        "team": "Ecuador",
+        "win_group": 0.4721,
+        "advance": 0.9526,
+        "reach_r32": 0.9526,
+        "reach_r16": 0.6216,
+        "reach_qf": 0.3228,
+        "reach_sf": 0.1765,
+        "reach_final": 0.079,
+        "win_cup": 0.0347
+      },
+      {
+        "team": "Portugal",
+        "win_group": 0.3986,
+        "advance": 0.9009,
+        "reach_r32": 0.9009,
+        "reach_r16": 0.5482,
+        "reach_qf": 0.2771,
+        "reach_sf": 0.1412,
+        "reach_final": 0.0714,
+        "win_cup": 0.0312
+      },
+      {
+        "team": "Germany",
+        "win_group": 0.4256,
+        "advance": 0.9421,
+        "reach_r32": 0.9421,
+        "reach_r16": 0.5892,
+        "reach_qf": 0.2967,
+        "reach_sf": 0.1565,
+        "reach_final": 0.065,
+        "win_cup": 0.0274
+      },
+      {
+        "team": "Netherlands",
+        "win_group": 0.4671,
+        "advance": 0.9196,
+        "reach_r32": 0.9196,
+        "reach_r16": 0.5017,
+        "reach_qf": 0.2991,
+        "reach_sf": 0.1484,
+        "reach_final": 0.0637,
+        "win_cup": 0.0267
+      },
+      {
+        "team": "Mexico",
+        "win_group": 0.6992,
+        "advance": 0.9737,
+        "reach_r32": 0.9737,
+        "reach_r16": 0.683,
+        "reach_qf": 0.3866,
+        "reach_sf": 0.1719,
+        "reach_final": 0.0666,
+        "win_cup": 0.0228
+      },
+      {
+        "team": "Japan",
+        "win_group": 0.4156,
+        "advance": 0.9056,
+        "reach_r32": 0.9056,
+        "reach_r16": 0.4682,
+        "reach_qf": 0.2656,
+        "reach_sf": 0.1244,
+        "reach_final": 0.0491,
+        "win_cup": 0.0199
+      },
+      {
+        "team": "Morocco",
+        "win_group": 0.3194,
+        "advance": 0.8797,
+        "reach_r32": 0.8797,
+        "reach_r16": 0.4571,
+        "reach_qf": 0.2498,
+        "reach_sf": 0.1192,
+        "reach_final": 0.0452,
+        "win_cup": 0.0172
+      },
+      {
+        "team": "Belgium",
+        "win_group": 0.4861,
+        "advance": 0.8973,
+        "reach_r32": 0.8973,
+        "reach_r16": 0.5385,
+        "reach_qf": 0.2656,
+        "reach_sf": 0.0982,
+        "reach_final": 0.0443,
+        "win_cup": 0.0161
+      },
+      {
+        "team": "Switzerland",
+        "win_group": 0.4286,
+        "advance": 0.9572,
+        "reach_r32": 0.9572,
+        "reach_r16": 0.5892,
+        "reach_qf": 0.2737,
+        "reach_sf": 0.1088,
+        "reach_final": 0.041,
+        "win_cup": 0.0153
+      },
+      {
+        "team": "Uruguay",
+        "win_group": 0.1751,
+        "advance": 0.9126,
+        "reach_r32": 0.9126,
+        "reach_r16": 0.3591,
+        "reach_qf": 0.1962,
+        "reach_sf": 0.0959,
+        "reach_final": 0.0408,
+        "win_cup": 0.0137
+      },
+      {
+        "team": "Croatia",
+        "win_group": 0.2716,
+        "advance": 0.8823,
+        "reach_r32": 0.8823,
+        "reach_r16": 0.4554,
+        "reach_qf": 0.1834,
+        "reach_sf": 0.0837,
+        "reach_final": 0.0346,
+        "win_cup": 0.0126
+      },
+      {
+        "team": "Turkey",
+        "win_group": 0.3222,
+        "advance": 0.7623,
+        "reach_r32": 0.7623,
+        "reach_r16": 0.4519,
+        "reach_qf": 0.2105,
+        "reach_sf": 0.081,
+        "reach_final": 0.034,
+        "win_cup": 0.0123
+      },
+      {
+        "team": "Norway",
+        "win_group": 0.2028,
+        "advance": 0.7847,
+        "reach_r32": 0.7847,
+        "reach_r16": 0.4117,
+        "reach_qf": 0.1965,
+        "reach_sf": 0.0849,
+        "reach_final": 0.0304,
+        "win_cup": 0.0103
+      },
+      {
+        "team": "Canada",
+        "win_group": 0.5316,
+        "advance": 0.9722,
+        "reach_r32": 0.9722,
+        "reach_r16": 0.5903,
+        "reach_qf": 0.2705,
+        "reach_sf": 0.082,
+        "reach_final": 0.026,
+        "win_cup": 0.0074
+      },
+      {
+        "team": "United States",
+        "win_group": 0.2461,
+        "advance": 0.6909,
+        "reach_r32": 0.6909,
+        "reach_r16": 0.3676,
+        "reach_qf": 0.1511,
+        "reach_sf": 0.0531,
+        "reach_final": 0.0195,
+        "win_cup": 0.006
+      },
+      {
+        "team": "Paraguay",
+        "win_group": 0.2287,
+        "advance": 0.6706,
+        "reach_r32": 0.6706,
+        "reach_r16": 0.3455,
+        "reach_qf": 0.1399,
+        "reach_sf": 0.0473,
+        "reach_final": 0.0176,
+        "win_cup": 0.0055
+      },
+      {
+        "team": "Senegal",
+        "win_group": 0.1445,
+        "advance": 0.7002,
+        "reach_r32": 0.7002,
+        "reach_r16": 0.3257,
+        "reach_qf": 0.1411,
+        "reach_sf": 0.0529,
+        "reach_final": 0.0177,
+        "win_cup": 0.0053
+      },
+      {
+        "team": "Iran",
+        "win_group": 0.293,
+        "advance": 0.7987,
+        "reach_r32": 0.7987,
+        "reach_r16": 0.3851,
+        "reach_qf": 0.1437,
+        "reach_sf": 0.0441,
+        "reach_final": 0.0159,
+        "win_cup": 0.0046
+      },
+      {
+        "team": "Australia",
+        "win_group": 0.2031,
+        "advance": 0.6352,
+        "reach_r32": 0.6352,
+        "reach_r16": 0.3158,
+        "reach_qf": 0.1206,
+        "reach_sf": 0.0394,
+        "reach_final": 0.0137,
+        "win_cup": 0.0041
+      },
+      {
+        "team": "South Korea",
+        "win_group": 0.185,
+        "advance": 0.7925,
+        "reach_r32": 0.7925,
+        "reach_r16": 0.385,
+        "reach_qf": 0.1405,
+        "reach_sf": 0.0459,
+        "reach_final": 0.0126,
+        "win_cup": 0.0034
+      },
+      {
+        "team": "Austria",
+        "win_group": 0.0981,
+        "advance": 0.6601,
+        "reach_r32": 0.6601,
+        "reach_r16": 0.2093,
+        "reach_qf": 0.0909,
+        "reach_sf": 0.0317,
+        "reach_final": 0.0113,
+        "win_cup": 0.0033
+      },
+      {
+        "team": "Algeria",
+        "win_group": 0.0888,
+        "advance": 0.6377,
+        "reach_r32": 0.6377,
+        "reach_r16": 0.1951,
+        "reach_qf": 0.0835,
+        "reach_sf": 0.0283,
+        "reach_final": 0.0091,
+        "win_cup": 0.0023
+      },
+      {
+        "team": "Panama",
+        "win_group": 0.1079,
+        "advance": 0.6939,
+        "reach_r32": 0.6939,
+        "reach_r16": 0.2374,
+        "reach_qf": 0.0697,
+        "reach_sf": 0.0201,
+        "reach_final": 0.0059,
+        "win_cup": 0.0013
+      },
+      {
+        "team": "Scotland",
+        "win_group": 0.0975,
+        "advance": 0.6043,
+        "reach_r32": 0.6043,
+        "reach_r16": 0.1911,
+        "reach_qf": 0.0682,
+        "reach_sf": 0.0188,
+        "reach_final": 0.0045,
+        "win_cup": 0.0011
+      },
+      {
+        "team": "Egypt",
+        "win_group": 0.148,
+        "advance": 0.613,
+        "reach_r32": 0.613,
+        "reach_r16": 0.2193,
+        "reach_qf": 0.0586,
+        "reach_sf": 0.013,
+        "reach_final": 0.0031,
+        "win_cup": 0.0008
+      },
+      {
+        "team": "Ivory Coast",
+        "win_group": 0.0929,
+        "advance": 0.6615,
+        "reach_r32": 0.6615,
+        "reach_r16": 0.2199,
+        "reach_qf": 0.0635,
+        "reach_sf": 0.016,
+        "reach_final": 0.0034,
+        "win_cup": 0.0007
+      },
+      {
+        "team": "Uzbekistan",
+        "win_group": 0.0734,
+        "advance": 0.5027,
+        "reach_r32": 0.5027,
+        "reach_r16": 0.1559,
+        "reach_qf": 0.041,
+        "reach_sf": 0.012,
+        "reach_final": 0.0033,
+        "win_cup": 0.0007
+      },
+      {
+        "team": "Czech Republic",
+        "win_group": 0.0913,
+        "advance": 0.6224,
+        "reach_r32": 0.6224,
+        "reach_r16": 0.227,
+        "reach_qf": 0.0637,
+        "reach_sf": 0.0151,
+        "reach_final": 0.003,
+        "win_cup": 0.0006
+      },
+      {
+        "team": "DR Congo",
+        "win_group": 0.0407,
+        "advance": 0.3461,
+        "reach_r32": 0.3461,
+        "reach_r16": 0.087,
+        "reach_qf": 0.0179,
+        "reach_sf": 0.0042,
+        "reach_final": 0.0007,
+        "win_cup": 0.0001
+      },
+      {
+        "team": "Jordan",
+        "win_group": 0.0309,
+        "advance": 0.3549,
+        "reach_r32": 0.3549,
+        "reach_r16": 0.0775,
+        "reach_qf": 0.024,
+        "reach_sf": 0.0047,
+        "reach_final": 0.0011,
+        "win_cup": 0.0001
+      },
+      {
+        "team": "Sweden",
+        "win_group": 0.0657,
+        "advance": 0.4632,
+        "reach_r32": 0.4632,
+        "reach_r16": 0.1138,
+        "reach_qf": 0.0314,
+        "reach_sf": 0.0064,
+        "reach_final": 0.0012,
+        "win_cup": 0.0001
+      },
+      {
+        "team": "Tunisia",
+        "win_group": 0.0515,
+        "advance": 0.3919,
+        "reach_r32": 0.3919,
+        "reach_r16": 0.0864,
+        "reach_qf": 0.021,
+        "reach_sf": 0.004,
+        "reach_final": 0.0008,
+        "win_cup": 0.0001
+      },
+      {
+        "team": "Bosnia and Herzegovina",
+        "win_group": 0.0294,
+        "advance": 0.4246,
+        "reach_r32": 0.4246,
+        "reach_r16": 0.0825,
+        "reach_qf": 0.0141,
+        "reach_sf": 0.0013,
+        "reach_final": 0.0001,
+        "win_cup": 0.0
+      },
+      {
+        "team": "Cape Verde",
+        "win_group": 0.0066,
+        "advance": 0.2462,
+        "reach_r32": 0.2462,
+        "reach_r16": 0.0338,
+        "reach_qf": 0.0057,
+        "reach_sf": 0.0004,
+        "reach_final": 0.0001,
+        "win_cup": 0.0
+      },
+      {
+        "team": "Curaçao",
+        "win_group": 0.0093,
+        "advance": 0.147,
+        "reach_r32": 0.147,
+        "reach_r16": 0.0188,
+        "reach_qf": 0.0019,
+        "reach_sf": 0.0002,
+        "reach_final": 0.0,
+        "win_cup": 0.0
+      },
+      {
+        "team": "Ghana",
+        "win_group": 0.0093,
+        "advance": 0.1551,
+        "reach_r32": 0.1551,
+        "reach_r16": 0.0189,
+        "reach_qf": 0.002,
+        "reach_sf": 0.0002,
+        "reach_final": 0.0,
+        "win_cup": 0.0
+      },
+      {
+        "team": "Haiti",
+        "win_group": 0.0244,
+        "advance": 0.2541,
+        "reach_r32": 0.2541,
+        "reach_r16": 0.0436,
+        "reach_qf": 0.01,
+        "reach_sf": 0.0016,
+        "reach_final": 0.0002,
+        "win_cup": 0.0
+      },
+      {
+        "team": "Iraq",
+        "win_group": 0.0261,
+        "advance": 0.256,
+        "reach_r32": 0.256,
+        "reach_r16": 0.066,
+        "reach_qf": 0.0157,
+        "reach_sf": 0.0024,
+        "reach_final": 0.0004,
+        "win_cup": 0.0
+      },
+      {
+        "team": "New Zealand",
+        "win_group": 0.0729,
+        "advance": 0.4163,
+        "reach_r32": 0.4163,
+        "reach_r16": 0.1073,
+        "reach_qf": 0.0211,
+        "reach_sf": 0.0033,
+        "reach_final": 0.0005,
+        "win_cup": 0.0
+      },
+      {
+        "team": "Qatar",
+        "win_group": 0.0104,
+        "advance": 0.2266,
+        "reach_r32": 0.2266,
+        "reach_r16": 0.0278,
+        "reach_qf": 0.003,
+        "reach_sf": 0.0002,
+        "reach_final": 0.0,
+        "win_cup": 0.0
+      },
+      {
+        "team": "Saudi Arabia",
+        "win_group": 0.0106,
+        "advance": 0.3278,
+        "reach_r32": 0.3278,
+        "reach_r16": 0.0526,
+        "reach_qf": 0.0109,
+        "reach_sf": 0.0015,
+        "reach_final": 0.0002,
+        "win_cup": 0.0
+      },
+      {
+        "team": "South Africa",
+        "win_group": 0.0246,
+        "advance": 0.2773,
+        "reach_r32": 0.2773,
+        "reach_r16": 0.0601,
+        "reach_qf": 0.0098,
+        "reach_sf": 0.0011,
+        "reach_final": 0.0001,
+        "win_cup": 0.0
+      }
+    ],
+    "groups": [
+      {
+        "group": "A",
+        "expected_table": [
+          {
+            "team": "Mexico",
+            "exp_points": 6.79
+          },
+          {
+            "team": "South Korea",
+            "exp_points": 4.44
+          },
+          {
+            "team": "Czech Republic",
+            "exp_points": 3.45
+          },
+          {
+            "team": "South Africa",
+            "exp_points": 1.94
+          }
+        ]
+      },
+      {
+        "group": "B",
+        "expected_table": [
+          {
+            "team": "Canada",
+            "exp_points": 6.48
+          },
+          {
+            "team": "Switzerland",
+            "exp_points": 6.09
+          },
+          {
+            "team": "Bosnia and Herzegovina",
+            "exp_points": 2.53
+          },
+          {
+            "team": "Qatar",
+            "exp_points": 1.7
+          }
+        ]
+      },
+      {
+        "group": "C",
+        "expected_table": [
+          {
+            "team": "Brazil",
+            "exp_points": 6.2
+          },
+          {
+            "team": "Morocco",
+            "exp_points": 5.19
+          },
+          {
+            "team": "Scotland",
+            "exp_points": 3.37
+          },
+          {
+            "team": "Haiti",
+            "exp_points": 1.83
+          }
+        ]
+      },
+      {
+        "group": "D",
+        "expected_table": [
+          {
+            "team": "Turkey",
+            "exp_points": 4.53
+          },
+          {
+            "team": "United States",
+            "exp_points": 4.06
+          },
+          {
+            "team": "Paraguay",
+            "exp_points": 3.94
+          },
+          {
+            "team": "Australia",
+            "exp_points": 3.74
+          }
+        ]
+      },
+      {
+        "group": "E",
+        "expected_table": [
+          {
+            "team": "Ecuador",
+            "exp_points": 6.04
+          },
+          {
+            "team": "Germany",
+            "exp_points": 5.84
+          },
+          {
+            "team": "Ivory Coast",
+            "exp_points": 3.54
+          },
+          {
+            "team": "Curaçao",
+            "exp_points": 1.31
+          }
+        ]
+      },
+      {
+        "group": "F",
+        "expected_table": [
+          {
+            "team": "Netherlands",
+            "exp_points": 5.77
+          },
+          {
+            "team": "Japan",
+            "exp_points": 5.55
+          },
+          {
+            "team": "Sweden",
+            "exp_points": 2.76
+          },
+          {
+            "team": "Tunisia",
+            "exp_points": 2.45
+          }
+        ]
+      },
+      {
+        "group": "G",
+        "expected_table": [
+          {
+            "team": "Belgium",
+            "exp_points": 5.6
+          },
+          {
+            "team": "Iran",
+            "exp_points": 4.66
+          },
+          {
+            "team": "Egypt",
+            "exp_points": 3.54
+          },
+          {
+            "team": "New Zealand",
+            "exp_points": 2.61
+          }
+        ]
+      },
+      {
+        "group": "H",
+        "expected_table": [
+          {
+            "team": "Spain",
+            "exp_points": 7.66
+          },
+          {
+            "team": "Uruguay",
+            "exp_points": 5.25
+          },
+          {
+            "team": "Saudi Arabia",
+            "exp_points": 2.18
+          },
+          {
+            "team": "Cape Verde",
+            "exp_points": 1.84
+          }
+        ]
+      },
+      {
+        "group": "I",
+        "expected_table": [
+          {
+            "team": "France",
+            "exp_points": 6.42
+          },
+          {
+            "team": "Norway",
+            "exp_points": 4.41
+          },
+          {
+            "team": "Senegal",
+            "exp_points": 3.88
+          },
+          {
+            "team": "Iraq",
+            "exp_points": 1.86
+          }
+        ]
+      },
+      {
+        "group": "J",
+        "expected_table": [
+          {
+            "team": "Argentina",
+            "exp_points": 7.13
+          },
+          {
+            "team": "Austria",
+            "exp_points": 3.67
+          },
+          {
+            "team": "Algeria",
+            "exp_points": 3.54
+          },
+          {
+            "team": "Jordan",
+            "exp_points": 2.29
+          }
+        ]
+      },
+      {
+        "group": "K",
+        "expected_table": [
+          {
+            "team": "Colombia",
+            "exp_points": 5.88
+          },
+          {
+            "team": "Portugal",
+            "exp_points": 5.49
+          },
+          {
+            "team": "Uzbekistan",
+            "exp_points": 2.93
+          },
+          {
+            "team": "DR Congo",
+            "exp_points": 2.26
+          }
+        ]
+      },
+      {
+        "group": "L",
+        "expected_table": [
+          {
+            "team": "England",
+            "exp_points": 6.53
+          },
+          {
+            "team": "Croatia",
+            "exp_points": 5.09
+          },
+          {
+            "team": "Panama",
+            "exp_points": 3.73
+          },
+          {
+            "team": "Ghana",
+            "exp_points": 1.35
+          }
+        ]
+      }
+    ]
+  },
+  "backtest": {
+    "tournament_tested": "2022",
+    "n_matches": 64,
+    "model": {
+      "a": 0.1842542461977606,
+      "b": 0.7554585245447651,
+      "rho": -0.04804295037767893
+    },
+    "brier": 0.6129,
+    "log_loss": 1.0498,
+    "brier_uniform_baseline": 0.6667,
+    "brier_base_rate_baseline": 0.6497,
+    "calibration": [
+      {
+        "bucket": "0%-20%",
+        "n": 40,
+        "predicted": 0.1405613388246891,
+        "actual": 0.2
+      },
+      {
+        "bucket": "20%-40%",
+        "n": 94,
+        "predicted": 0.2710446357026745,
+        "actual": 0.2765957446808511
+      },
+      {
+        "bucket": "40%-60%",
+        "n": 38,
+        "predicted": 0.5011945972323967,
+        "actual": 0.4473684210526316
+      },
+      {
+        "bucket": "60%-80%",
+        "n": 18,
+        "predicted": 0.6735883610101716,
+        "actual": 0.7222222222222222
+      },
+      {
+        "bucket": "80%-100%",
+        "n": 2,
+        "predicted": 0.8646827489734352,
+        "actual": 0.0
+      }
+    ],
+    "holdout": {
+      "scope": "all competitive internationals 2018+, walk-forward",
+      "n_matches": 5836,
+      "brier": 0.4974,
+      "log_loss": 0.8482,
+      "calibration": [
+        {
+          "bucket": "0%-10%",
+          "n": 2256,
+          "predicted": 0.0509,
+          "actual": 0.043
+        },
+        {
+          "bucket": "10%-20%",
+          "n": 2992,
+          "predicted": 0.1526,
+          "actual": 0.139
+        },
+        {
+          "bucket": "20%-30%",
+          "n": 5585,
+          "predicted": 0.2581,
+          "actual": 0.26
+        },
+        {
+          "bucket": "30%-40%",
+          "n": 1493,
+          "predicted": 0.3498,
+          "actual": 0.3516
+        },
+        {
+          "bucket": "40%-50%",
+          "n": 1312,
+          "predicted": 0.4489,
+          "actual": 0.4505
+        },
+        {
+          "bucket": "50%-60%",
+          "n": 1129,
+          "predicted": 0.5501,
+          "actual": 0.5607
+        },
+        {
+          "bucket": "60%-70%",
+          "n": 981,
+          "predicted": 0.6486,
+          "actual": 0.6534
+        },
+        {
+          "bucket": "70%-80%",
+          "n": 771,
+          "predicted": 0.747,
+          "actual": 0.7613
+        },
+        {
+          "bucket": "80%-90%",
+          "n": 571,
+          "predicted": 0.8454,
+          "actual": 0.8651
+        },
+        {
+          "bucket": "90%-100%",
+          "n": 418,
+          "predicted": 0.9467,
+          "actual": 0.9569
+        }
+      ]
+    }
+  }
+}
