@@ -50,13 +50,22 @@ body {
   font-weight: 600;
 }
 
-/* faint vertical pitch-line texture for hero surfaces */
+/* faint vertical pitch-line texture for hero surfaces — masked so the
+   lines dissolve before they can read as empty table cells */
 .pitchlines {
+  position: relative;
+}
+.pitchlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image: repeating-linear-gradient(
     90deg,
     transparent 0px,
     transparent 79px,
-    color-mix(in srgb, var(--color-line) 55%, transparent) 79px,
-    color-mix(in srgb, var(--color-line) 55%, transparent) 80px
+    color-mix(in srgb, var(--color-line) 38%, transparent) 79px,
+    color-mix(in srgb, var(--color-line) 38%, transparent) 80px
   );
+  mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
 }

@@ -80,13 +80,13 @@ export default function Home() {
             <li key={t.team} className={i > 0 ? "border-t border-line" : ""}>
               <Link
                 href={`/team/${slugify(t.team)}`}
-                className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-panel2"
+                className="flex items-center gap-2.5 px-4 py-3 transition-colors hover:bg-panel2 sm:gap-4"
               >
                 <span className="num w-5 text-right text-[13px] text-dim">
                   {i + 1}
                 </span>
                 <TeamBadge team={t.team} size="sm" />
-                <span className="w-40 shrink-0 truncate text-[14px] font-semibold sm:w-56">
+                <span className="w-24 shrink-0 truncate text-[13.5px] font-semibold sm:w-56 sm:text-[14px]">
                   {t.team}
                 </span>
                 <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-panel2">

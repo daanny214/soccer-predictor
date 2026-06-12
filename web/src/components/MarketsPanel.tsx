@@ -7,8 +7,16 @@ import { fairOdds, fifaCode, pct } from "@/lib/format";
 
 function Row({ label, p }: { label: string; p: number }) {
   return (
-    <div className="flex items-center gap-3">
-      <dt className="w-44 shrink-0 text-[13.5px] text-mut">{label}</dt>
+    <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+      {/* on phones the label gets its own line with the numbers, and the
+          bar takes the full width below — nothing fights for space */}
+      <dt className="flex items-baseline justify-between text-[13.5px] text-mut sm:block sm:w-44 sm:shrink-0">
+        <span className="truncate">{label}</span>
+        <span className="num ml-3 shrink-0 text-[12px] sm:hidden">
+          <span className="font-semibold text-ink">{pct(p)}</span>
+          <span className="ml-1.5 text-dim">{fairOdds(p)}</span>
+        </span>
+      </dt>
       <dd className="flex flex-1 items-center gap-3">
         <span className="h-2 flex-1 overflow-hidden rounded-full bg-panel2">
           <span
@@ -16,10 +24,10 @@ function Row({ label, p }: { label: string; p: number }) {
             style={{ width: `${p * 100}%` }}
           />
         </span>
-        <span className="num w-11 shrink-0 text-right text-[13px] font-semibold">
+        <span className="num hidden w-11 shrink-0 text-right text-[13px] font-semibold sm:block">
           {pct(p)}
         </span>
-        <span className="num w-11 shrink-0 text-right text-[11px] text-dim">
+        <span className="num hidden w-11 shrink-0 text-right text-[11px] text-dim sm:block">
           {fairOdds(p)}
         </span>
       </dd>
