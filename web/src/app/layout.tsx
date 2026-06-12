@@ -25,6 +25,14 @@ export const metadata: Metadata = {
   },
   description:
     "Honest, data-driven probability forecasts for every 2026 FIFA World Cup match — powered by Elo ratings and 50,000 tournament simulations, with a published track record. Estimates, not guarantees.",
+  openGraph: {
+    siteName: "DannyOdds",
+    type: "website",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
