@@ -4,6 +4,9 @@ import { useState } from "react";
 import { ChevronDown, ChevronUp, Goal } from "lucide-react";
 import type { Fixture } from "@/lib/types";
 import { fairOdds, fifaCode, pct } from "@/lib/format";
+import { liveKey } from "@/lib/live";
+import { liveMarkets, parseMinute } from "@/lib/liveModel";
+import { useLiveMatches } from "./LiveProvider";
 
 function Row({ label, p }: { label: string; p: number }) {
   return (
@@ -39,52 +42,66 @@ function GroupLabel({ children }: { children: React.ReactNode }) {
   return <div className="label pt-2 pb-0.5">{children}</div>;
 }
 
-/** Headline goals markets with an expander revealing the full book. */
+/** Headline goals markets with an expander revealing the full book.
+ * While the match is live, every number re-prices from score + clock. */
 export function MarketsPanel({ fixture: f }: { fixture: Fixture }) {
   const [open, setOpen] = useState(false);
   const h = fifaCode(f.home);
   const a = fifaCode(f.away);
 
+  const matches = useLiveMatches();
+  const m = f.result ? undefined : matches.get(liveKey(f.home, f.away));
+  const live =
+    m?.state === "in"
+      ? liveMarkets(f.lambdas, m.homeScore, m.awayScore, parseMinute(m.clock))
+      : undefined;
+  const book = live ?? f;
+
   return (
     <section className="rounded-xl border border-line bg-panel p-5">
-      <div className="mb-4 flex items-baseline justify-between">
+      <div className="mb-4 flex items-baseline justify-between gap-2">
         <h2 className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-mut">
           <Goal size={15} className="text-pitch" /> Goals &amp; markets
+          {live && (
+            <span className="num rounded-full border border-pitch/40 bg-pitch/10 px-2 py-0.5 text-[10px] font-bold normal-case tracking-normal text-pitch">
+              LIVE
+            </span>
+          )}
         </h2>
         <span className="num text-[10px] text-dim">% · fair odds</span>
       </div>
 
       <dl className="space-y-3.5">
-        <Row label="Over 1.5 goals" p={f.goals.over15} />
-        <Row label="Over 2.5 goals" p={f.goals.over25} />
-        <Row label="Under 2.5 goals" p={f.goals.under25} />
-        <Row label="Both teams to score" p={f.goals.btts} />
+        <Row label="Over 1.5 goals" p={book.goals.over15} />
+        <Row label="Over 2.5 goals" p={book.goals.over25} />
+        <Row label="Under 2.5 goals" p={book.goals.under25} />
+        <Row label="Both teams to score" p={book.goals.btts} />
 
         {open && (
           <>
             <GroupLabel>Goal lines</GroupLabel>
-            <Row label="Over 0.5 goals" p={f.goals.over05} />
-            <Row label="Over 3.5 goals" p={f.goals.over35} />
+            <Row label="Over 0.5 goals" p={book.goals.over05} />
+            <Row label="Over 3.5 goals" p={book.goals.over35} />
 
             <GroupLabel>Team goals</GroupLabel>
-            <Row label={`${h} over 0.5`} p={f.team_goals.home_over05} />
-            <Row label={`${h} over 1.5`} p={f.team_goals.home_over15} />
-            <Row label={`${a} over 0.5`} p={f.team_goals.away_over05} />
-            <Row label={`${a} over 1.5`} p={f.team_goals.away_over15} />
+            <Row label={`${h} over 0.5`} p={book.team_goals.home_over05} />
+            <Row label={`${h} over 1.5`} p={book.team_goals.home_over15} />
+            <Row label={`${a} over 0.5`} p={book.team_goals.away_over05} />
+            <Row label={`${a} over 1.5`} p={book.team_goals.away_over15} />
 
             <GroupLabel>Result specials</GroupLabel>
-            <Row label={`Draw no bet · ${h}`} p={f.draw_no_bet.home} />
-            <Row label={`Draw no bet · ${a}`} p={f.draw_no_bet.away} />
-            <Row label={`${h} wins by 2+`} p={f.handicap.home_minus15} />
-            <Row label={`${a} wins by 2+`} p={f.handicap.away_minus15} />
-            <Row label={`${h} win to nil`} p={f.win_to_nil.home} />
-            <Row label={`${a} win to nil`} p={f.win_to_nil.away} />
-            <Row label={`${h} clean sheet`} p={f.clean_sheet.home} />
-            <Row label={`${a} clean sheet`} p={f.clean_sheet.away} />
+            <Row label={`Draw no bet · ${h}`} p={book.draw_no_bet.home} />
+            <Row label={`Draw no bet · ${a}`} p={book.draw_no_bet.away} />
+            <Row label={`${h} wins by 2+`} p={book.handicap.home_minus15} />
+            <Row label={`${a} wins by 2+`} p={book.handicap.away_minus15} />
+            <Row label={`${h} win to nil`} p={book.win_to_nil.home} />
+            <Row label={`${a} win to nil`} p={book.win_to_nil.away} />
+            <Row label={`${h} clean sheet`} p={book.clean_sheet.home} />
+            <Row label={`${a} clean sheet`} p={book.clean_sheet.away} />
 
             <GroupLabel>Exact total goals</GroupLabel>
             <div className="grid grid-cols-6 gap-1.5">
-              {f.total_goals_dist.map((p, k) => (
+              {book.total_goals_dist.map((p, k) => (
                 <div
                   key={k}
                   className="rounded-lg border border-line bg-panel2 py-2 text-center"

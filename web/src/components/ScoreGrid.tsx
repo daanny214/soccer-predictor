@@ -12,7 +12,7 @@ export function ScoreGrid({
   home: string;
   away: string;
 }) {
-  const max = Math.max(...grid.flat());
+  const max = Math.max(...grid.flat()) || 1;
   return (
     <div>
       <div className="num mb-1.5 flex items-baseline justify-between text-[10px] text-dim">
