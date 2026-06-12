@@ -10,6 +10,7 @@ import {
   teamFromSlug,
 } from "@/lib/data";
 import { pct1, slugify } from "@/lib/format";
+import type { TeamForecast } from "@/lib/types";
 import { TeamBadge } from "@/components/TeamBadge";
 import { FormDots } from "@/components/FormDots";
 import { FixtureCard } from "@/components/FixtureCard";
@@ -33,7 +34,7 @@ export async function generateMetadata({
   };
 }
 
-const STAGES: { key: keyof ReturnType<typeof stageProbs>; label: string }[] = [
+const STAGES: { key: Exclude<keyof TeamForecast, "team">; label: string }[] = [
   { key: "win_group", label: "Win the group" },
   { key: "advance", label: "Reach last 32" },
   { key: "reach_r16", label: "Reach last 16" },
@@ -42,10 +43,6 @@ const STAGES: { key: keyof ReturnType<typeof stageProbs>; label: string }[] = [
   { key: "reach_final", label: "Reach the final" },
   { key: "win_cup", label: "Champions" },
 ];
-
-function stageProbs(f: NonNullable<ReturnType<typeof getForecast>>) {
-  return f;
-}
 
 export default async function TeamPage({
   params,

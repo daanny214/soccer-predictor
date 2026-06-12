@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GitFork, Table2, Trophy } from "lucide-react";
-import { cupRace, data, GROUP_NAMES } from "@/lib/data";
+import { cupRace, data } from "@/lib/data";
 import { pct1, slugify } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 import { Bracket } from "@/components/Bracket";

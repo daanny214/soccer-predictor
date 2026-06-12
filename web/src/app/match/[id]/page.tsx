@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowRight,
-  CalendarDays,
-  Info,
-  MapPin,
-  Sigma,
-} from "lucide-react";
+import { ArrowRight, CalendarDays, Info, MapPin } from "lucide-react";
 import { MarketsPanel } from "@/components/MarketsPanel";
+import { ScorelinesPanel } from "@/components/ScorelinesPanel";
 import { data, getFixture, getForecast, getRating } from "@/lib/data";
 import {
   confidenceLabel,
@@ -18,7 +13,6 @@ import {
   pct1,
   slugify,
 } from "@/lib/format";
-import { ScoreGrid } from "@/components/ScoreGrid";
 import { TeamBadge } from "@/components/TeamBadge";
 import { ProbBar } from "@/components/ProbBar";
 import { FormDots } from "@/components/FormDots";
@@ -179,27 +173,7 @@ export default async function MatchPage({
       <div className="mb-8 grid items-start gap-4 md:grid-cols-2">
         <MarketsPanel fixture={f} />
 
-        {/* scoreline map */}
-        <section className="rounded-xl border border-line bg-panel p-5">
-          <h2 className="mb-4 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-mut">
-            <Sigma size={15} className="text-gold" /> Scoreline map
-          </h2>
-          <ScoreGrid grid={f.score_grid} home={f.home} away={f.away} />
-          <div className="mt-4 flex flex-wrap gap-2">
-            {f.scorelines.slice(0, 3).map((s) => (
-              <span
-                key={s.score}
-                className="num inline-flex items-center gap-1.5 rounded-full border border-line2 bg-panel2 px-2.5 py-1 text-[12px]"
-              >
-                <span className="font-bold">{s.score}</span>
-                <span className="text-mut">{pct1(s.p)}</span>
-              </span>
-            ))}
-            <span className="num inline-flex items-center px-1 py-1 text-[11px] text-dim">
-              most likely exact scores
-            </span>
-          </div>
-        </section>
+        <ScorelinesPanel fixture={f} />
       </div>
 
       {/* teams */}
