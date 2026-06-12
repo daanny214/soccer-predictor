@@ -1,0 +1,114 @@
+"use client";
+
+import { useState } from "react";
+import { ChevronDown, ChevronUp, Goal } from "lucide-react";
+import type { Fixture } from "@/lib/types";
+import { fairOdds, fifaCode, pct } from "@/lib/format";
+
+function Row({ label, p }: { label: string; p: number }) {
+  return (
+    <div className="flex items-center gap-3">
+      <dt className="w-44 shrink-0 text-[13.5px] text-mut">{label}</dt>
+      <dd className="flex flex-1 items-center gap-3">
+        <span className="h-2 flex-1 overflow-hidden rounded-full bg-panel2">
+          <span
+            className="block h-full rounded-full bg-away"
+            style={{ width: `${p * 100}%` }}
+          />
+        </span>
+        <span className="num w-11 shrink-0 text-right text-[13px] font-semibold">
+          {pct(p)}
+        </span>
+        <span className="num w-11 shrink-0 text-right text-[11px] text-dim">
+          {fairOdds(p)}
+        </span>
+      </dd>
+    </div>
+  );
+}
+
+function GroupLabel({ children }: { children: React.ReactNode }) {
+  return <div className="label pt-2 pb-0.5">{children}</div>;
+}
+
+/** Headline goals markets with an expander revealing the full book. */
+export function MarketsPanel({ fixture: f }: { fixture: Fixture }) {
+  const [open, setOpen] = useState(false);
+  const h = fifaCode(f.home);
+  const a = fifaCode(f.away);
+
+  return (
+    <section className="rounded-xl border border-line bg-panel p-5">
+      <div className="mb-4 flex items-baseline justify-between">
+        <h2 className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-mut">
+          <Goal size={15} className="text-pitch" /> Goals &amp; markets
+        </h2>
+        <span className="num text-[10px] text-dim">% · fair odds</span>
+      </div>
+
+      <dl className="space-y-3.5">
+        <Row label="Over 1.5 goals" p={f.goals.over15} />
+        <Row label="Over 2.5 goals" p={f.goals.over25} />
+        <Row label="Under 2.5 goals" p={f.goals.under25} />
+        <Row label="Both teams to score" p={f.goals.btts} />
+
+        {open && (
+          <>
+            <GroupLabel>Goal lines</GroupLabel>
+            <Row label="Over 0.5 goals" p={f.goals.over05} />
+            <Row label="Over 3.5 goals" p={f.goals.over35} />
+
+            <GroupLabel>Team goals</GroupLabel>
+            <Row label={`${h} over 0.5`} p={f.team_goals.home_over05} />
+            <Row label={`${h} over 1.5`} p={f.team_goals.home_over15} />
+            <Row label={`${a} over 0.5`} p={f.team_goals.away_over05} />
+            <Row label={`${a} over 1.5`} p={f.team_goals.away_over15} />
+
+            <GroupLabel>Result specials</GroupLabel>
+            <Row label={`Draw no bet · ${h}`} p={f.draw_no_bet.home} />
+            <Row label={`Draw no bet · ${a}`} p={f.draw_no_bet.away} />
+            <Row label={`${h} wins by 2+`} p={f.handicap.home_minus15} />
+            <Row label={`${a} wins by 2+`} p={f.handicap.away_minus15} />
+            <Row label={`${h} win to nil`} p={f.win_to_nil.home} />
+            <Row label={`${a} win to nil`} p={f.win_to_nil.away} />
+            <Row label={`${h} clean sheet`} p={f.clean_sheet.home} />
+            <Row label={`${a} clean sheet`} p={f.clean_sheet.away} />
+
+            <GroupLabel>Exact total goals</GroupLabel>
+            <div className="grid grid-cols-6 gap-1.5">
+              {f.total_goals_dist.map((p, k) => (
+                <div
+                  key={k}
+                  className="rounded-lg border border-line bg-panel2 py-2 text-center"
+                >
+                  <div className="num text-[12.5px] font-semibold">
+                    {pct(p)}
+                  </div>
+                  <div className="num text-[10px] text-dim">
+                    {k === 5 ? "5+" : k}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </dl>
+
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-line2 py-2 text-[12.5px] font-semibold text-mut transition-colors hover:bg-panel2 hover:text-ink"
+      >
+        {open ? (
+          <>
+            <ChevronUp size={14} /> Show fewer markets
+          </>
+        ) : (
+          <>
+            <ChevronDown size={14} /> Show 17 more markets
+          </>
+        )}
+      </button>
+    </section>
+  );
+}

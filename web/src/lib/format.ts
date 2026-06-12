@@ -9,6 +9,12 @@ export function pct1(p: number): string {
   return `${(p * 100).toFixed(1)}%`;
 }
 
+/** Fair decimal odds implied by a probability: 1/p, no margin. */
+export function fairOdds(p: number): string {
+  if (p <= 0.0001) return "—";
+  return (1 / p).toFixed(2);
+}
+
 export function slugify(team: string): string {
   return team
     .normalize("NFD")

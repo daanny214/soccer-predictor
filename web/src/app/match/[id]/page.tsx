@@ -4,13 +4,21 @@ import { notFound } from "next/navigation";
 import {
   ArrowRight,
   CalendarDays,
-  Goal,
   Info,
   MapPin,
   Sigma,
 } from "lucide-react";
+import { MarketsPanel } from "@/components/MarketsPanel";
 import { data, getFixture, getForecast, getRating } from "@/lib/data";
-import { confidenceLabel, fmtDate, pct, pct1, slugify } from "@/lib/format";
+import {
+  confidenceLabel,
+  fairOdds,
+  fmtDate,
+  pct,
+  pct1,
+  slugify,
+} from "@/lib/format";
+import { ScoreGrid } from "@/components/ScoreGrid";
 import { TeamBadge } from "@/components/TeamBadge";
 import { ProbBar } from "@/components/ProbBar";
 import { FormDots } from "@/components/FormDots";
@@ -78,8 +86,6 @@ export default async function MatchPage({
   const f = getFixture(id);
   if (!f) notFound();
 
-  const maxScoreP = f.scorelines[0]?.p ?? 1;
-
   return (
     <div className="py-12">
       {/* header */}
@@ -139,6 +145,9 @@ export default async function MatchPage({
               <div className="mt-1 truncate px-1 text-[12px] text-mut">
                 {name}
               </div>
+              <div className="num text-[10.5px] text-dim">
+                fair odds {fairOdds(p)}
+              </div>
             </div>
           ))}
         </div>
@@ -167,66 +176,29 @@ export default async function MatchPage({
         </div>
       </section>
 
-      <div className="mb-8 grid gap-4 md:grid-cols-2">
-        {/* goals markets */}
-        <section className="rounded-xl border border-line bg-panel p-5">
-          <h2 className="mb-4 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-mut">
-            <Goal size={15} className="text-pitch" /> Goals markets
-          </h2>
-          <dl className="space-y-3.5">
-            {(
-              [
-                ["Over 0.5 goals", f.goals.over05],
-                ["Over 1.5 goals", f.goals.over15],
-                ["Over 2.5 goals", f.goals.over25],
-                ["Over 3.5 goals", f.goals.over35],
-                ["Under 2.5 goals", f.goals.under25],
-                ["Both teams to score", f.goals.btts],
-              ] as const
-            ).map(([label, p]) => (
-              <div key={label} className="flex items-center gap-3">
-                <dt className="w-44 shrink-0 text-[13.5px] text-mut">
-                  {label}
-                </dt>
-                <dd className="flex flex-1 items-center gap-3">
-                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-panel2">
-                    <span
-                      className="block h-full rounded-full bg-away"
-                      style={{ width: `${p * 100}%` }}
-                    />
-                  </span>
-                  <span className="num w-11 text-right text-[13px] font-semibold">
-                    {pct(p)}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+      <div className="mb-8 grid items-start gap-4 md:grid-cols-2">
+        <MarketsPanel fixture={f} />
 
-        {/* scorelines */}
+        {/* scoreline map */}
         <section className="rounded-xl border border-line bg-panel p-5">
           <h2 className="mb-4 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-mut">
-            <Sigma size={15} className="text-gold" /> Most likely scorelines
+            <Sigma size={15} className="text-gold" /> Scoreline map
           </h2>
-          <ol className="space-y-3">
-            {f.scorelines.map((s) => (
-              <li key={s.score} className="flex items-center gap-3">
-                <span className="num w-12 shrink-0 text-[14px] font-bold">
-                  {s.score}
-                </span>
-                <span className="h-2 flex-1 overflow-hidden rounded-full bg-panel2">
-                  <span
-                    className="block h-full rounded-full bg-gold/80"
-                    style={{ width: `${(s.p / maxScoreP) * 100}%` }}
-                  />
-                </span>
-                <span className="num w-12 text-right text-[12.5px] text-mut">
-                  {pct1(s.p)}
-                </span>
-              </li>
+          <ScoreGrid grid={f.score_grid} home={f.home} away={f.away} />
+          <div className="mt-4 flex flex-wrap gap-2">
+            {f.scorelines.slice(0, 3).map((s) => (
+              <span
+                key={s.score}
+                className="num inline-flex items-center gap-1.5 rounded-full border border-line2 bg-panel2 px-2.5 py-1 text-[12px]"
+              >
+                <span className="font-bold">{s.score}</span>
+                <span className="text-mut">{pct1(s.p)}</span>
+              </span>
             ))}
-          </ol>
+            <span className="num inline-flex items-center px-1 py-1 text-[11px] text-dim">
+              most likely exact scores
+            </span>
+          </div>
         </section>
       </div>
 

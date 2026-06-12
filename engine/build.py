@@ -67,6 +67,15 @@ def fixture_block(fx, ratings, model) -> list[dict]:
             "double_chance": {
                 k: round(v, 4) for k, v in pred["double_chance"].items()
             },
+            "team_goals": {k: round(v, 4) for k, v in pred["team_goals"].items()},
+            "clean_sheet": {k: round(v, 4) for k, v in pred["clean_sheet"].items()},
+            "win_to_nil": {k: round(v, 4) for k, v in pred["win_to_nil"].items()},
+            "draw_no_bet": {k: round(v, 4) for k, v in pred["draw_no_bet"].items()},
+            "handicap": {k: round(v, 4) for k, v in pred["handicap"].items()},
+            "total_goals_dist": [round(p, 4) for p in pred["total_goals_dist"]],
+            "score_grid": [
+                [round(p, 5) for p in row] for row in pred["score_grid"]
+            ],
             "scorelines": [
                 {"score": s["score"], "p": round(s["p"], 4)}
                 for s in pred["scorelines"]

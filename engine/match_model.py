@@ -88,6 +88,7 @@ class MatchModel:
             for a in range(MAX_GOALS + 1)
         ]
         flat.sort(key=lambda x: -x[1])
+        diff = gh - ga
         return {
             "matrix": m,
             "probs": {"home": home, "draw": draw, "away": away},
@@ -97,6 +98,36 @@ class MatchModel:
                 "home_away": home + away,   # 12
                 "draw_away": draw + away,   # X2
             },
+            "team_goals": {
+                "home_over05": float(m[gh >= 1].sum()),
+                "home_over15": float(m[gh >= 2].sum()),
+                "away_over05": float(m[ga >= 1].sum()),
+                "away_over15": float(m[ga >= 2].sum()),
+            },
+            "clean_sheet": {
+                "home": float(m[ga == 0].sum()),
+                "away": float(m[gh == 0].sum()),
+            },
+            "win_to_nil": {
+                "home": float(m[(gh > ga) & (ga == 0)].sum()),
+                "away": float(m[(ga > gh) & (gh == 0)].sum()),
+            },
+            "draw_no_bet": {
+                "home": home / (home + away),
+                "away": away / (home + away),
+            },
+            "handicap": {
+                "home_minus15": float(m[diff >= 2].sum()),  # home by 2+
+                "away_minus15": float(m[diff <= -2].sum()),  # away by 2+
+            },
+            "total_goals_dist": [
+                float(m[total == k].sum()) for k in range(5)
+            ] + [float(m[total >= 5].sum())],  # 0,1,2,3,4,5+
+            # 6x6 corner of the matrix for the scoreline heatmap (0-5 goals
+            # each side covers >99% of matches)
+            "score_grid": [
+                [float(m[h, a]) for a in range(6)] for h in range(6)
+            ],
             "scorelines": [{"score": s, "p": p} for s, p in flat[:top_n]],
         }
 

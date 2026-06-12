@@ -35,6 +35,20 @@ export interface Fixture {
     home_away: number; // 12
     draw_away: number; // X2
   };
+  team_goals: {
+    home_over05: number;
+    home_over15: number;
+    away_over05: number;
+    away_over15: number;
+  };
+  clean_sheet: { home: number; away: number };
+  win_to_nil: { home: number; away: number };
+  draw_no_bet: { home: number; away: number };
+  handicap: { home_minus15: number; away_minus15: number };
+  /** P(total goals = 0,1,2,3,4) then P(5+) */
+  total_goals_dist: number[];
+  /** P[home_goals][away_goals] for 0-5 each side */
+  score_grid: number[][];
   scorelines: { score: string; p: number }[];
   confidence:
     | "close_match"
