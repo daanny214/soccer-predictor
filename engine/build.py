@@ -52,6 +52,7 @@ def fixture_block(fx, ratings, model) -> list[dict]:
         r_a = ratings.get(m.away, elo.START_RATING)
         h = 0.0 if m.neutral else elo.HOME_ADV
         pred = model.predict(r_h + h - r_a)
+        lam_h, lam_a = model.expected_goals(r_h + h - r_a)
         p = pred["probs"]
         entry = {
             "id": m.id,
@@ -63,6 +64,9 @@ def fixture_block(fx, ratings, model) -> list[dict]:
             "home": m.home,
             "away": m.away,
             "probs": {k: round(v, 4) for k, v in p.items()},
+            # expected goals per side — lets the site re-price the match
+            # in-play from the live score and minutes remaining
+            "lambdas": {"home": round(lam_h, 4), "away": round(lam_a, 4)},
             "goals": {k: round(v, 4) for k, v in pred["goals"].items()},
             "double_chance": {
                 k: round(v, 4) for k, v in pred["double_chance"].items()
