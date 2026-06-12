@@ -5,16 +5,9 @@ import { ArrowRight, CalendarDays, Info, MapPin } from "lucide-react";
 import { MarketsPanel } from "@/components/MarketsPanel";
 import { ScorelinesPanel } from "@/components/ScorelinesPanel";
 import { data, getFixture, getForecast, getRating } from "@/lib/data";
-import {
-  confidenceLabel,
-  fairOdds,
-  fmtDate,
-  pct,
-  pct1,
-  slugify,
-} from "@/lib/format";
+import { confidenceLabel, fmtDate, pct, pct1, slugify } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
-import { ProbBar } from "@/components/ProbBar";
+import { ProbsCard } from "@/components/ProbsCard";
 import { FormDots } from "@/components/FormDots";
 import { ConfidenceChip } from "@/components/ConfidenceChip";
 import { LiveScore } from "@/components/LiveScore";
@@ -122,53 +115,8 @@ export default async function MatchPage({
         </span>
       </div>
 
-      {/* 1X2 */}
-      <section className="mb-8 rounded-xl border border-line bg-panel p-5">
-        <div className="mb-4 grid grid-cols-3 text-center">
-          {(
-            [
-              [f.home, f.probs.home, "text-pitch"],
-              ["Draw", f.probs.draw, "text-mut"],
-              [f.away, f.probs.away, "text-away"],
-            ] as const
-          ).map(([name, p, cls]) => (
-            <div key={name}>
-              <div className={`num text-2xl font-bold sm:text-3xl ${cls}`}>
-                {pct(p)}
-              </div>
-              <div className="mt-1 truncate px-1 text-[12px] text-mut">
-                {name}
-              </div>
-              <div className="num text-[10.5px] text-dim">
-                fair odds {fairOdds(p)}
-              </div>
-            </div>
-          ))}
-        </div>
-        <ProbBar probs={f.probs} />
-
-        {/* double chance */}
-        <div className="mt-5 grid grid-cols-3 gap-2.5">
-          {(
-            [
-              [`${f.home} or draw`, "1X", f.double_chance.home_draw],
-              ["Either team wins", "12", f.double_chance.home_away],
-              [`Draw or ${f.away}`, "X2", f.double_chance.draw_away],
-            ] as const
-          ).map(([label, code, p]) => (
-            <div
-              key={code}
-              className="rounded-lg border border-line bg-panel2 px-3 py-2.5 text-center"
-            >
-              <div className="num text-[15px] font-bold">{pct(p)}</div>
-              <div className="mt-0.5 truncate text-[11px] text-mut">
-                {label}
-              </div>
-              <div className="label text-[9px]! text-dim!">{code}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* 1X2 — re-prices itself live while the match is played */}
+      <ProbsCard fixture={f} />
 
       <div className="mb-8 grid items-start gap-4 md:grid-cols-2">
         <MarketsPanel fixture={f} />

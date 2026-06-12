@@ -22,6 +22,8 @@ export interface Fixture {
   home: string;
   away: string;
   probs: Probs;
+  /** pre-match expected goals per side — drives in-play repricing */
+  lambdas: { home: number; away: number };
   goals: {
     over05: number;
     over15: number;
