@@ -88,7 +88,7 @@ export function Bracket() {
           <div className="flex flex-col items-center justify-center gap-2">
             <Trophy size={20} className="text-gold" />
             <MatchBox match={FINAL} />
-            <span className="label !text-[9px]">Jul 19 · East Rutherford</span>
+            <span className="label text-[9px]!">Jul 19 · East Rutherford</span>
           </div>
           <Column matches={[SF_RIGHT]} />
           <Column matches={QF_RIGHT} />

@@ -5,6 +5,7 @@ import { fixturesByDate } from "@/lib/data";
 import { fmtDate, pct } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 import { ProbBar } from "@/components/ProbBar";
+import { LiveScore } from "@/components/LiveScore";
 
 export const metadata: Metadata = {
   title: "Fixtures & predictions",
@@ -59,7 +60,17 @@ export default function FixturesPage() {
                           {f.result.home_score}–{f.result.away_score}
                         </span>
                       ) : (
-                        <ProbBar probs={f.probs} />
+                        <span className="flex justify-center">
+                          <LiveScore
+                            home={f.home}
+                            away={f.away}
+                            fallback={
+                              <span className="w-full">
+                                <ProbBar probs={f.probs} />
+                              </span>
+                            }
+                          />
+                        </span>
                       )}
                     </span>
 

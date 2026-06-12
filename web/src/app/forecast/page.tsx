@@ -142,7 +142,7 @@ export default function ForecastPage() {
                 <span className="text-[15px] font-extrabold">
                   Group {g.group}
                 </span>
-                <span className="label !text-[9.5px]">exp. points</span>
+                <span className="label text-[9.5px]!">exp. points</span>
               </div>
               <ol className="space-y-2">
                 {g.expected_table.map((row, i) => (

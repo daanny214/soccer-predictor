@@ -4,6 +4,7 @@ import type { Fixture } from "@/lib/types";
 import { fmtDateShort } from "@/lib/format";
 import { TeamBadge } from "./TeamBadge";
 import { ProbBar } from "./ProbBar";
+import { LiveScore } from "./LiveScore";
 
 export function FixtureCard({ fixture: f }: { fixture: Fixture }) {
   return (
@@ -29,7 +30,11 @@ export function FixtureCard({ fixture: f }: { fixture: Fixture }) {
             {f.result.home_score}–{f.result.away_score}
           </span>
         ) : (
-          <span className="label shrink-0 !text-dim">vs</span>
+          <LiveScore
+            home={f.home}
+            away={f.away}
+            fallback={<span className="label shrink-0 text-dim!">vs</span>}
+          />
         )}
         <div className="flex min-w-0 flex-row-reverse items-center gap-2.5">
           <TeamBadge team={f.away} />

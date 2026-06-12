@@ -15,6 +15,7 @@ import { TeamBadge } from "@/components/TeamBadge";
 import { ProbBar } from "@/components/ProbBar";
 import { FormDots } from "@/components/FormDots";
 import { ConfidenceChip } from "@/components/ConfidenceChip";
+import { LiveScore } from "@/components/LiveScore";
 
 export function generateStaticParams() {
   return data.fixtures.map((f) => ({ id: f.id }));
@@ -103,10 +104,14 @@ export default async function MatchPage({
         {f.home} <span className="text-dim">vs</span> {f.away}
       </h1>
 
-      {f.result && (
+      {f.result ? (
         <p className="num mb-2 text-xl font-bold text-pitch">
           Final score {f.result.home_score}–{f.result.away_score}
         </p>
+      ) : (
+        <div className="mt-2">
+          <LiveScore home={f.home} away={f.away} size="lg" />
+        </div>
       )}
 
       <div className="mb-8 mt-3 flex flex-wrap items-center gap-2.5">

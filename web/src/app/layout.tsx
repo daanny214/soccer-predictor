@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { LiveProvider } from "@/components/LiveProvider";
 import { data } from "@/lib/data";
 import "./globals.css";
 
@@ -35,7 +36,9 @@ export default function RootLayout({
           inject attributes into <body> before React hydrates */}
       <body className="font-sans antialiased" suppressHydrationWarning>
         <Nav />
-        <main className="mx-auto max-w-6xl px-4 sm:px-6">{children}</main>
+        <LiveProvider>
+          <main className="mx-auto max-w-6xl px-4 sm:px-6">{children}</main>
+        </LiveProvider>
         <Footer
           generatedAt={data.generated_at}
           modelVersion={data.model_version}
