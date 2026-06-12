@@ -2,17 +2,16 @@
 # predictions.json (PROJECT_SPEC.md §11). The commit to main is what
 # triggers the Vercel redeploy once the frontend is wired up.
 #
-# 07:00 UTC = after the last North-American kickoffs have finished
-# (late games end ~05:00 UTC). Upstream dependency: martj42 updates
-# results.csv after match days; if a run sees no new results it still
-# refreshes generated_at and recommits — harmless and keeps the site's
-# "last updated" honest.
+# Every 2 hours during the tournament: martj42 history + an ESPN
+# final-score overlay (engine/live_results.py), so results feed the
+# model within ~2h of full time. Only commits when the forecast
+# materially changes (generated_at alone doesn't count).
 
 name: refresh-predictions
 
 on:
   schedule:
-    - cron: "0 7 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -41,6 +40,9 @@ jobs:
             https://raw.githubusercontent.com/martj42/international_results/master/results.csv
           wc -l engine/data/results.csv
 
+      - name: Overlay live final scores (ESPN)
+        run: python engine/live_results.py
+
       - name: Run tests against fresh data
         run: python -m pytest engine/tests/ -q
         # also guards against upstream format/team-name changes
@@ -48,14 +50,16 @@ jobs:
       - name: Build predictions.json
         run: cd engine && python build.py
 
-      - name: Commit and push
+      - name: Commit and push if forecasts changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add predictions.json
-          if git diff --cached --quiet; then
-            echo "nothing to commit"
+          git show HEAD:predictions.json | jq 'del(.generated_at)' > /tmp/old.json || true
+          jq 'del(.generated_at)' predictions.json > /tmp/new.json
+          if cmp -s /tmp/old.json /tmp/new.json; then
+            echo "no material change — skipping commit"
           else
+            git add predictions.json
             git commit -m "refresh predictions $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
