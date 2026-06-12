@@ -75,8 +75,13 @@ class MatchModel:
         away = float(np.triu(m, 1).sum())
         draw = float(np.trace(m))
         gh, ga = np.indices(m.shape)
-        over25 = float(m[gh + ga >= 3].sum())
-        btts = float(m[(gh > 0) & (ga > 0)].sum())
+        total = gh + ga
+        goals = {
+            f"over{line}5": float(m[total >= line + 1].sum())
+            for line in (0, 1, 2, 3)
+        }
+        goals["under25"] = 1.0 - goals["over25"]
+        goals["btts"] = float(m[(gh > 0) & (ga > 0)].sum())
         flat = [
             (f"{h}-{a}", float(m[h, a]))
             for h in range(MAX_GOALS + 1)
@@ -86,7 +91,12 @@ class MatchModel:
         return {
             "matrix": m,
             "probs": {"home": home, "draw": draw, "away": away},
-            "goals": {"over25": over25, "under25": 1.0 - over25, "btts": btts},
+            "goals": goals,
+            "double_chance": {
+                "home_draw": home + draw,   # 1X
+                "home_away": home + away,   # 12
+                "draw_away": draw + away,   # X2
+            },
             "scorelines": [{"score": s, "p": p} for s, p in flat[:top_n]],
         }
 

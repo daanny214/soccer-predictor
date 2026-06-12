@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-12T00:04:52Z",
+  "generated_at": "2026-06-12T00:33:22Z",
   "model_version": "elo-dc-1.0",
   "ratings": [
     {
@@ -643,9 +643,17 @@
         "away": 0.0496
       },
       "goals": {
+        "over05": 0.957,
+        "over15": 0.834,
         "over25": 0.6237,
+        "over35": 0.4013,
         "under25": 0.3763,
         "btts": 0.3918
+      },
+      "double_chance": {
+        "home_draw": 0.9504,
+        "home_away": 0.8714,
+        "draw_away": 0.1782
       },
       "scorelines": [
         {
@@ -691,9 +699,17 @@
         "away": 0.2686
       },
       "goals": {
+        "over05": 0.9061,
+        "over15": 0.7057,
         "over25": 0.4396,
+        "over35": 0.2288,
         "under25": 0.5604,
         "btts": 0.4915
+      },
+      "double_chance": {
+        "home_draw": 0.7314,
+        "home_away": 0.7191,
+        "draw_away": 0.5495
       },
       "scorelines": [
         {
@@ -735,9 +751,17 @@
         "away": 0.0821
       },
       "goals": {
+        "over05": 0.9423,
+        "over15": 0.7929,
         "over25": 0.5592,
+        "over35": 0.3354,
         "under25": 0.4408,
         "btts": 0.4249
+      },
+      "double_chance": {
+        "home_draw": 0.9179,
+        "home_away": 0.8273,
+        "draw_away": 0.2547
       },
       "scorelines": [
         {
@@ -779,9 +803,17 @@
         "away": 0.3469
       },
       "goals": {
+        "over05": 0.9033,
+        "over15": 0.6995,
         "over25": 0.4319,
+        "over35": 0.2226,
         "under25": 0.5681,
         "btts": 0.4962
+      },
+      "double_chance": {
+        "home_draw": 0.6531,
+        "home_away": 0.7107,
+        "draw_away": 0.6362
       },
       "scorelines": [
         {
@@ -823,9 +855,17 @@
         "away": 0.792
       },
       "goals": {
+        "over05": 0.951,
+        "over15": 0.8168,
         "over25": 0.596,
+        "over35": 0.3723,
         "under25": 0.404,
         "btts": 0.4059
+      },
+      "double_chance": {
+        "home_draw": 0.208,
+        "home_away": 0.8536,
+        "draw_away": 0.9385
       },
       "scorelines": [
         {
@@ -867,9 +907,17 @@
         "away": 0.2694
       },
       "goals": {
+        "over05": 0.906,
+        "over15": 0.7056,
         "over25": 0.4395,
+        "over35": 0.2287,
         "under25": 0.5605,
         "btts": 0.4916
+      },
+      "double_chance": {
+        "home_draw": 0.7306,
+        "home_away": 0.7189,
+        "draw_away": 0.5505
       },
       "scorelines": [
         {
@@ -911,9 +959,17 @@
         "away": 0.5113
       },
       "goals": {
+        "over05": 0.9105,
+        "over15": 0.7155,
         "over25": 0.4521,
+        "over35": 0.239,
         "under25": 0.5479,
         "btts": 0.4841
+      },
+      "double_chance": {
+        "home_draw": 0.4887,
+        "home_away": 0.7323,
+        "draw_away": 0.779
       },
       "scorelines": [
         {
@@ -955,9 +1011,17 @@
         "away": 0.4239
       },
       "goals": {
+        "over05": 0.9048,
+        "over15": 0.7028,
         "over25": 0.436,
+        "over35": 0.2258,
         "under25": 0.564,
         "btts": 0.4937
+      },
+      "double_chance": {
+        "home_draw": 0.5761,
+        "home_away": 0.7151,
+        "draw_away": 0.7088
       },
       "scorelines": [
         {
@@ -999,9 +1063,17 @@
         "away": 0.0573
       },
       "goals": {
+        "over05": 0.9531,
+        "over15": 0.8226,
         "over25": 0.6052,
+        "over35": 0.3817,
         "under25": 0.3948,
         "btts": 0.4012
+      },
+      "double_chance": {
+        "home_draw": 0.9427,
+        "home_away": 0.8596,
+        "draw_away": 0.1977
       },
       "scorelines": [
         {
@@ -1043,9 +1115,17 @@
         "away": 0.6
       },
       "goals": {
+        "over05": 0.92,
+        "over15": 0.7373,
         "over25": 0.4806,
+        "over35": 0.2632,
         "under25": 0.5194,
         "btts": 0.4677
+      },
+      "double_chance": {
+        "home_draw": 0.4,
+        "home_away": 0.7607,
+        "draw_away": 0.8392
       },
       "scorelines": [
         {
@@ -1087,9 +1167,17 @@
         "away": 0.3343
       },
       "goals": {
+        "over05": 0.9034,
+        "over15": 0.6998,
         "over25": 0.4323,
+        "over35": 0.2229,
         "under25": 0.5677,
         "btts": 0.4959
+      },
+      "double_chance": {
+        "home_draw": 0.6657,
+        "home_away": 0.7111,
+        "draw_away": 0.6232
       },
       "scorelines": [
         {
@@ -1131,9 +1219,17 @@
         "away": 0.3262
       },
       "goals": {
+        "over05": 0.9035,
+        "over15": 0.7001,
         "over25": 0.4327,
+        "over35": 0.2232,
         "under25": 0.5673,
         "btts": 0.4957
+      },
+      "double_chance": {
+        "home_draw": 0.6738,
+        "home_away": 0.7115,
+        "draw_away": 0.6147
       },
       "scorelines": [
         {
@@ -1175,9 +1271,17 @@
         "away": 0.1996
       },
       "goals": {
+        "over05": 0.9133,
+        "over15": 0.7219,
         "over25": 0.4603,
+        "over35": 0.2458,
         "under25": 0.5397,
         "btts": 0.4794
+      },
+      "double_chance": {
+        "home_draw": 0.8004,
+        "home_away": 0.7407,
+        "draw_away": 0.4589
       },
       "scorelines": [
         {
@@ -1219,9 +1323,17 @@
         "away": 0.1956
       },
       "goals": {
+        "over05": 0.9139,
+        "over15": 0.7232,
         "over25": 0.462,
+        "over35": 0.2473,
         "under25": 0.538,
         "btts": 0.4783
+      },
+      "double_chance": {
+        "home_draw": 0.8044,
+        "home_away": 0.7425,
+        "draw_away": 0.4531
       },
       "scorelines": [
         {
@@ -1263,9 +1375,17 @@
         "away": 0.0198
       },
       "goals": {
+        "over05": 0.9766,
+        "over15": 0.8964,
         "over25": 0.7353,
+        "over35": 0.5317,
         "under25": 0.2647,
         "btts": 0.3365
+      },
+      "double_chance": {
+        "home_draw": 0.9802,
+        "home_away": 0.9301,
+        "draw_away": 0.0897
       },
       "scorelines": [
         {
@@ -1307,9 +1427,17 @@
         "away": 0.6798
       },
       "goals": {
+        "over05": 0.9313,
+        "over15": 0.7646,
         "over25": 0.5181,
+        "over35": 0.2965,
         "under25": 0.4819,
         "btts": 0.4469
+      },
+      "double_chance": {
+        "home_draw": 0.3202,
+        "home_away": 0.7944,
+        "draw_away": 0.8853
       },
       "scorelines": [
         {
@@ -1351,9 +1479,17 @@
         "away": 0.1634
       },
       "goals": {
+        "over05": 0.9195,
+        "over15": 0.7361,
         "over25": 0.479,
+        "over35": 0.2617,
         "under25": 0.521,
         "btts": 0.4686
+      },
+      "double_chance": {
+        "home_draw": 0.8366,
+        "home_away": 0.7591,
+        "draw_away": 0.4043
       },
       "scorelines": [
         {
@@ -1395,9 +1531,17 @@
         "away": 0.6082
       },
       "goals": {
+        "over05": 0.921,
+        "over15": 0.7398,
         "over25": 0.4839,
+        "over35": 0.266,
         "under25": 0.5161,
         "btts": 0.4658
+      },
+      "double_chance": {
+        "home_draw": 0.3918,
+        "home_away": 0.7638,
+        "draw_away": 0.8443
       },
       "scorelines": [
         {
@@ -1439,9 +1583,17 @@
         "away": 0.1023
       },
       "goals": {
+        "over05": 0.9351,
+        "over15": 0.7742,
         "over25": 0.5317,
+        "over35": 0.3092,
         "under25": 0.4683,
         "btts": 0.4395
+      },
+      "double_chance": {
+        "home_draw": 0.8977,
+        "home_away": 0.8058,
+        "draw_away": 0.2965
       },
       "scorelines": [
         {
@@ -1483,9 +1635,17 @@
         "away": 0.2359
       },
       "goals": {
+        "over05": 0.9089,
+        "over15": 0.7119,
         "over25": 0.4474,
+        "over35": 0.2352,
         "under25": 0.5526,
         "btts": 0.4869
+      },
+      "double_chance": {
+        "home_draw": 0.7641,
+        "home_away": 0.7274,
+        "draw_away": 0.5085
       },
       "scorelines": [
         {
@@ -1527,9 +1687,17 @@
         "away": 0.123
       },
       "goals": {
+        "over05": 0.9289,
+        "over15": 0.7588,
         "over25": 0.5099,
+        "over35": 0.2891,
         "under25": 0.4901,
         "btts": 0.4514
+      },
+      "double_chance": {
+        "home_draw": 0.877,
+        "home_away": 0.7874,
+        "draw_away": 0.3356
       },
       "scorelines": [
         {
@@ -1571,9 +1739,17 @@
         "away": 0.6348
       },
       "goals": {
+        "over05": 0.9246,
+        "over15": 0.7483,
         "over25": 0.4955,
+        "over35": 0.2762,
         "under25": 0.5045,
         "btts": 0.4593
+      },
+      "double_chance": {
+        "home_draw": 0.3652,
+        "home_away": 0.7745,
+        "draw_away": 0.8603
       },
       "scorelines": [
         {
@@ -1615,9 +1791,17 @@
         "away": 0.2328
       },
       "goals": {
+        "over05": 0.9092,
+        "over15": 0.7126,
         "over25": 0.4483,
+        "over35": 0.2359,
         "under25": 0.5517,
         "btts": 0.4864
+      },
+      "double_chance": {
+        "home_draw": 0.7672,
+        "home_away": 0.7284,
+        "draw_away": 0.5044
       },
       "scorelines": [
         {
@@ -1659,9 +1843,17 @@
         "away": 0.6131
       },
       "goals": {
+        "over05": 0.9217,
+        "over15": 0.7413,
         "over25": 0.486,
+        "over35": 0.2678,
         "under25": 0.514,
         "btts": 0.4647
+      },
+      "double_chance": {
+        "home_draw": 0.3869,
+        "home_away": 0.7658,
+        "draw_away": 0.8473
       },
       "scorelines": [
         {
@@ -1703,9 +1895,17 @@
         "away": 0.2163
       },
       "goals": {
+        "over05": 0.9111,
+        "over15": 0.7168,
         "over25": 0.4537,
+        "over35": 0.2404,
         "under25": 0.5463,
         "btts": 0.4832
+      },
+      "double_chance": {
+        "home_draw": 0.7837,
+        "home_away": 0.734,
+        "draw_away": 0.4823
       },
       "scorelines": [
         {
@@ -1747,9 +1947,17 @@
         "away": 0.1672
       },
       "goals": {
+        "over05": 0.9187,
+        "over15": 0.7344,
         "over25": 0.4767,
+        "over35": 0.2598,
         "under25": 0.5233,
         "btts": 0.4699
+      },
+      "double_chance": {
+        "home_draw": 0.8328,
+        "home_away": 0.7569,
+        "draw_away": 0.4102
       },
       "scorelines": [
         {
@@ -1791,9 +1999,17 @@
         "away": 0.0987
       },
       "goals": {
+        "over05": 0.9363,
+        "over15": 0.7772,
         "over25": 0.5361,
+        "over35": 0.3133,
         "under25": 0.4639,
         "btts": 0.4372
+      },
+      "double_chance": {
+        "home_draw": 0.9013,
+        "home_away": 0.8093,
+        "draw_away": 0.2894
       },
       "scorelines": [
         {
@@ -1835,9 +2051,17 @@
         "away": 0.0498
       },
       "goals": {
+        "over05": 0.9569,
+        "over15": 0.8338,
         "over25": 0.6233,
+        "over35": 0.4009,
         "under25": 0.3767,
         "btts": 0.392
+      },
+      "double_chance": {
+        "home_draw": 0.9502,
+        "home_away": 0.8712,
+        "draw_away": 0.1786
       },
       "scorelines": [
         {
@@ -1879,9 +2103,17 @@
         "away": 0.5282
       },
       "goals": {
+        "over05": 0.912,
+        "over15": 0.719,
         "over25": 0.4566,
+        "over35": 0.2427,
         "under25": 0.5434,
         "btts": 0.4815
+      },
+      "double_chance": {
+        "home_draw": 0.4718,
+        "home_away": 0.7369,
+        "draw_away": 0.7913
       },
       "scorelines": [
         {
@@ -1923,9 +2155,17 @@
         "away": 0.0712
       },
       "goals": {
+        "over05": 0.9467,
+        "over15": 0.8048,
         "over25": 0.5773,
+        "over35": 0.3533,
         "under25": 0.4227,
         "btts": 0.4155
+      },
+      "double_chance": {
+        "home_draw": 0.9288,
+        "home_away": 0.8406,
+        "draw_away": 0.2306
       },
       "scorelines": [
         {
@@ -1967,9 +2207,17 @@
         "away": 0.3298
       },
       "goals": {
+        "over05": 0.9035,
+        "over15": 0.7,
         "over25": 0.4325,
+        "over35": 0.223,
         "under25": 0.5675,
         "btts": 0.4958
+      },
+      "double_chance": {
+        "home_draw": 0.6702,
+        "home_away": 0.7113,
+        "draw_away": 0.6186
       },
       "scorelines": [
         {
@@ -2011,9 +2259,17 @@
         "away": 0.3074
       },
       "goals": {
+        "over05": 0.9041,
+        "over15": 0.7013,
         "over25": 0.4341,
+        "over35": 0.2244,
         "under25": 0.5659,
         "btts": 0.4948
+      },
+      "double_chance": {
+        "home_draw": 0.6926,
+        "home_away": 0.7131,
+        "draw_away": 0.5943
       },
       "scorelines": [
         {
@@ -2055,9 +2311,17 @@
         "away": 0.1749
       },
       "goals": {
+        "over05": 0.9173,
+        "over15": 0.7311,
         "over25": 0.4723,
+        "over35": 0.256,
         "under25": 0.5277,
         "btts": 0.4724
+      },
+      "double_chance": {
+        "home_draw": 0.8251,
+        "home_away": 0.7527,
+        "draw_away": 0.4222
       },
       "scorelines": [
         {
@@ -2099,9 +2363,17 @@
         "away": 0.0508
       },
       "goals": {
+        "over05": 0.9564,
+        "over15": 0.8321,
         "over25": 0.6206,
+        "over35": 0.398,
         "under25": 0.3794,
         "btts": 0.3934
+      },
+      "double_chance": {
+        "home_draw": 0.9492,
+        "home_away": 0.8695,
+        "draw_away": 0.1813
       },
       "scorelines": [
         {
@@ -2143,9 +2415,17 @@
         "away": 0.1366
       },
       "goals": {
+        "over05": 0.9254,
+        "over15": 0.7502,
         "over25": 0.498,
+        "over35": 0.2784,
         "under25": 0.502,
         "btts": 0.4579
+      },
+      "double_chance": {
+        "home_draw": 0.8634,
+        "home_away": 0.7768,
+        "draw_away": 0.3597
       },
       "scorelines": [
         {
@@ -2187,9 +2467,17 @@
         "away": 0.6489
       },
       "goals": {
+        "over05": 0.9266,
+        "over15": 0.7532,
         "over25": 0.5021,
+        "over35": 0.2821,
         "under25": 0.4979,
         "btts": 0.4556
+      },
+      "double_chance": {
+        "home_draw": 0.3511,
+        "home_away": 0.7805,
+        "draw_away": 0.8684
       },
       "scorelines": [
         {
@@ -2231,9 +2519,17 @@
         "away": 0.2793
       },
       "goals": {
+        "over05": 0.9054,
+        "over15": 0.7042,
         "over25": 0.4377,
+        "over35": 0.2273,
         "under25": 0.5623,
         "btts": 0.4927
+      },
+      "double_chance": {
+        "home_draw": 0.7207,
+        "home_away": 0.7171,
+        "draw_away": 0.5622
       },
       "scorelines": [
         {
@@ -2275,9 +2571,17 @@
         "away": 0.4435
       },
       "goals": {
+        "over05": 0.9057,
+        "over15": 0.7048,
         "over25": 0.4386,
+        "over35": 0.2279,
         "under25": 0.5614,
         "btts": 0.4922
+      },
+      "double_chance": {
+        "home_draw": 0.5565,
+        "home_away": 0.7179,
+        "draw_away": 0.7256
       },
       "scorelines": [
         {
@@ -2319,9 +2623,17 @@
         "away": 0.0265
       },
       "goals": {
+        "over05": 0.9714,
+        "over15": 0.8786,
         "over25": 0.7015,
+        "over35": 0.4898,
         "under25": 0.2985,
         "btts": 0.3532
+      },
+      "double_chance": {
+        "home_draw": 0.9735,
+        "home_away": 0.9144,
+        "draw_away": 0.1121
       },
       "scorelines": [
         {
@@ -2363,9 +2675,17 @@
         "away": 0.0939
       },
       "goals": {
+        "over05": 0.9379,
+        "over15": 0.7815,
         "over25": 0.5423,
+        "over35": 0.3191,
         "under25": 0.4577,
         "btts": 0.4338
+      },
+      "double_chance": {
+        "home_draw": 0.9061,
+        "home_away": 0.8143,
+        "draw_away": 0.2796
       },
       "scorelines": [
         {
@@ -2407,9 +2727,17 @@
         "away": 0.0656
       },
       "goals": {
+        "over05": 0.9491,
+        "over15": 0.8116,
         "over25": 0.5877,
+        "over35": 0.3638,
         "under25": 0.4123,
         "btts": 0.4101
+      },
+      "double_chance": {
+        "home_draw": 0.9344,
+        "home_away": 0.8479,
+        "draw_away": 0.2177
       },
       "scorelines": [
         {
@@ -2451,9 +2779,17 @@
         "away": 0.3096
       },
       "goals": {
+        "over05": 0.904,
+        "over15": 0.7011,
         "over25": 0.4339,
+        "over35": 0.2242,
         "under25": 0.5661,
         "btts": 0.495
+      },
+      "double_chance": {
+        "home_draw": 0.6904,
+        "home_away": 0.7129,
+        "draw_away": 0.5967
       },
       "scorelines": [
         {
@@ -2495,9 +2831,17 @@
         "away": 0.1081
       },
       "goals": {
+        "over05": 0.9333,
+        "over15": 0.7696,
         "over25": 0.5251,
+        "over35": 0.303,
         "under25": 0.4749,
         "btts": 0.4431
+      },
+      "double_chance": {
+        "home_draw": 0.8919,
+        "home_away": 0.8004,
+        "draw_away": 0.3077
       },
       "scorelines": [
         {
@@ -2539,9 +2883,17 @@
         "away": 0.4792
       },
       "goals": {
+        "over05": 0.9079,
+        "over15": 0.7098,
         "over25": 0.4448,
+        "over35": 0.233,
         "under25": 0.5552,
         "btts": 0.4885
+      },
+      "double_chance": {
+        "home_draw": 0.5208,
+        "home_away": 0.7247,
+        "draw_away": 0.7546
       },
       "scorelines": [
         {
@@ -2583,9 +2935,17 @@
         "away": 0.1615
       },
       "goals": {
+        "over05": 0.9198,
+        "over15": 0.737,
         "over25": 0.4801,
+        "over35": 0.2628,
         "under25": 0.5199,
         "btts": 0.468
+      },
+      "double_chance": {
+        "home_draw": 0.8385,
+        "home_away": 0.7603,
+        "draw_away": 0.4013
       },
       "scorelines": [
         {
@@ -2627,9 +2987,17 @@
         "away": 0.1048
       },
       "goals": {
+        "over05": 0.9343,
+        "over15": 0.7722,
         "over25": 0.5288,
+        "over35": 0.3065,
         "under25": 0.4712,
         "btts": 0.4411
+      },
+      "double_chance": {
+        "home_draw": 0.8952,
+        "home_away": 0.8034,
+        "draw_away": 0.3014
       },
       "scorelines": [
         {
@@ -2671,9 +3039,17 @@
         "away": 0.0397
       },
       "goals": {
+        "over05": 0.9626,
+        "over15": 0.8508,
         "over25": 0.652,
+        "over35": 0.4323,
         "under25": 0.348,
         "btts": 0.3777
+      },
+      "double_chance": {
+        "home_draw": 0.9603,
+        "home_away": 0.8883,
+        "draw_away": 0.1515
       },
       "scorelines": [
         {
@@ -2715,9 +3091,17 @@
         "away": 0.4881
       },
       "goals": {
+        "over05": 0.9086,
+        "over15": 0.7113,
         "over25": 0.4467,
+        "over35": 0.2346,
         "under25": 0.5533,
         "btts": 0.4873
+      },
+      "double_chance": {
+        "home_draw": 0.5119,
+        "home_away": 0.7266,
+        "draw_away": 0.7615
       },
       "scorelines": [
         {
@@ -2759,9 +3143,17 @@
         "away": 0.112
       },
       "goals": {
+        "over05": 0.9321,
+        "over15": 0.7666,
         "over25": 0.5209,
+        "over35": 0.2991,
         "under25": 0.4791,
         "btts": 0.4453
+      },
+      "double_chance": {
+        "home_draw": 0.888,
+        "home_away": 0.7968,
+        "draw_away": 0.3151
       },
       "scorelines": [
         {
@@ -2803,9 +3195,17 @@
         "away": 0.6162
       },
       "goals": {
+        "over05": 0.9221,
+        "over15": 0.7423,
         "over25": 0.4873,
+        "over35": 0.269,
         "under25": 0.5127,
         "btts": 0.4639
+      },
+      "double_chance": {
+        "home_draw": 0.3838,
+        "home_away": 0.767,
+        "draw_away": 0.8492
       },
       "scorelines": [
         {
@@ -2847,9 +3247,17 @@
         "away": 0.3192
       },
       "goals": {
+        "over05": 0.9037,
+        "over15": 0.7005,
         "over25": 0.4331,
+        "over35": 0.2236,
         "under25": 0.5669,
         "btts": 0.4954
+      },
+      "double_chance": {
+        "home_draw": 0.6808,
+        "home_away": 0.712,
+        "draw_away": 0.6072
       },
       "scorelines": [
         {
@@ -2891,9 +3299,17 @@
         "away": 0.2698
       },
       "goals": {
+        "over05": 0.906,
+        "over15": 0.7055,
         "over25": 0.4394,
+        "over35": 0.2286,
         "under25": 0.5606,
         "btts": 0.4917
+      },
+      "double_chance": {
+        "home_draw": 0.7302,
+        "home_away": 0.7189,
+        "draw_away": 0.5509
       },
       "scorelines": [
         {
@@ -2935,9 +3351,17 @@
         "away": 0.6254
       },
       "goals": {
+        "over05": 0.9233,
+        "over15": 0.7452,
         "over25": 0.4913,
+        "over35": 0.2725,
         "under25": 0.5087,
         "btts": 0.4617
+      },
+      "double_chance": {
+        "home_draw": 0.3746,
+        "home_away": 0.7707,
+        "draw_away": 0.8548
       },
       "scorelines": [
         {
@@ -2979,9 +3403,17 @@
         "away": 0.1123
       },
       "goals": {
+        "over05": 0.932,
+        "over15": 0.7664,
         "over25": 0.5205,
+        "over35": 0.2988,
         "under25": 0.4795,
         "btts": 0.4455
+      },
+      "double_chance": {
+        "home_draw": 0.8877,
+        "home_away": 0.7965,
+        "draw_away": 0.3158
       },
       "scorelines": [
         {
@@ -3023,9 +3455,17 @@
         "away": 0.3969
       },
       "goals": {
+        "over05": 0.9038,
+        "over15": 0.7007,
         "over25": 0.4334,
+        "over35": 0.2238,
         "under25": 0.5666,
         "btts": 0.4953
+      },
+      "double_chance": {
+        "home_draw": 0.6031,
+        "home_away": 0.7123,
+        "draw_away": 0.6846
       },
       "scorelines": [
         {
@@ -3067,9 +3507,17 @@
         "away": 0.3381
       },
       "goals": {
+        "over05": 0.9033,
+        "over15": 0.6997,
         "over25": 0.4322,
+        "over35": 0.2228,
         "under25": 0.5678,
         "btts": 0.496
+      },
+      "double_chance": {
+        "home_draw": 0.6619,
+        "home_away": 0.7109,
+        "draw_away": 0.6272
       },
       "scorelines": [
         {
@@ -3111,9 +3559,17 @@
         "away": 0.6018
       },
       "goals": {
+        "over05": 0.9202,
+        "over15": 0.7379,
         "over25": 0.4813,
+        "over35": 0.2638,
         "under25": 0.5187,
         "btts": 0.4673
+      },
+      "double_chance": {
+        "home_draw": 0.3982,
+        "home_away": 0.7614,
+        "draw_away": 0.8404
       },
       "scorelines": [
         {
@@ -3155,9 +3611,17 @@
         "away": 0.3348
       },
       "goals": {
+        "over05": 0.9034,
+        "over15": 0.6998,
         "over25": 0.4323,
+        "over35": 0.2229,
         "under25": 0.5677,
         "btts": 0.496
+      },
+      "double_chance": {
+        "home_draw": 0.6652,
+        "home_away": 0.711,
+        "draw_away": 0.6237
       },
       "scorelines": [
         {
@@ -3199,9 +3663,17 @@
         "away": 0.1497
       },
       "goals": {
+        "over05": 0.9223,
+        "over15": 0.7429,
         "over25": 0.488,
+        "over35": 0.2696,
         "under25": 0.512,
         "btts": 0.4635
+      },
+      "double_chance": {
+        "home_draw": 0.8503,
+        "home_away": 0.7677,
+        "draw_away": 0.382
       },
       "scorelines": [
         {
@@ -3243,9 +3715,17 @@
         "away": 0.6706
       },
       "goals": {
+        "over05": 0.9298,
+        "over15": 0.7611,
         "over25": 0.5131,
+        "over35": 0.292,
         "under25": 0.4869,
         "btts": 0.4496
+      },
+      "double_chance": {
+        "home_draw": 0.3294,
+        "home_away": 0.7902,
+        "draw_away": 0.8804
       },
       "scorelines": [
         {
@@ -3287,9 +3767,17 @@
         "away": 0.455
       },
       "goals": {
+        "over05": 0.9063,
+        "over15": 0.7063,
         "over25": 0.4404,
+        "over35": 0.2294,
         "under25": 0.5596,
         "btts": 0.4911
+      },
+      "double_chance": {
+        "home_draw": 0.545,
+        "home_away": 0.7199,
+        "draw_away": 0.7351
       },
       "scorelines": [
         {
@@ -3331,9 +3819,17 @@
         "away": 0.632
       },
       "goals": {
+        "over05": 0.9242,
+        "over15": 0.7474,
         "over25": 0.4942,
+        "over35": 0.275,
         "under25": 0.5058,
         "btts": 0.4601
+      },
+      "double_chance": {
+        "home_draw": 0.368,
+        "home_away": 0.7734,
+        "draw_away": 0.8586
       },
       "scorelines": [
         {
@@ -3375,9 +3871,17 @@
         "away": 0.3976
       },
       "goals": {
+        "over05": 0.9038,
+        "over15": 0.7008,
         "over25": 0.4335,
+        "over35": 0.2238,
         "under25": 0.5665,
         "btts": 0.4952
+      },
+      "double_chance": {
+        "home_draw": 0.6024,
+        "home_away": 0.7124,
+        "draw_away": 0.6853
       },
       "scorelines": [
         {
@@ -3419,9 +3923,17 @@
         "away": 0.6284
       },
       "goals": {
+        "over05": 0.9237,
+        "over15": 0.7462,
         "over25": 0.4926,
+        "over35": 0.2736,
         "under25": 0.5074,
         "btts": 0.4609
+      },
+      "double_chance": {
+        "home_draw": 0.3716,
+        "home_away": 0.7719,
+        "draw_away": 0.8565
       },
       "scorelines": [
         {
@@ -3463,9 +3975,17 @@
         "away": 0.5452
       },
       "goals": {
+        "over05": 0.9137,
+        "over15": 0.7228,
         "over25": 0.4615,
+        "over35": 0.2469,
         "under25": 0.5385,
         "btts": 0.4787
+      },
+      "double_chance": {
+        "home_draw": 0.4548,
+        "home_away": 0.742,
+        "draw_away": 0.8032
       },
       "scorelines": [
         {
@@ -3507,9 +4027,17 @@
         "away": 0.1881
       },
       "goals": {
+        "over05": 0.9151,
+        "over15": 0.7259,
         "over25": 0.4655,
+        "over35": 0.2502,
         "under25": 0.5345,
         "btts": 0.4763
+      },
+      "double_chance": {
+        "home_draw": 0.8119,
+        "home_away": 0.746,
+        "draw_away": 0.4421
       },
       "scorelines": [
         {
@@ -3551,9 +4079,17 @@
         "away": 0.3668
       },
       "goals": {
+        "over05": 0.9033,
+        "over15": 0.6996,
         "over25": 0.432,
+        "over35": 0.2226,
         "under25": 0.568,
         "btts": 0.4961
+      },
+      "double_chance": {
+        "home_draw": 0.6332,
+        "home_away": 0.7107,
+        "draw_away": 0.656
       },
       "scorelines": [
         {
@@ -3595,9 +4131,17 @@
         "away": 0.8088
       },
       "goals": {
+        "over05": 0.9544,
+        "over15": 0.8263,
         "over25": 0.6112,
+        "over35": 0.388,
         "under25": 0.3888,
         "btts": 0.3982
+      },
+      "double_chance": {
+        "home_draw": 0.1912,
+        "home_away": 0.8635,
+        "draw_away": 0.9453
       },
       "scorelines": [
         {
@@ -3639,9 +4183,17 @@
         "away": 0.3217
       },
       "goals": {
+        "over05": 0.9036,
+        "over15": 0.7003,
         "over25": 0.433,
+        "over35": 0.2234,
         "under25": 0.567,
         "btts": 0.4955
+      },
+      "double_chance": {
+        "home_draw": 0.6783,
+        "home_away": 0.7118,
+        "draw_away": 0.6099
       },
       "scorelines": [
         {
@@ -3683,9 +4235,17 @@
         "away": 0.42
       },
       "goals": {
+        "over05": 0.9046,
+        "over15": 0.7024,
         "over25": 0.4355,
+        "over35": 0.2255,
         "under25": 0.5645,
         "btts": 0.494
+      },
+      "double_chance": {
+        "home_draw": 0.58,
+        "home_away": 0.7146,
+        "draw_away": 0.7054
       },
       "scorelines": [
         {
@@ -3727,9 +4287,17 @@
         "away": 0.6315
       },
       "goals": {
+        "over05": 0.9242,
+        "over15": 0.7472,
         "over25": 0.494,
+        "over35": 0.2748,
         "under25": 0.506,
         "btts": 0.4602
+      },
+      "double_chance": {
+        "home_draw": 0.3685,
+        "home_away": 0.7732,
+        "draw_away": 0.8583
       },
       "scorelines": [
         {
@@ -3771,9 +4339,17 @@
         "away": 0.0847
       },
       "goals": {
+        "over05": 0.9413,
+        "over15": 0.7902,
         "over25": 0.5552,
+        "over35": 0.3315,
         "under25": 0.4448,
         "btts": 0.427
+      },
+      "double_chance": {
+        "home_draw": 0.9153,
+        "home_away": 0.8243,
+        "draw_away": 0.2604
       },
       "scorelines": [
         {
@@ -4594,7 +5170,7 @@
     "model": {
       "a": 0.1842542461977606,
       "b": 0.7554585245447651,
-      "rho": -0.04804295037767619
+      "rho": -0.04804295037767893
     },
     "brier": 0.6129,
     "log_loss": 1.0498,
@@ -4604,25 +5180,25 @@
       {
         "bucket": "0%-20%",
         "n": 40,
-        "predicted": 0.14056133882468924,
+        "predicted": 0.1405613388246891,
         "actual": 0.2
       },
       {
         "bucket": "20%-40%",
         "n": 94,
-        "predicted": 0.27104463570267423,
+        "predicted": 0.2710446357026745,
         "actual": 0.2765957446808511
       },
       {
         "bucket": "40%-60%",
         "n": 38,
-        "predicted": 0.501194597232397,
+        "predicted": 0.5011945972323967,
         "actual": 0.4473684210526316
       },
       {
         "bucket": "60%-80%",
         "n": 18,
-        "predicted": 0.6735883610101718,
+        "predicted": 0.6735883610101716,
         "actual": 0.7222222222222222
       },
       {

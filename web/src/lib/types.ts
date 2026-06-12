@@ -22,7 +22,19 @@ export interface Fixture {
   home: string;
   away: string;
   probs: Probs;
-  goals: { over25: number; under25: number; btts: number };
+  goals: {
+    over05: number;
+    over15: number;
+    over25: number;
+    over35: number;
+    under25: number;
+    btts: number;
+  };
+  double_chance: {
+    home_draw: number; // 1X
+    home_away: number; // 12
+    draw_away: number; // X2
+  };
   scorelines: { score: string; p: number }[];
   confidence:
     | "close_match"

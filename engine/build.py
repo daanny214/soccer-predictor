@@ -64,6 +64,9 @@ def fixture_block(fx, ratings, model) -> list[dict]:
             "away": m.away,
             "probs": {k: round(v, 4) for k, v in p.items()},
             "goals": {k: round(v, 4) for k, v in pred["goals"].items()},
+            "double_chance": {
+                k: round(v, 4) for k, v in pred["double_chance"].items()
+            },
             "scorelines": [
                 {"score": s["score"], "p": round(s["p"], 4)}
                 for s in pred["scorelines"]

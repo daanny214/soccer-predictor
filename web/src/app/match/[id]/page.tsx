@@ -143,6 +143,28 @@ export default async function MatchPage({
           ))}
         </div>
         <ProbBar probs={f.probs} />
+
+        {/* double chance */}
+        <div className="mt-5 grid grid-cols-3 gap-2.5">
+          {(
+            [
+              [`${f.home} or draw`, "1X", f.double_chance.home_draw],
+              ["Either team wins", "12", f.double_chance.home_away],
+              [`Draw or ${f.away}`, "X2", f.double_chance.draw_away],
+            ] as const
+          ).map(([label, code, p]) => (
+            <div
+              key={code}
+              className="rounded-lg border border-line bg-panel2 px-3 py-2.5 text-center"
+            >
+              <div className="num text-[15px] font-bold">{pct(p)}</div>
+              <div className="mt-0.5 truncate text-[11px] text-mut">
+                {label}
+              </div>
+              <div className="label text-[9px]! text-dim!">{code}</div>
+            </div>
+          ))}
+        </div>
       </section>
 
       <div className="mb-8 grid gap-4 md:grid-cols-2">
@@ -154,7 +176,10 @@ export default async function MatchPage({
           <dl className="space-y-3.5">
             {(
               [
+                ["Over 0.5 goals", f.goals.over05],
+                ["Over 1.5 goals", f.goals.over15],
                 ["Over 2.5 goals", f.goals.over25],
+                ["Over 3.5 goals", f.goals.over35],
                 ["Under 2.5 goals", f.goals.under25],
                 ["Both teams to score", f.goals.btts],
               ] as const
