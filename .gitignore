@@ -12,3 +12,4 @@ node_modules/
 
 .DS_Store
 engine/data/knockouts.json
+engine/data/kickoffs.json

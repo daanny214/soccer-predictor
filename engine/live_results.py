@@ -23,6 +23,7 @@ FIFA_TEAMS = set(TEAM_TO_GROUP)
 
 RESULTS_CSV = Path(__file__).parent / "data" / "results.csv"
 KNOCKOUTS_JSON = Path(__file__).parent / "data" / "knockouts.json"
+KICKOFFS_JSON = Path(__file__).parent / "data" / "kickoffs.json"
 
 SCOREBOARD = (
     "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/"
@@ -170,6 +171,43 @@ def load_knockouts(path: Path = KNOCKOUTS_JSON) -> list[dict]:
     return json.loads(path.read_text())
 
 
+def _pair_key(a: str, b: str) -> str:
+    """Order-independent key for a fixture (each WC pairing is unique)."""
+    return "|".join(sorted((a, b)))
+
+
+def write_kickoffs(path: Path = KICKOFFS_JSON) -> int:
+    """Real kickoff datetimes for every 2026 WC match from ESPN, keyed by
+    the team pair. The martj42 dataset is date-only, so this is the only
+    source of actual kickoff times. Fail-soft: keep the previous file."""
+    try:
+        with urllib.request.urlopen(SCOREBOARD, timeout=30) as resp:
+            payload = json.load(resp)
+        kickoffs = {}
+        for event in payload.get("events", []):
+            comp = event["competitions"][0]
+            sides = {c["homeAway"]: c for c in comp.get("competitors", [])}
+            if "home" not in sides or "away" not in sides:
+                continue
+            home = canonical(sides["home"]["team"])
+            away = canonical(sides["away"]["team"])
+            date = event.get("date", "")
+            if home in FIFA_TEAMS and away in FIFA_TEAMS and date:
+                kickoffs[_pair_key(home, away)] = date
+    except Exception as exc:  # noqa: BLE001 — fail-soft
+        print(f"WARNING: kickoff feed unavailable, keeping previous file "
+              f"({exc})", file=sys.stderr)
+        return -1
+    path.write_text(json.dumps(kickoffs, indent=1, ensure_ascii=False))
+    return len(kickoffs)
+
+
+def load_kickoffs(path: Path = KICKOFFS_JSON) -> dict[str, str]:
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text())
+
+
 def main() -> None:
     try:
         finals = fetch_finals()
@@ -179,8 +217,9 @@ def main() -> None:
         return
     patched = apply(finals)
     n_ko = write_knockouts()
+    n_ko_kick = write_kickoffs()
     print(f"live overlay: {len(finals)} finals from ESPN, {patched} rows "
-          f"patched, {n_ko} knockout entries")
+          f"patched, {n_ko} knockout entries, {n_ko_kick} kickoff times")
 
 
 if __name__ == "__main__":

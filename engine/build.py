@@ -82,17 +82,22 @@ def _prediction_fields(model, elo_diff) -> dict:
     }
 
 
-def fixture_block(fx, ratings, model) -> list[dict]:
+def fixture_block(fx, ratings, model, kickoffs=None) -> list[dict]:
+    kickoffs = kickoffs or {}
     out = []
     for m in fx.itertuples(index=False):
         r_h = ratings.get(m.home, elo.START_RATING)
         r_a = ratings.get(m.away, elo.START_RATING)
         h = 0.0 if m.neutral else elo.HOME_ADV
+        # martj42 dates are date-only; prefer ESPN's real kickoff time
+        date = kickoffs.get(live_results._pair_key(m.home, m.away)) or (
+            m.date.strftime("%Y-%m-%dT%H:%M:%SZ")
+        )
         entry = {
             "id": m.id,
             "stage": "group",
             "group": m.group,
-            "date": m.date.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "date": date,
             "venue": m.city,
             "neutral": bool(m.neutral),
             "home": m.home,
@@ -184,11 +189,12 @@ def build(n_sims: int = simulate.N_SIMS, out_path: Path = OUT_PATH) -> dict:
 
     fx = load_group_fixtures()
     knockouts = live_results.load_knockouts()
+    kickoffs = live_results.load_kickoffs()
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "model_version": MODEL_VERSION,
         "ratings": ratings_block,
-        "fixtures": fixture_block(fx, ratings, model)
+        "fixtures": fixture_block(fx, ratings, model, kickoffs)
         + knockout_block(knockouts, ratings, model),
         "tournament": simulate.run(ratings, model, n=n_sims, knockouts=knockouts),
         "backtest": backtest.run(verbose=False),
