@@ -17,7 +17,7 @@ export function Footer({
           <div className="flex items-center gap-2.5">
             <LogoMark size={22} />
             <span className="text-[15px] font-extrabold tracking-tight">
-              Danny<span className="text-pitch">Odds</span>
+              Danny<span className="text-pitch">Stats</span>
             </span>
           </div>
           <p className="max-w-xs text-[13px] leading-relaxed text-mut">
@@ -71,7 +71,7 @@ export function Footer({
       </div>
       <div className="border-t border-line py-4">
         <p className="mx-auto max-w-6xl px-4 text-[12px] text-dim sm:px-6">
-          © 2026 DannyOdds · Estimates, not guarantees · 18+
+          © 2026 DannyStats · Estimates, not guarantees · 18+
         </p>
       </div>
     </footer>

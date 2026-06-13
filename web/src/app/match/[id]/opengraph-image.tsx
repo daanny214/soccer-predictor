@@ -39,7 +39,7 @@ export default async function OGImage({
         >
           <div style={{ display: "flex", fontSize: 34, fontWeight: 700 }}>
             <span style={{ color: "#e9edf3" }}>Danny</span>
-            <span style={{ color: "#00e589" }}>Odds</span>
+            <span style={{ color: "#00e589" }}>Stats</span>
           </div>
           <span style={{ fontSize: 24, color: "#8a94a6" }}>
             {f ? `Group ${f.group} · World Cup 2026` : "World Cup 2026"}

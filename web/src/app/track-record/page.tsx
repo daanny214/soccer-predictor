@@ -15,7 +15,7 @@ export default function TrackRecordPage() {
   const holdout = bt.holdout;
 
   const baselines = [
-    { label: "DannyOdds model", brier: bt.brier, cls: "bg-pitch" },
+    { label: "DannyStats model", brier: bt.brier, cls: "bg-pitch" },
     {
       label: "Always predict base rates",
       brier: bt.brier_base_rate_baseline,

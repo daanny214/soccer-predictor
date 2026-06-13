@@ -23,7 +23,7 @@ export function Logo() {
     <Link href="/" className="flex items-center gap-2.5 shrink-0">
       <LogoMark />
       <span className="text-[17px] font-extrabold tracking-tight leading-none">
-        Danny<span className="text-pitch">Odds</span>
+        Danny<span className="text-pitch">Stats</span>
       </span>
     </Link>
   );

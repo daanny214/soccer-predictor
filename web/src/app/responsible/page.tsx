@@ -4,7 +4,7 @@ import { ExternalLink, HeartHandshake, ShieldAlert } from "lucide-react";
 export const metadata: Metadata = {
   title: "Responsible gambling",
   description:
-    "DannyOdds publishes statistical estimates, not betting tips. 18+ only. Support resources for problem gambling.",
+    "DannyStats publishes statistical estimates, not betting tips. 18+ only. Support resources for problem gambling.",
 };
 
 const RESOURCES = [
@@ -35,7 +35,7 @@ export default function ResponsiblePage() {
 
       <div className="space-y-4 text-[14.5px] leading-relaxed text-mut">
         <p>
-          DannyOdds is an analytics site. We publish{" "}
+          DannyStats is an analytics site. We publish{" "}
           <strong className="text-ink">statistical probability estimates</strong>{" "}
           for football matches — the same kind of numbers a weather forecast
           gives you. We do not sell tips, we do not offer &quot;sure

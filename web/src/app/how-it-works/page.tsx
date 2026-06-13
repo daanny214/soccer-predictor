@@ -13,7 +13,7 @@ import { data } from "@/lib/data";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "The DannyOdds method in plain English: Elo ratings on 150 years of internationals, a Poisson goals model, and 50,000 Monte Carlo tournament simulations.",
+    "The DannyStats method in plain English: Elo ratings on 150 years of internationals, a Poisson goals model, and 50,000 Monte Carlo tournament simulations.",
 };
 
 function Step({

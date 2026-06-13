@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "DannyOdds — honest probabilities for the 2026 World Cup";
+export const alt = "DannyStats — honest probabilities for the 2026 World Cup";
 
 export default function OGImage() {
   return new ImageResponse(
@@ -39,7 +39,7 @@ export default function OGImage() {
           </div>
           <div style={{ display: "flex", fontSize: 52, fontWeight: 700 }}>
             <span style={{ color: "#e9edf3" }}>Danny</span>
-            <span style={{ color: "#00e589" }}>Odds</span>
+            <span style={{ color: "#00e589" }}>Stats</span>
           </div>
         </div>
 

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { data, GROUP_NAMES } from "@/lib/data";
 import { slugify } from "@/lib/format";
 
-const BASE = "https://dannyodds.vercel.app";
+const BASE = "https://dannystats.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(data.generated_at);
