@@ -24,12 +24,15 @@ export function slugify(team: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
+// All match times shown in Nigeria time (WAT, UTC+1, no daylight saving).
+const TZ = "Africa/Lagos";
+
 export function fmtDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-GB", {
     weekday: "short",
     day: "numeric",
     month: "long",
-    timeZone: "UTC",
+    timeZone: TZ,
   });
 }
 
@@ -37,8 +40,40 @@ export function fmtDateShort(iso: string): string {
   return new Date(iso).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
-    timeZone: "UTC",
+    timeZone: TZ,
   });
+}
+
+/** Kickoff time of day in Nigeria time, e.g. "8:00 PM". Returns "" for the
+ * date-only midnight fallback so callers can hide it. */
+export function fmtTime(iso: string): string {
+  if (iso.includes("T00:00:00")) return ""; // date-only fallback, no real time
+  return new Date(iso).toLocaleTimeString("en-NG", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: TZ,
+  });
+}
+
+/** "Sat 14 June · 8:00 PM WAT" — full kickoff line for a match header. */
+export function fmtKickoff(iso: string): string {
+  const time = fmtTime(iso);
+  return time ? `${fmtDate(iso)} · ${time} WAT` : fmtDate(iso);
+}
+
+const STAGE_LABELS: Record<string, string> = {
+  group: "Group stage",
+  r32: "Round of 32",
+  r16: "Round of 16",
+  qf: "Quarter-final",
+  sf: "Semi-final",
+  third: "Third-place play-off",
+  final: "Final",
+};
+
+export function stageLabel(stage: string, group?: string): string {
+  if (stage === "group" && group) return `Group ${group}`;
+  return STAGE_LABELS[stage] ?? stage;
 }
 
 const CONFIDENCE_LABELS: Record<string, string> = {

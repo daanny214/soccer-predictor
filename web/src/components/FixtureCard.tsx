@@ -1,22 +1,24 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import type { Fixture } from "@/lib/types";
-import { fmtDateShort } from "@/lib/format";
+import { fmtDateShort, fmtTime, stageLabel } from "@/lib/format";
 import { TeamBadge } from "./TeamBadge";
 import { ProbBar } from "./ProbBar";
 import { LiveScore } from "./LiveScore";
 
 export function FixtureCard({ fixture: f }: { fixture: Fixture }) {
+  const time = fmtTime(f.date);
   return (
     <Link
       href={`/match/${f.id}`}
       className="group block rounded-xl border border-line bg-panel p-4 transition-colors hover:border-line2 hover:bg-panel2"
     >
       <div className="mb-3 flex items-center justify-between text-[11px]">
-        <span className="label">Group {f.group}</span>
+        <span className="label">{stageLabel(f.stage, f.group)}</span>
         <span className="num flex items-center gap-1 text-dim">
           <MapPin size={11} />
           {f.venue} · {fmtDateShort(f.date)}
+          {time && ` · ${time}`}
         </span>
       </div>
 

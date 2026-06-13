@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, ChevronRight } from "lucide-react";
 import { fixturesByDate } from "@/lib/data";
-import { fmtDate, pct } from "@/lib/format";
+import { fmtDate, fmtTime, pct, stageLabel } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 import { ProbBar } from "@/components/ProbBar";
 import { LiveScore } from "@/components/LiveScore";
@@ -41,8 +41,15 @@ export default function FixturesPage() {
                     href={`/match/${f.id}`}
                     className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3.5 transition-colors hover:bg-panel2 sm:grid-cols-[6rem_1fr_minmax(8rem,12rem)_1fr_auto]"
                   >
-                    <span className="label hidden sm:block">
-                      Group {f.group}
+                    <span className="hidden sm:block">
+                      <span className="label block">
+                        {stageLabel(f.stage, f.group)}
+                      </span>
+                      {fmtTime(f.date) && (
+                        <span className="num mt-0.5 block text-[11px] text-dim">
+                          {fmtTime(f.date)} WAT
+                        </span>
+                      )}
                     </span>
 
                     <span className="flex min-w-0 items-center gap-2 sm:justify-end">

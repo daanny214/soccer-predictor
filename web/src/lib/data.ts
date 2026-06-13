@@ -33,17 +33,27 @@ export function fixturesByGroup(group: string): Fixture[] {
   return data.fixtures.filter((f) => f.group === group);
 }
 
-/** Fixtures grouped by calendar date, in schedule order. */
+/** YYYY-MM-DD in Nigeria time (WAT), so a late-night UTC kickoff lands on
+ * the same calendar day its displayed time shows. */
+function watDate(iso: string): string {
+  if (iso.includes("T00:00:00")) return iso.slice(0, 10); // date-only fallback
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Africa/Lagos" });
+}
+
+/** Fixtures grouped by calendar date (Nigeria time), in schedule order. */
 export function fixturesByDate(): { date: string; fixtures: Fixture[] }[] {
   const days = new Map<string, Fixture[]>();
   for (const f of data.fixtures) {
-    const key = f.date.slice(0, 10);
+    const key = watDate(f.date);
     if (!days.has(key)) days.set(key, []);
     days.get(key)!.push(f);
   }
   return [...days.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, fixtures]) => ({ date, fixtures }));
+    .map(([date, fixtures]) => ({
+      date: `${date}T12:00:00Z`, // noon UTC = safe midday anchor for the header
+      fixtures: fixtures.sort((x, y) => x.date.localeCompare(y.date)),
+    }));
 }
 
 /** The next match day with unplayed fixtures (falls back to the last day). */

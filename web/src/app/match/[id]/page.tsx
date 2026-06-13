@@ -5,7 +5,14 @@ import { ArrowRight, CalendarDays, Info, MapPin } from "lucide-react";
 import { MarketsPanel } from "@/components/MarketsPanel";
 import { ScorelinesPanel } from "@/components/ScorelinesPanel";
 import { data, getFixture, getForecast, getRating } from "@/lib/data";
-import { confidenceLabel, fmtDate, pct, pct1, slugify } from "@/lib/format";
+import {
+  confidenceLabel,
+  fmtKickoff,
+  pct,
+  pct1,
+  slugify,
+  stageLabel,
+} from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 import { ProbsCard } from "@/components/ProbsCard";
 import { FormDots } from "@/components/FormDots";
@@ -81,11 +88,15 @@ export default async function MatchPage({
           Fixtures
         </Link>
         <span>/</span>
-        <Link href={`/group/${f.group}`} className="label hover:text-mut">
-          Group {f.group}
-        </Link>
+        {f.stage === "group" ? (
+          <Link href={`/group/${f.group}`} className="label hover:text-mut">
+            {stageLabel(f.stage, f.group)}
+          </Link>
+        ) : (
+          <span className="label">{stageLabel(f.stage)}</span>
+        )}
         <span className="num flex items-center gap-1">
-          <CalendarDays size={12} /> {fmtDate(f.date)}
+          <CalendarDays size={12} /> {fmtKickoff(f.date)}
         </span>
         <span className="num flex items-center gap-1">
           <MapPin size={12} /> {f.venue}
