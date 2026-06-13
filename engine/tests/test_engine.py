@@ -146,6 +146,55 @@ def test_thirds_slot_matching_valid():
             assert g in combo
 
 
+def test_completed_knockout_forces_real_winner():
+    """A decided tie must advance the real winner with probability 1,
+    regardless of ratings — penalties included (winner field, not score)."""
+    teams = simulate.ALL_TEAMS
+    a, b = teams.index("Spain"), teams.index("Qatar")
+    completed = {frozenset({"Spain", "Qatar"}): "Qatar"}  # giant-killing
+    uniq = np.array([[a, b], [b, a]])
+    probs = simulate._pair_advance_probs(
+        uniq, "Houston", None, {}, completed, {}
+    )
+    assert probs[0] == 0.0  # Spain listed first, but Qatar advanced
+    assert probs[1] == 1.0
+
+
+def test_undecided_knockout_still_uses_model():
+    df = elo.load_results()
+    ratings, train = elo.replay(df, collect_from="2015-01-01")
+    model = match_model.fit(train)
+    teams = simulate.ALL_TEAMS
+    a, b = teams.index("Spain"), teams.index("Qatar")
+    probs = simulate._pair_advance_probs(
+        np.array([[a, b]]), "Houston", model, ratings, {}, {}
+    )
+    assert 0.5 < probs[0] < 1.0  # Spain heavy favourite, never certain
+
+
+def test_stage_for_date_windows():
+    import build
+
+    assert build.stage_for_date("2026-06-28T19:00Z") == "r32"
+    assert build.stage_for_date("2026-07-04T01:00Z") == "r32"  # late kickoff
+    assert build.stage_for_date("2026-07-04T19:00Z") == "r16"
+    assert build.stage_for_date("2026-07-09T19:00Z") == "qf"
+    assert build.stage_for_date("2026-07-14T19:00Z") == "sf"
+    assert build.stage_for_date("2026-07-18T19:00Z") == "third"
+    assert build.stage_for_date("2026-07-19T19:00Z") == "final"
+
+
+def test_no_knockouts_means_unchanged_behaviour():
+    """Regression: during the group stage (empty knockout feed) the
+    forecast must be identical to the pre-conditioning engine."""
+    df = elo.load_results()
+    ratings, train = elo.replay(df, collect_from="2015-01-01")
+    model = match_model.fit(train)
+    base = simulate.run(ratings, model, n=500, seed=11)
+    conditioned = simulate.run(ratings, model, n=500, seed=11, knockouts=[])
+    assert base == conditioned
+
+
 def test_small_simulation_is_coherent():
     df = elo.load_results()
     ratings, train = elo.replay(df, collect_from="2015-01-01")

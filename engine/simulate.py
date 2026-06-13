@@ -183,6 +183,42 @@ def assign_third_slots(standings, qualifies, n):
     return slot_team
 
 
+def _knockout_state(knockouts):
+    """Split the live knockout feed into decided ties and known pairings.
+
+    completed: frozenset({a, b}) -> advancing team (covers extra time and
+               penalties — ESPN's winner flag, not the scoreline, decides).
+    known_pairs: every real pairing (scheduled or finished) — used to pin
+               third-place slots to FIFA's actual bracket assignment, which
+               our constraint matching only approximates.
+    """
+    completed: dict[frozenset, str] = {}
+    known_pairs: list[frozenset] = []
+    for k in knockouts or []:
+        pair = frozenset((k["home"], k["away"]))
+        known_pairs.append(pair)
+        if k.get("state") == "post" and k.get("winner"):
+            completed[pair] = k["winner"]
+    return completed, known_pairs
+
+
+def _pair_advance_probs(uniq, city, model, ratings, completed, cache):
+    """Advance probability for each unique (a, b) team-id pair of a tie.
+    Decided ties are forced to 1/0; undecided ones come from the model."""
+    probs = np.empty(len(uniq))
+    for k, (a, b) in enumerate(uniq):
+        name_a, name_b = ALL_TEAMS[int(a)], ALL_TEAMS[int(b)]
+        winner = completed.get(frozenset((name_a, name_b)))
+        if winner is not None:
+            probs[k] = 1.0 if winner == name_a else 0.0
+            continue
+        ck = (int(a), int(b), city)
+        if ck not in cache:
+            cache[ck] = _advance_prob(model, ratings, int(a), int(b), city)
+        probs[k] = cache[ck]
+    return probs
+
+
 def _advance_prob(model, ratings, ta, tb, city):
     """P(team a advances) in a knockout tie, incl. host venue bonus."""
     host = VENUE_COUNTRY.get(city)
@@ -198,8 +234,17 @@ def _advance_prob(model, ratings, ta, tb, city):
     return p["home"] + p["draw"] * p_et
 
 
-def simulate_knockouts(standings, slot_team, ratings, model, n, rng):
-    """Run the bracket; returns {stage: (n, k) participants}, champion (n,)."""
+def simulate_knockouts(standings, slot_team, ratings, model, n, rng,
+                       knockouts=None):
+    """Run the bracket; returns {stage: (n, k) participants}, champion (n,).
+
+    knockouts (from live_results.load_knockouts) conditions the bracket on
+    reality: decided ties always advance the real winner, and known real
+    pairings pin third-place slots to FIFA's actual assignment (our
+    constraint matching is only an approximation of their table).
+    """
+    completed, known_pairs = _knockout_state(knockouts)
+
     resolved: dict[str, np.ndarray] = {}
     for g in GROUP_NAMES:
         resolved[f"1{g}"] = standings[g]["first"]
@@ -213,19 +258,26 @@ def simulate_knockouts(standings, slot_team, ratings, model, n, rng):
         for no, _, city, s_home, s_away in matches:
             ta = slot_team[no] if s_home.startswith("3:") else resolved[s_home]
             tb = slot_team[no] if s_away.startswith("3:") else resolved[s_away]
+
+            # Once groups are decided the "1X" side is constant; if ESPN
+            # already shows that team's real R32 pairing, use FIFA's actual
+            # third-place opponent instead of our approximation.
+            if s_away.startswith("3:") and known_pairs and np.all(ta == ta[0]):
+                name_a = ALL_TEAMS[int(ta[0])]
+                for pair in known_pairs:
+                    if name_a in pair:
+                        opp = next(t for t in pair if t != name_a)
+                        if opp in TID:
+                            tb = np.full(n, TID[opp])
+                        break
+
             stage_teams += [ta, tb]
 
-            p_adv = np.empty(n)
             pairs = np.stack([ta, tb], axis=1)
             uniq, inv = np.unique(pairs, axis=0, return_inverse=True)
-            probs = np.empty(len(uniq))
-            for k, (a, b) in enumerate(uniq):
-                ck = (int(a), int(b), city)
-                if ck not in cache:
-                    cache[ck] = _advance_prob(model, ratings, int(a), int(b), city)
-                probs[k] = cache[ck]
-            p_adv = probs[inv]
-            win_a = rng.random(n) < p_adv
+            probs = _pair_advance_probs(uniq, city, model, ratings,
+                                        completed, cache)
+            win_a = rng.random(n) < probs[inv]
             resolved[f"W{no}"] = np.where(win_a, ta, tb)
 
         participants[stage] = np.stack(stage_teams, axis=1)
@@ -236,12 +288,7 @@ def simulate_knockouts(standings, slot_team, ratings, model, n, rng):
     city = "East Rutherford"  # the final, match 104
     pairs = np.stack([final_home, final_away], axis=1)
     uniq, inv = np.unique(pairs, axis=0, return_inverse=True)
-    probs = np.empty(len(uniq))
-    for k, (a, b) in enumerate(uniq):
-        ck = (int(a), int(b), city)
-        if ck not in cache:
-            cache[ck] = _advance_prob(model, ratings, int(a), int(b), city)
-        probs[k] = cache[ck]
+    probs = _pair_advance_probs(uniq, city, model, ratings, completed, cache)
     champion = np.where(rng.random(n) < probs[inv], final_home, final_away)
     return participants, champion
 
@@ -251,6 +298,7 @@ def run(
     model: match_model.MatchModel,
     n: int = N_SIMS,
     seed: int = 2026,
+    knockouts: list[dict] | None = None,
 ) -> dict:
     rng = np.random.default_rng(seed)
     fixtures = load_group_fixtures()
@@ -259,7 +307,7 @@ def run(
     qualifies = best_thirds(standings, n, rng)
     slot_team = assign_third_slots(standings, qualifies, n)
     participants, champion = simulate_knockouts(
-        standings, slot_team, ratings, model, n, rng
+        standings, slot_team, ratings, model, n, rng, knockouts=knockouts
     )
 
     def rate(arr2d):
