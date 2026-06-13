@@ -17,11 +17,20 @@ from pathlib import Path
 
 import pandas as pd
 
+from fixtures_2026 import TEAM_TO_GROUP
+
+FIFA_TEAMS = set(TEAM_TO_GROUP)
+
 RESULTS_CSV = Path(__file__).parent / "data" / "results.csv"
+KNOCKOUTS_JSON = Path(__file__).parent / "data" / "knockouts.json"
 
 SCOREBOARD = (
     "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/"
     "scoreboard?dates=20260611-20260719&limit=200"
+)
+KNOCKOUT_SCOREBOARD = (
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/"
+    "scoreboard?dates=20260627-20260720&limit=200"
 )
 
 FINAL_STATUSES = {
@@ -96,6 +105,71 @@ def apply(finals: list[dict], csv_path: Path = RESULTS_CSV) -> int:
     return patched
 
 
+def fetch_knockouts() -> list[dict]:
+    """Knockout-stage matches (June 28+) from ESPN: scheduled, live, and
+    finished — with the advancing team (covers extra time and penalties via
+    ESPN's winner flag). Group results live in results.csv; knockouts get
+    their own file because their rows don't pre-exist in the dataset."""
+    with urllib.request.urlopen(KNOCKOUT_SCOREBOARD, timeout=30) as resp:
+        payload = json.load(resp)
+    out = []
+    for event in payload.get("events", []):
+        comp = event["competitions"][0]
+        date = event.get("date", "")
+        # last group games kick off 02:00 UTC Jun 28; first knockout 19:00 UTC
+        if date < "2026-06-28T06":
+            continue
+        sides = {c["homeAway"]: c for c in comp.get("competitors", [])}
+        if "home" not in sides or "away" not in sides:
+            continue
+        home = canonical(sides["home"]["team"])
+        away = canonical(sides["away"]["team"])
+        if home not in FIFA_TEAMS or away not in FIFA_TEAMS:
+            continue  # pairing not decided yet (TBD placeholders)
+
+        state = comp.get("status", {}).get("type", {}).get("state", "pre")
+        hs = int(sides["home"].get("score") or 0)
+        as_ = int(sides["away"].get("score") or 0)
+        winner = None
+        if state == "post":
+            if sides["home"].get("winner"):
+                winner = home
+            elif sides["away"].get("winner"):
+                winner = away
+            elif hs != as_:
+                winner = home if hs > as_ else away
+        out.append({
+            "espn_id": str(event.get("id", "")),
+            "date": date,
+            "city": (comp.get("venue", {}).get("address", {}) or {}).get("city", ""),
+            "state": state,
+            "home": home,
+            "away": away,
+            "home_score": hs,
+            "away_score": as_,
+            "winner": winner,  # the team that advanced (None until final whistle)
+        })
+    return out
+
+
+def write_knockouts(path: Path = KNOCKOUTS_JSON) -> int:
+    """Refresh knockouts.json; on fetch failure keep the previous file."""
+    try:
+        knockouts = fetch_knockouts()
+    except Exception as exc:  # noqa: BLE001 — fail-soft
+        print(f"WARNING: knockout feed unavailable, keeping previous file "
+              f"({exc})", file=sys.stderr)
+        return -1
+    path.write_text(json.dumps(knockouts, indent=1, ensure_ascii=False))
+    return len(knockouts)
+
+
+def load_knockouts(path: Path = KNOCKOUTS_JSON) -> list[dict]:
+    if not path.exists():
+        return []
+    return json.loads(path.read_text())
+
+
 def main() -> None:
     try:
         finals = fetch_finals()
@@ -104,7 +178,9 @@ def main() -> None:
               f"({exc})", file=sys.stderr)
         return
     patched = apply(finals)
-    print(f"live overlay: {len(finals)} finals from ESPN, {patched} rows patched")
+    n_ko = write_knockouts()
+    print(f"live overlay: {len(finals)} finals from ESPN, {patched} rows "
+          f"patched, {n_ko} knockout entries")
 
 
 if __name__ == "__main__":
