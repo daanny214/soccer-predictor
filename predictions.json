@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-20T19:08:18Z",
+  "generated_at": "2026-06-20T22:57:51Z",
   "model_version": "elo-dc-1.0",
   "ratings": [
     {
@@ -96,7 +96,7 @@
     {
       "team": "Germany",
       "group": "E",
-      "elo": 2018,
+      "elo": 2036,
       "rank": 8,
       "form": [
         "W",
@@ -369,14 +369,14 @@
     {
       "team": "Ivory Coast",
       "group": "E",
-      "elo": 1861,
+      "elo": 1844,
       "rank": 29,
       "form": [
+        "L",
         "W",
         "W",
         "W",
-        "W",
-        "L"
+        "W"
       ]
     },
     {
@@ -1758,103 +1758,103 @@
       "home": "Germany",
       "away": "Curaçao",
       "probs": {
-        "home": 0.8216,
-        "draw": 0.1287,
-        "away": 0.0497
+        "home": 0.8356,
+        "draw": 0.12,
+        "away": 0.0444
       },
       "lambdas": {
-        "home": 2.6758,
-        "away": 0.5412
+        "home": 2.7633,
+        "away": 0.524
       },
       "goals": {
-        "over05": 0.957,
-        "over15": 0.8339,
-        "over25": 0.6236,
-        "over35": 0.4012,
-        "under25": 0.3764,
-        "btts": 0.3921
+        "over05": 0.9599,
+        "over15": 0.8426,
+        "over25": 0.638,
+        "over35": 0.4168,
+        "under25": 0.362,
+        "btts": 0.3849
       },
       "double_chance": {
-        "home_draw": 0.9503,
-        "home_away": 0.8713,
-        "draw_away": 0.1784
+        "home_draw": 0.9556,
+        "home_away": 0.88,
+        "draw_away": 0.1644
       },
       "team_goals": {
-        "home_over05": 0.9311,
-        "home_over15": 0.7469,
-        "away_over05": 0.4179,
-        "away_over15": 0.1029
+        "home_over05": 0.9369,
+        "home_over15": 0.7626,
+        "away_over05": 0.4079,
+        "away_over15": 0.0976
       },
       "clean_sheet": {
-        "home": 0.5821,
-        "away": 0.0689
+        "home": 0.5921,
+        "away": 0.0631
       },
       "win_to_nil": {
-        "home": 0.5391,
-        "away": 0.0258
+        "home": 0.552,
+        "away": 0.023
       },
       "draw_no_bet": {
-        "home": 0.9429,
-        "away": 0.0571
+        "home": 0.9495,
+        "away": 0.0505
       },
       "handicap": {
-        "home_minus15": 0.6184,
-        "away_minus15": 0.011
+        "home_minus15": 0.64,
+        "away_minus15": 0.0095
       },
       "total_goals_dist": [
-        0.043,
-        0.1231,
-        0.2103,
-        0.2224,
-        0.1789,
-        0.2223
+        0.0401,
+        0.1173,
+        0.2046,
+        0.2212,
+        0.1818,
+        0.235
       ],
       "score_grid": [
         [
-          0.04301,
-          0.01876,
-          0.00587,
-          0.00106,
-          0.00014,
-          2e-05
+          0.04009,
+          0.01685,
+          0.00513,
+          0.0009,
+          0.00012,
+          1e-05
         ],
         [
-          0.10432,
-          0.06097,
-          0.0157,
-          0.00283,
-          0.00038,
-          4e-05
-        ],
-        [
-          0.14349,
-          0.07765,
-          0.02101,
-          0.00379,
-          0.00051,
-          6e-05
-        ],
-        [
-          0.12798,
-          0.06926,
-          0.01874,
-          0.00338,
-          0.00046,
-          5e-05
-        ],
-        [
-          0.08561,
-          0.04633,
-          0.01254,
-          0.00226,
-          0.00031,
+          0.1005,
+          0.05683,
+          0.01418,
+          0.00248,
+          0.00032,
           3e-05
         ],
         [
-          0.04582,
-          0.02479,
-          0.00671,
-          0.00121,
+          0.14263,
+          0.07475,
+          0.01959,
+          0.00342,
+          0.00045,
+          5e-05
+        ],
+        [
+          0.13138,
+          0.06885,
+          0.01804,
+          0.00315,
+          0.00041,
+          4e-05
+        ],
+        [
+          0.09076,
+          0.04756,
+          0.01246,
+          0.00218,
+          0.00029,
+          3e-05
+        ],
+        [
+          0.05016,
+          0.02629,
+          0.00689,
+          0.0012,
           0.00016,
           2e-05
         ]
@@ -1862,27 +1862,27 @@
       "scorelines": [
         {
           "score": "2-0",
-          "p": 0.1435
+          "p": 0.1426
         },
         {
           "score": "3-0",
-          "p": 0.128
+          "p": 0.1314
         },
         {
           "score": "1-0",
-          "p": 0.1043
+          "p": 0.1005
         },
         {
           "score": "4-0",
-          "p": 0.0856
+          "p": 0.0908
         },
         {
           "score": "2-1",
-          "p": 0.0777
+          "p": 0.0747
         }
       ],
       "confidence": "strong_favourite",
-      "rationale": "Germany rated 429 Elo points above Curaçao; neutral venue.",
+      "rationale": "Germany rated 446 Elo points above Curaçao; neutral venue.",
       "result": {
         "home_score": 7,
         "away_score": 1
@@ -1898,103 +1898,103 @@
       "home": "Ivory Coast",
       "away": "Ecuador",
       "probs": {
-        "home": 0.2361,
-        "draw": 0.2726,
-        "away": 0.4914
+        "home": 0.2208,
+        "draw": 0.2675,
+        "away": 0.5117
       },
       "lambdas": {
-        "home": 0.9636,
-        "away": 1.5029
+        "home": 0.9331,
+        "away": 1.552
       },
       "goals": {
-        "over05": 0.9089,
-        "over15": 0.7119,
-        "over25": 0.4475,
-        "over35": 0.2353,
-        "under25": 0.5525,
-        "btts": 0.4871
+        "over05": 0.9106,
+        "over15": 0.7157,
+        "over25": 0.4523,
+        "over35": 0.2392,
+        "under25": 0.5477,
+        "btts": 0.4842
       },
       "double_chance": {
-        "home_draw": 0.5086,
-        "home_away": 0.7274,
-        "draw_away": 0.7639
+        "home_draw": 0.4883,
+        "home_away": 0.7325,
+        "draw_away": 0.7792
       },
       "team_goals": {
-        "home_over05": 0.6185,
-        "home_over15": 0.2508,
-        "away_over05": 0.7775,
-        "away_over15": 0.4431
+        "home_over05": 0.6066,
+        "home_over15": 0.2396,
+        "away_over05": 0.7882,
+        "away_over15": 0.4594
       },
       "clean_sheet": {
-        "home": 0.2225,
-        "away": 0.3815
+        "home": 0.2118,
+        "away": 0.3934
       },
       "win_to_nil": {
-        "home": 0.1314,
-        "away": 0.2904
+        "home": 0.1224,
+        "away": 0.3039
       },
       "draw_no_bet": {
-        "home": 0.3245,
-        "away": 0.6755
+        "home": 0.3014,
+        "away": 0.6986
       },
       "handicap": {
-        "home_minus15": 0.0851,
-        "away_minus15": 0.2524
+        "home_minus15": 0.0775,
+        "away_minus15": 0.2693
       },
       "total_goals_dist": [
-        0.0911,
-        0.197,
-        0.2644,
-        0.2123,
-        0.1309,
-        0.1044
+        0.0894,
+        0.1949,
+        0.2634,
+        0.2131,
+        0.1324,
+        0.1068
       ],
       "score_grid": [
         [
-          0.09109,
-          0.12137,
-          0.09586,
-          0.04802,
-          0.01804,
-          0.00542
+          0.08941,
+          0.12322,
+          0.10035,
+          0.05191,
+          0.02014,
+          0.00625
         ],
         [
-          0.07559,
-          0.12913,
-          0.09237,
-          0.04627,
-          0.01739,
-          0.00523
+          0.07165,
+          0.12675,
+          0.09363,
+          0.04844,
+          0.01879,
+          0.00583
         ],
         [
-          0.03941,
-          0.05922,
-          0.0445,
-          0.02229,
-          0.00838,
-          0.00252
+          0.03627,
+          0.05629,
+          0.04368,
+          0.0226,
+          0.00877,
+          0.00272
         ],
         [
-          0.01266,
-          0.01902,
-          0.01429,
-          0.00716,
-          0.00269,
-          0.00081
+          0.01128,
+          0.01751,
+          0.01359,
+          0.00703,
+          0.00273,
+          0.00085
         ],
         [
-          0.00305,
-          0.00458,
-          0.00344,
-          0.00172,
-          0.00065,
-          0.00019
+          0.00263,
+          0.00408,
+          0.00317,
+          0.00164,
+          0.00064,
+          0.0002
         ],
         [
+          0.00049,
+          0.00076,
           0.00059,
-          0.00088,
-          0.00066,
-          0.00033,
+          0.00031,
           0.00012,
           4e-05
         ]
@@ -2002,27 +2002,27 @@
       "scorelines": [
         {
           "score": "1-1",
-          "p": 0.1291
+          "p": 0.1267
         },
         {
           "score": "0-1",
-          "p": 0.1214
+          "p": 0.1232
         },
         {
           "score": "0-2",
-          "p": 0.0959
+          "p": 0.1003
         },
         {
           "score": "1-2",
-          "p": 0.0924
+          "p": 0.0936
         },
         {
           "score": "0-0",
-          "p": 0.0911
+          "p": 0.0894
         }
       ],
       "confidence": "slight_favourite",
-      "rationale": "Ecuador rated 119 Elo points above Ivory Coast; neutral venue.",
+      "rationale": "Ecuador rated 136 Elo points above Ivory Coast; neutral venue.",
       "result": {
         "home_score": 1,
         "away_score": 0
@@ -5118,131 +5118,135 @@
       "home": "Germany",
       "away": "Ivory Coast",
       "probs": {
-        "home": 0.5367,
-        "draw": 0.2606,
-        "away": 0.2028
+        "home": 0.5771,
+        "draw": 0.2475,
+        "away": 0.1753
       },
       "lambdas": {
-        "home": 1.6146,
-        "away": 0.8969
+        "home": 1.7219,
+        "away": 0.841
       },
       "goals": {
-        "over05": 0.9129,
-        "over15": 0.721,
-        "over25": 0.4591,
-        "over35": 0.2449,
-        "under25": 0.5409,
-        "btts": 0.4803
+        "over05": 0.9173,
+        "over15": 0.731,
+        "over25": 0.4722,
+        "over35": 0.2559,
+        "under25": 0.5278,
+        "btts": 0.4727
       },
       "double_chance": {
-        "home_draw": 0.7972,
-        "home_away": 0.7394,
-        "draw_away": 0.4633
+        "home_draw": 0.8247,
+        "home_away": 0.7525,
+        "draw_away": 0.4229
       },
       "team_goals": {
-        "home_over05": 0.801,
-        "home_over15": 0.4798,
-        "away_over05": 0.5922,
-        "away_over15": 0.2264
+        "home_over05": 0.8213,
+        "home_over15": 0.5135,
+        "away_over05": 0.5687,
+        "away_over15": 0.206
       },
       "clean_sheet": {
-        "home": 0.4078,
-        "away": 0.199
+        "home": 0.4313,
+        "away": 0.1787
       },
       "win_to_nil": {
-        "home": 0.3208,
-        "away": 0.1119
+        "home": 0.3486,
+        "away": 0.096
       },
       "draw_no_bet": {
-        "home": 0.7258,
-        "away": 0.2742
+        "home": 0.767,
+        "away": 0.233
       },
       "handicap": {
-        "home_minus15": 0.2908,
-        "away_minus15": 0.0689
+        "home_minus15": 0.3277,
+        "away_minus15": 0.0564
       },
       "total_goals_dist": [
-        0.0871,
-        0.1919,
-        0.2619,
-        0.2142,
-        0.1345,
-        0.1104
+        0.0827,
+        0.1863,
+        0.2588,
+        0.2163,
+        0.1386,
+        0.1174
       ],
       "score_grid": [
         [
-          0.08708,
-          0.06685,
-          0.03264,
-          0.00976,
-          0.00219,
-          0.00039
+          0.08272,
+          0.05919,
+          0.02726,
+          0.00764,
+          0.00161,
+          0.00027
         ],
         [
-          0.12509,
-          0.12344,
-          0.0527,
-          0.01575,
-          0.00353,
-          0.00063
+          0.12709,
+          0.11726,
+          0.04694,
+          0.01316,
+          0.00277,
+          0.00047
         ],
         [
-          0.10577,
-          0.09487,
-          0.04254,
-          0.01272,
-          0.00285,
-          0.00051
+          0.11427,
+          0.0961,
+          0.04041,
+          0.01133,
+          0.00238,
+          0.0004
         ],
         [
-          0.05693,
-          0.05106,
-          0.0229,
-          0.00684,
-          0.00153,
-          0.00028
+          0.06559,
+          0.05516,
+          0.02319,
+          0.0065,
+          0.00137,
+          0.00023
         ],
         [
-          0.02298,
-          0.02061,
-          0.00924,
-          0.00276,
-          0.00062,
-          0.00011
+          0.02823,
+          0.02374,
+          0.00998,
+          0.0028,
+          0.00059,
+          0.0001
         ],
         [
-          0.00742,
-          0.00665,
-          0.00298,
-          0.00089,
+          0.00972,
+          0.00818,
+          0.00344,
+          0.00096,
           0.0002,
-          4e-05
+          3e-05
         ]
       ],
       "scorelines": [
         {
           "score": "1-0",
-          "p": 0.1251
+          "p": 0.1271
         },
         {
           "score": "1-1",
-          "p": 0.1234
+          "p": 0.1173
         },
         {
           "score": "2-0",
-          "p": 0.1058
+          "p": 0.1143
         },
         {
           "score": "2-1",
-          "p": 0.0949
+          "p": 0.0961
         },
         {
           "score": "0-0",
-          "p": 0.0871
+          "p": 0.0827
         }
       ],
-      "confidence": "slight_favourite",
-      "rationale": "Germany rated 158 Elo points above Ivory Coast; neutral venue."
+      "confidence": "clear_favourite",
+      "rationale": "Germany rated 192 Elo points above Ivory Coast; neutral venue.",
+      "result": {
+        "home_score": 2,
+        "away_score": 1
+      }
     },
     {
       "id": "M34",
@@ -8386,131 +8390,131 @@
       "home": "Curaçao",
       "away": "Ivory Coast",
       "probs": {
-        "home": 0.1216,
-        "draw": 0.2114,
-        "away": 0.667
+        "home": 0.1323,
+        "draw": 0.2199,
+        "away": 0.6478
       },
       "lambdas": {
-        "home": 0.7261,
-        "away": 1.9943
+        "home": 0.7498,
+        "away": 1.9312
       },
       "goals": {
-        "over05": 0.9293,
-        "over15": 0.7598,
-        "over25": 0.5114,
-        "over35": 0.2904,
-        "under25": 0.4886,
-        "btts": 0.4508
+        "over05": 0.9265,
+        "over15": 0.7529,
+        "over25": 0.5017,
+        "over35": 0.2817,
+        "under25": 0.4983,
+        "btts": 0.4561
       },
       "double_chance": {
-        "home_draw": 0.333,
-        "home_away": 0.7886,
-        "draw_away": 0.8784
+        "home_draw": 0.3522,
+        "home_away": 0.7801,
+        "draw_away": 0.8677
       },
       "team_goals": {
-        "home_over05": 0.5162,
-        "home_over15": 0.1649,
-        "away_over05": 0.8639,
-        "away_over15": 0.5924
+        "home_over05": 0.5276,
+        "home_over15": 0.1733,
+        "away_over05": 0.855,
+        "away_over15": 0.575
       },
       "clean_sheet": {
-        "home": 0.1361,
-        "away": 0.4838
+        "home": 0.145,
+        "away": 0.4724
       },
       "win_to_nil": {
-        "home": 0.0654,
-        "away": 0.4131
+        "home": 0.0715,
+        "away": 0.3989
       },
       "draw_no_bet": {
-        "home": 0.1542,
-        "away": 0.8458
+        "home": 0.1696,
+        "away": 0.8304
       },
       "handicap": {
-        "home_minus15": 0.0345,
-        "away_minus15": 0.4194
+        "home_minus15": 0.0386,
+        "away_minus15": 0.3986
       },
       "total_goals_dist": [
-        0.0707,
-        0.1695,
-        0.2485,
-        0.221,
-        0.1503,
-        0.1401
+        0.0735,
+        0.1736,
+        0.2512,
+        0.22,
+        0.1474,
+        0.1343
       ],
       "score_grid": [
         [
-          0.07066,
-          0.12651,
-          0.13095,
-          0.08705,
-          0.0434,
-          0.01731
+          0.0735,
+          0.12727,
+          0.12772,
+          0.08222,
+          0.03969,
+          0.01533
         ],
         [
-          0.043,
-          0.10017,
-          0.09508,
-          0.06321,
-          0.03151,
-          0.01257
+          0.04635,
+          0.10419,
+          0.09577,
+          0.06165,
+          0.02976,
+          0.0115
         ],
         [
-          0.01736,
-          0.03462,
-          0.03452,
-          0.02295,
-          0.01144,
-          0.00456
+          0.01926,
+          0.03719,
+          0.03591,
+          0.02311,
+          0.01116,
+          0.00431
         ],
         [
-          0.0042,
-          0.00838,
-          0.00836,
-          0.00555,
-          0.00277,
-          0.0011
+          0.00481,
+          0.00929,
+          0.00897,
+          0.00578,
+          0.00279,
+          0.00108
         ],
         [
-          0.00076,
-          0.00152,
-          0.00152,
-          0.00101,
-          0.0005,
+          0.0009,
+          0.00174,
+          0.00168,
+          0.00108,
+          0.00052,
           0.0002
         ],
         [
-          0.00011,
-          0.00022,
-          0.00022,
-          0.00015,
-          7e-05,
+          0.00014,
+          0.00026,
+          0.00025,
+          0.00016,
+          8e-05,
           3e-05
         ]
       ],
       "scorelines": [
         {
           "score": "0-2",
-          "p": 0.1309
+          "p": 0.1277
         },
         {
           "score": "0-1",
-          "p": 0.1265
+          "p": 0.1273
         },
         {
           "score": "1-1",
-          "p": 0.1002
+          "p": 0.1042
         },
         {
           "score": "1-2",
-          "p": 0.0951
+          "p": 0.0958
         },
         {
           "score": "0-3",
-          "p": 0.087
+          "p": 0.0822
         }
       ],
       "confidence": "clear_favourite",
-      "rationale": "Ivory Coast rated 271 Elo points above Curaçao; neutral venue."
+      "rationale": "Ivory Coast rated 254 Elo points above Curaçao; neutral venue."
     },
     {
       "id": "M58",
@@ -8522,103 +8526,103 @@
       "home": "Ecuador",
       "away": "Germany",
       "probs": {
-        "home": 0.3145,
-        "draw": 0.2876,
-        "away": 0.398
+        "home": 0.2968,
+        "draw": 0.2856,
+        "away": 0.4176
       },
       "lambdas": {
-        "home": 1.1201,
-        "away": 1.2928
+        "home": 1.0846,
+        "away": 1.3351
       },
       "goals": {
-        "over05": 0.9039,
-        "over15": 0.7009,
-        "over25": 0.4337,
-        "over35": 0.224,
-        "under25": 0.5663,
-        "btts": 0.4954
+        "over05": 0.9046,
+        "over15": 0.7023,
+        "over25": 0.4354,
+        "over35": 0.2254,
+        "under25": 0.5646,
+        "btts": 0.4943
       },
       "double_chance": {
-        "home_draw": 0.602,
-        "home_away": 0.7124,
-        "draw_away": 0.6855
+        "home_draw": 0.5824,
+        "home_away": 0.7144,
+        "draw_away": 0.7032
       },
       "team_goals": {
-        "home_over05": 0.6738,
-        "home_over15": 0.3083,
-        "away_over05": 0.7255,
-        "away_over15": 0.3706
+        "home_over05": 0.662,
+        "home_over15": 0.2953,
+        "away_over05": 0.7369,
+        "away_over15": 0.3856
       },
       "clean_sheet": {
-        "home": 0.2745,
-        "away": 0.3262
+        "home": 0.2631,
+        "away": 0.338
       },
       "win_to_nil": {
-        "home": 0.1784,
-        "away": 0.2301
+        "home": 0.1677,
+        "away": 0.2426
       },
       "draw_no_bet": {
-        "home": 0.4414,
-        "away": 0.5586
+        "home": 0.4155,
+        "away": 0.5845
       },
       "handicap": {
-        "home_minus15": 0.1283,
-        "away_minus15": 0.1821
+        "home_minus15": 0.118,
+        "away_minus15": 0.1959
       },
       "total_goals_dist": [
-        0.0961,
-        0.203,
-        0.2672,
-        0.2097,
-        0.1265,
-        0.0975
+        0.0954,
+        0.2022,
+        0.2669,
+        0.21,
+        0.1271,
+        0.0984
       ],
       "score_grid": [
         [
-          0.0961,
-          0.10923,
-          0.07484,
-          0.03225,
-          0.01042,
-          0.0027
+          0.09545,
+          0.11225,
+          0.07927,
+          0.03528,
+          0.01177,
+          0.00314
         ],
         [
-          0.09376,
-          0.13623,
-          0.08383,
-          0.03612,
-          0.01168,
-          0.00302
+          0.08997,
+          0.1353,
+          0.08598,
+          0.03826,
+          0.01277,
+          0.00341
         ],
         [
-          0.05618,
-          0.07263,
-          0.04695,
-          0.02023,
-          0.00654,
-          0.00169
+          0.05232,
+          0.06985,
+          0.04663,
+          0.02075,
+          0.00693,
+          0.00185
         ],
         [
-          0.02097,
-          0.02712,
-          0.01753,
-          0.00755,
-          0.00244,
-          0.00063
+          0.01892,
+          0.02525,
+          0.01686,
+          0.0075,
+          0.0025,
+          0.00067
         ],
         [
-          0.00587,
-          0.00759,
-          0.00491,
-          0.00212,
+          0.00513,
+          0.00685,
+          0.00457,
+          0.00203,
           0.00068,
           0.00018
         ],
         [
-          0.00132,
-          0.0017,
-          0.0011,
-          0.00047,
+          0.00111,
+          0.00149,
+          0.00099,
+          0.00044,
           0.00015,
           4e-05
         ]
@@ -8626,27 +8630,27 @@
       "scorelines": [
         {
           "score": "1-1",
-          "p": 0.1362
+          "p": 0.1353
         },
         {
           "score": "0-1",
-          "p": 0.1092
+          "p": 0.1122
         },
         {
           "score": "0-0",
-          "p": 0.0961
+          "p": 0.0954
         },
         {
           "score": "1-0",
-          "p": 0.0938
+          "p": 0.09
         },
         {
           "score": "1-2",
-          "p": 0.0838
+          "p": 0.086
         }
       ],
-      "confidence": "close_match",
-      "rationale": "Germany rated 38 Elo points above Ecuador; neutral venue."
+      "confidence": "slight_favourite",
+      "rationale": "Germany rated 56 Elo points above Ecuador; neutral venue."
     },
     {
       "id": "M59",
@@ -10558,429 +10562,440 @@
     "teams": [
       {
         "team": "Argentina",
-        "win_group": 0.8734,
+        "win_group": 0.8755,
         "advance": 0.9995,
         "reach_r32": 0.9995,
-        "reach_r16": 0.7797,
-        "reach_qf": 0.6519,
-        "reach_sf": 0.4966,
-        "reach_final": 0.3416,
-        "win_cup": 0.2272
+        "reach_r16": 0.7789,
+        "reach_qf": 0.6502,
+        "reach_sf": 0.493,
+        "reach_final": 0.3403,
+        "win_cup": 0.2252
       },
       {
         "team": "Spain",
-        "win_group": 0.7077,
-        "advance": 0.9699,
-        "reach_r32": 0.9699,
-        "reach_r16": 0.6946,
-        "reach_qf": 0.5337,
-        "reach_sf": 0.3994,
-        "reach_final": 0.2692,
-        "win_cup": 0.1664
+        "win_group": 0.7069,
+        "advance": 0.9677,
+        "reach_r32": 0.9677,
+        "reach_r16": 0.694,
+        "reach_qf": 0.5353,
+        "reach_sf": 0.4051,
+        "reach_final": 0.2738,
+        "win_cup": 0.1658
       },
       {
         "team": "France",
-        "win_group": 0.7165,
-        "advance": 0.998,
-        "reach_r32": 0.998,
-        "reach_r16": 0.7854,
-        "reach_qf": 0.5626,
-        "reach_sf": 0.3817,
-        "reach_final": 0.2255,
-        "win_cup": 0.1275
+        "win_group": 0.7194,
+        "advance": 0.9985,
+        "reach_r32": 0.9985,
+        "reach_r16": 0.7981,
+        "reach_qf": 0.5328,
+        "reach_sf": 0.358,
+        "reach_final": 0.2104,
+        "win_cup": 0.1189
       },
       {
         "team": "England",
-        "win_group": 0.9414,
-        "advance": 0.9988,
-        "reach_r32": 0.9988,
-        "reach_r16": 0.7576,
-        "reach_qf": 0.4366,
-        "reach_sf": 0.2689,
-        "reach_final": 0.1421,
-        "win_cup": 0.0794
+        "win_group": 0.9407,
+        "advance": 0.9985,
+        "reach_r32": 0.9985,
+        "reach_r16": 0.7639,
+        "reach_qf": 0.443,
+        "reach_sf": 0.2738,
+        "reach_final": 0.1449,
+        "win_cup": 0.0795
       },
       {
         "team": "Colombia",
-        "win_group": 0.7336,
-        "advance": 0.9909,
-        "reach_r32": 0.9909,
-        "reach_r16": 0.7526,
-        "reach_qf": 0.4721,
-        "reach_sf": 0.2312,
-        "reach_final": 0.1276,
-        "win_cup": 0.0655
+        "win_group": 0.7362,
+        "advance": 0.9912,
+        "reach_r32": 0.9912,
+        "reach_r16": 0.7582,
+        "reach_qf": 0.4801,
+        "reach_sf": 0.2361,
+        "reach_final": 0.1269,
+        "win_cup": 0.0637
       },
       {
         "team": "Brazil",
         "win_group": 0.6174,
         "advance": 1.0,
         "reach_r32": 1.0,
-        "reach_r16": 0.5986,
-        "reach_qf": 0.375,
-        "reach_sf": 0.2038,
-        "reach_final": 0.0999,
-        "win_cup": 0.0471
+        "reach_r16": 0.5968,
+        "reach_qf": 0.3733,
+        "reach_sf": 0.2034,
+        "reach_final": 0.0995,
+        "win_cup": 0.0474
+      },
+      {
+        "team": "Germany",
+        "win_group": 0.9747,
+        "advance": 1.0,
+        "reach_r32": 1.0,
+        "reach_r16": 0.7975,
+        "reach_qf": 0.3771,
+        "reach_sf": 0.2113,
+        "reach_final": 0.0993,
+        "win_cup": 0.0419
       },
       {
         "team": "United States",
         "win_group": 0.9965,
         "advance": 1.0,
         "reach_r32": 1.0,
-        "reach_r16": 0.7257,
-        "reach_qf": 0.4658,
-        "reach_sf": 0.2019,
-        "reach_final": 0.0969,
-        "win_cup": 0.038
+        "reach_r16": 0.7332,
+        "reach_qf": 0.4726,
+        "reach_sf": 0.2034,
+        "reach_final": 0.0961,
+        "win_cup": 0.0378
       },
       {
         "team": "Netherlands",
-        "win_group": 0.7809,
+        "win_group": 0.782,
         "advance": 1.0,
         "reach_r32": 1.0,
-        "reach_r16": 0.5313,
-        "reach_qf": 0.3386,
-        "reach_sf": 0.1673,
-        "reach_final": 0.0779,
-        "win_cup": 0.0341
+        "reach_r16": 0.5296,
+        "reach_qf": 0.3408,
+        "reach_sf": 0.1643,
+        "reach_final": 0.0763,
+        "win_cup": 0.0336
       },
       {
         "team": "Mexico",
         "win_group": 0.9701,
         "advance": 1.0,
         "reach_r32": 1.0,
-        "reach_r16": 0.7577,
-        "reach_qf": 0.4079,
-        "reach_sf": 0.1912,
-        "reach_final": 0.0741,
-        "win_cup": 0.0295
-      },
-      {
-        "team": "Germany",
-        "win_group": 0.667,
-        "advance": 0.9983,
-        "reach_r32": 0.9983,
-        "reach_r16": 0.6935,
-        "reach_qf": 0.3203,
-        "reach_sf": 0.1686,
-        "reach_final": 0.0747,
-        "win_cup": 0.0293
+        "reach_r16": 0.7623,
+        "reach_qf": 0.4093,
+        "reach_sf": 0.1941,
+        "reach_final": 0.0748,
+        "win_cup": 0.031
       },
       {
         "team": "Morocco",
         "win_group": 0.3456,
         "advance": 1.0,
         "reach_r32": 1.0,
-        "reach_r16": 0.511,
-        "reach_qf": 0.2973,
-        "reach_sf": 0.1382,
-        "reach_final": 0.058,
-        "win_cup": 0.0224
+        "reach_r16": 0.5132,
+        "reach_qf": 0.3061,
+        "reach_sf": 0.1374,
+        "reach_final": 0.0584,
+        "win_cup": 0.0237
       },
       {
         "team": "Portugal",
         "win_group": 0.2035,
-        "advance": 0.7911,
-        "reach_r32": 0.7911,
-        "reach_r16": 0.5,
-        "reach_qf": 0.2332,
-        "reach_sf": 0.1134,
-        "reach_final": 0.0514,
-        "win_cup": 0.0202
+        "advance": 0.7915,
+        "reach_r32": 0.7915,
+        "reach_r16": 0.4998,
+        "reach_qf": 0.2325,
+        "reach_sf": 0.1126,
+        "reach_final": 0.051,
+        "win_cup": 0.0206
       },
       {
         "team": "Norway",
-        "win_group": 0.2696,
-        "advance": 0.9862,
-        "reach_r32": 0.9862,
-        "reach_r16": 0.5587,
-        "reach_qf": 0.2704,
-        "reach_sf": 0.1211,
-        "reach_final": 0.0469,
-        "win_cup": 0.0166
+        "win_group": 0.2668,
+        "advance": 0.9868,
+        "reach_r32": 0.9868,
+        "reach_r16": 0.5915,
+        "reach_qf": 0.2746,
+        "reach_sf": 0.1203,
+        "reach_final": 0.0454,
+        "win_cup": 0.0162
       },
       {
         "team": "Japan",
-        "win_group": 0.1717,
-        "advance": 0.9274,
-        "reach_r32": 0.9274,
-        "reach_r16": 0.4161,
-        "reach_qf": 0.2203,
-        "reach_sf": 0.0957,
+        "win_group": 0.1708,
+        "advance": 0.9271,
+        "reach_r32": 0.9271,
+        "reach_r16": 0.4136,
+        "reach_qf": 0.2209,
+        "reach_sf": 0.0951,
         "reach_final": 0.0385,
-        "win_cup": 0.0151
+        "win_cup": 0.0147
       },
       {
         "team": "Switzerland",
         "win_group": 0.3248,
         "advance": 1.0,
         "reach_r32": 1.0,
-        "reach_r16": 0.6222,
-        "reach_qf": 0.2609,
-        "reach_sf": 0.0963,
-        "reach_final": 0.0366,
-        "win_cup": 0.012
+        "reach_r16": 0.6199,
+        "reach_qf": 0.2564,
+        "reach_sf": 0.0923,
+        "reach_final": 0.0352,
+        "win_cup": 0.0118
       },
       {
         "team": "Ecuador",
-        "win_group": 0.0357,
-        "advance": 0.8256,
-        "reach_r32": 0.8256,
-        "reach_r16": 0.3853,
-        "reach_qf": 0.1787,
-        "reach_sf": 0.0738,
-        "reach_final": 0.0294,
-        "win_cup": 0.0106
+        "win_group": 0.0231,
+        "advance": 0.8196,
+        "reach_r32": 0.8196,
+        "reach_r16": 0.379,
+        "reach_qf": 0.1752,
+        "reach_sf": 0.0723,
+        "reach_final": 0.0276,
+        "win_cup": 0.0102
       },
       {
         "team": "Belgium",
-        "win_group": 0.4143,
-        "advance": 0.838,
-        "reach_r32": 0.838,
-        "reach_r16": 0.4773,
-        "reach_qf": 0.1931,
-        "reach_sf": 0.076,
-        "reach_final": 0.0301,
-        "win_cup": 0.01
+        "win_group": 0.4168,
+        "advance": 0.8372,
+        "reach_r32": 0.8372,
+        "reach_r16": 0.4776,
+        "reach_qf": 0.192,
+        "reach_sf": 0.0749,
+        "reach_final": 0.0298,
+        "win_cup": 0.0101
       },
       {
         "team": "Uruguay",
-        "win_group": 0.2053,
-        "advance": 0.7691,
-        "reach_r32": 0.7691,
-        "reach_r16": 0.2829,
-        "reach_qf": 0.1457,
-        "reach_sf": 0.0654,
-        "reach_final": 0.0249,
-        "win_cup": 0.0078
+        "win_group": 0.2036,
+        "advance": 0.7676,
+        "reach_r32": 0.7676,
+        "reach_r16": 0.2827,
+        "reach_qf": 0.1444,
+        "reach_sf": 0.065,
+        "reach_final": 0.0244,
+        "win_cup": 0.0083
       },
       {
         "team": "Austria",
-        "win_group": 0.1195,
-        "advance": 0.9521,
-        "reach_r32": 0.9521,
-        "reach_r16": 0.3406,
-        "reach_qf": 0.165,
-        "reach_sf": 0.0658,
-        "reach_final": 0.0239,
-        "win_cup": 0.0071
+        "win_group": 0.1173,
+        "advance": 0.9513,
+        "reach_r32": 0.9513,
+        "reach_r16": 0.3397,
+        "reach_qf": 0.1631,
+        "reach_sf": 0.068,
+        "reach_final": 0.0247,
+        "win_cup": 0.0069
       },
       {
         "team": "Canada",
         "win_group": 0.6752,
         "advance": 1.0,
         "reach_r32": 1.0,
-        "reach_r16": 0.6212,
-        "reach_qf": 0.2676,
-        "reach_sf": 0.0707,
-        "reach_final": 0.0212,
-        "win_cup": 0.0058
+        "reach_r16": 0.6216,
+        "reach_qf": 0.2638,
+        "reach_sf": 0.067,
+        "reach_final": 0.02,
+        "win_cup": 0.0054
       },
       {
         "team": "Croatia",
-        "win_group": 0.0255,
-        "advance": 0.7832,
-        "reach_r32": 0.7832,
-        "reach_r16": 0.3594,
-        "reach_qf": 0.1257,
-        "reach_sf": 0.0517,
-        "reach_final": 0.019,
-        "win_cup": 0.0057
+        "win_group": 0.0263,
+        "advance": 0.7835,
+        "reach_r32": 0.7835,
+        "reach_r16": 0.3617,
+        "reach_qf": 0.1287,
+        "reach_sf": 0.055,
+        "reach_final": 0.0199,
+        "win_cup": 0.0054
       },
       {
         "team": "Australia",
         "win_group": 0.0032,
-        "advance": 0.9097,
-        "reach_r32": 0.9097,
-        "reach_r16": 0.4483,
-        "reach_qf": 0.1216,
-        "reach_sf": 0.0491,
-        "reach_final": 0.0162,
-        "win_cup": 0.0049
-      },
-      {
-        "team": "Paraguay",
-        "win_group": 0.0003,
-        "advance": 0.7599,
-        "reach_r32": 0.7599,
-        "reach_r16": 0.3152,
-        "reach_qf": 0.0968,
-        "reach_sf": 0.0354,
-        "reach_final": 0.0117,
-        "win_cup": 0.0035
+        "advance": 0.9115,
+        "reach_r32": 0.9115,
+        "reach_r16": 0.4509,
+        "reach_qf": 0.1193,
+        "reach_sf": 0.0476,
+        "reach_final": 0.0167,
+        "win_cup": 0.005
       },
       {
         "team": "South Korea",
         "win_group": 0.0299,
-        "advance": 0.953,
-        "reach_r32": 0.953,
-        "reach_r16": 0.4262,
-        "reach_qf": 0.1431,
-        "reach_sf": 0.0458,
-        "reach_final": 0.0136,
-        "win_cup": 0.0034
+        "advance": 0.9547,
+        "reach_r32": 0.9547,
+        "reach_r16": 0.4236,
+        "reach_qf": 0.1411,
+        "reach_sf": 0.0417,
+        "reach_final": 0.0125,
+        "win_cup": 0.0033
+      },
+      {
+        "team": "Paraguay",
+        "win_group": 0.0003,
+        "advance": 0.7626,
+        "reach_r32": 0.7626,
+        "reach_r16": 0.3112,
+        "reach_qf": 0.0913,
+        "reach_sf": 0.0346,
+        "reach_final": 0.0107,
+        "win_cup": 0.0031
       },
       {
         "team": "Iran",
-        "win_group": 0.2613,
-        "advance": 0.6693,
-        "reach_r32": 0.6693,
-        "reach_r16": 0.3124,
-        "reach_qf": 0.0976,
-        "reach_sf": 0.0307,
-        "reach_final": 0.0098,
-        "win_cup": 0.0025
+        "win_group": 0.2584,
+        "advance": 0.6677,
+        "reach_r32": 0.6677,
+        "reach_r16": 0.311,
+        "reach_qf": 0.098,
+        "reach_sf": 0.0292,
+        "reach_final": 0.009,
+        "win_cup": 0.0027
       },
       {
         "team": "Senegal",
-        "win_group": 0.0124,
-        "advance": 0.5955,
-        "reach_r32": 0.5955,
-        "reach_r16": 0.2326,
-        "reach_qf": 0.0881,
-        "reach_sf": 0.0277,
-        "reach_final": 0.0081,
+        "win_group": 0.0121,
+        "advance": 0.5928,
+        "reach_r32": 0.5928,
+        "reach_r16": 0.2412,
+        "reach_qf": 0.0895,
+        "reach_sf": 0.0261,
+        "reach_final": 0.0078,
         "win_cup": 0.0023
       },
       {
-        "team": "Ivory Coast",
-        "win_group": 0.2961,
-        "advance": 0.9765,
-        "reach_r32": 0.9765,
-        "reach_r16": 0.4046,
-        "reach_qf": 0.1199,
-        "reach_sf": 0.037,
-        "reach_final": 0.0095,
-        "win_cup": 0.0021
+        "team": "Algeria",
+        "win_group": 0.0056,
+        "advance": 0.5028,
+        "reach_r32": 0.5028,
+        "reach_r16": 0.158,
+        "reach_qf": 0.062,
+        "reach_sf": 0.0188,
+        "reach_final": 0.0055,
+        "win_cup": 0.0015
       },
       {
-        "team": "Algeria",
-        "win_group": 0.0058,
-        "advance": 0.4972,
-        "reach_r32": 0.4972,
-        "reach_r16": 0.1597,
-        "reach_qf": 0.0629,
-        "reach_sf": 0.0191,
-        "reach_final": 0.0063,
-        "win_cup": 0.0014
+        "team": "Ivory Coast",
+        "win_group": 0.0022,
+        "advance": 0.9755,
+        "reach_r32": 0.9755,
+        "reach_r16": 0.2941,
+        "reach_qf": 0.0873,
+        "reach_sf": 0.0234,
+        "reach_final": 0.0052,
+        "win_cup": 0.001
       },
       {
         "team": "Scotland",
         "win_group": 0.037,
-        "advance": 0.7919,
-        "reach_r32": 0.7919,
-        "reach_r16": 0.1999,
-        "reach_qf": 0.0612,
-        "reach_sf": 0.0169,
-        "reach_final": 0.0038,
-        "win_cup": 0.0008
+        "advance": 0.7913,
+        "reach_r32": 0.7913,
+        "reach_r16": 0.1828,
+        "reach_qf": 0.0542,
+        "reach_sf": 0.0158,
+        "reach_final": 0.004,
+        "win_cup": 0.0009
       },
       {
         "team": "Egypt",
-        "win_group": 0.2087,
-        "advance": 0.6809,
-        "reach_r32": 0.6809,
-        "reach_r16": 0.2597,
-        "reach_qf": 0.0621,
-        "reach_sf": 0.0154,
-        "reach_final": 0.0032,
+        "win_group": 0.208,
+        "advance": 0.6836,
+        "reach_r32": 0.6836,
+        "reach_r16": 0.2599,
+        "reach_qf": 0.063,
+        "reach_sf": 0.0163,
+        "reach_final": 0.0034,
         "win_cup": 0.0007
       },
       {
         "team": "Sweden",
-        "win_group": 0.0415,
-        "advance": 0.8769,
-        "reach_r32": 0.8769,
-        "reach_r16": 0.1888,
-        "reach_qf": 0.0533,
-        "reach_sf": 0.0107,
-        "reach_final": 0.002,
-        "win_cup": 0.0004
-      },
-      {
-        "team": "Uzbekistan",
-        "win_group": 0.0142,
-        "advance": 0.3662,
-        "reach_r32": 0.3662,
-        "reach_r16": 0.1052,
-        "reach_qf": 0.0227,
-        "reach_sf": 0.0061,
-        "reach_final": 0.0014,
-        "win_cup": 0.0002
-      },
-      {
-        "team": "DR Congo",
-        "win_group": 0.0488,
-        "advance": 0.4735,
-        "reach_r32": 0.4735,
-        "reach_r16": 0.1406,
-        "reach_qf": 0.0283,
-        "reach_sf": 0.007,
-        "reach_final": 0.0014,
-        "win_cup": 0.0001
-      },
-      {
-        "team": "New Zealand",
-        "win_group": 0.1157,
-        "advance": 0.4606,
-        "reach_r32": 0.4606,
-        "reach_r16": 0.1324,
-        "reach_qf": 0.0229,
-        "reach_sf": 0.0042,
-        "reach_final": 0.0008,
-        "win_cup": 0.0001
+        "win_group": 0.0411,
+        "advance": 0.8751,
+        "reach_r32": 0.8751,
+        "reach_r16": 0.1883,
+        "reach_qf": 0.0523,
+        "reach_sf": 0.0109,
+        "reach_final": 0.0021,
+        "win_cup": 0.0003
       },
       {
         "team": "Panama",
-        "win_group": 0.0056,
-        "advance": 0.2127,
-        "reach_r32": 0.2127,
+        "win_group": 0.0059,
+        "advance": 0.2119,
+        "reach_r32": 0.2119,
         "reach_r16": 0.0567,
-        "reach_qf": 0.0138,
-        "reach_sf": 0.0027,
-        "reach_final": 0.0006,
-        "win_cup": 0.0001
+        "reach_qf": 0.0151,
+        "reach_sf": 0.0037,
+        "reach_final": 0.0007,
+        "win_cup": 0.0002
       },
       {
         "team": "Turkey",
         "win_group": 0.0,
-        "advance": 0.0812,
-        "reach_r32": 0.0812,
-        "reach_r16": 0.023,
-        "reach_qf": 0.0088,
-        "reach_sf": 0.0027,
-        "reach_final": 0.0007,
+        "advance": 0.0819,
+        "reach_r32": 0.0819,
+        "reach_r16": 0.0216,
+        "reach_qf": 0.0078,
+        "reach_sf": 0.0024,
+        "reach_final": 0.0009,
+        "win_cup": 0.0002
+      },
+      {
+        "team": "Uzbekistan",
+        "win_group": 0.0133,
+        "advance": 0.369,
+        "reach_r32": 0.369,
+        "reach_r16": 0.1064,
+        "reach_qf": 0.0223,
+        "reach_sf": 0.0057,
+        "reach_final": 0.0011,
+        "win_cup": 0.0002
+      },
+      {
+        "team": "DR Congo",
+        "win_group": 0.0471,
+        "advance": 0.4679,
+        "reach_r32": 0.4679,
+        "reach_r16": 0.135,
+        "reach_qf": 0.0272,
+        "reach_sf": 0.0066,
+        "reach_final": 0.0013,
+        "win_cup": 0.0001
+      },
+      {
+        "team": "New Zealand",
+        "win_group": 0.1168,
+        "advance": 0.459,
+        "reach_r32": 0.459,
+        "reach_r16": 0.1316,
+        "reach_qf": 0.0239,
+        "reach_sf": 0.0038,
+        "reach_final": 0.0005,
+        "win_cup": 0.0001
+      },
+      {
+        "team": "Saudi Arabia",
+        "win_group": 0.0444,
+        "advance": 0.4424,
+        "reach_r32": 0.4424,
+        "reach_r16": 0.0721,
+        "reach_qf": 0.0149,
+        "reach_sf": 0.0026,
+        "reach_final": 0.0004,
         "win_cup": 0.0001
       },
       {
         "team": "Bosnia and Herzegovina",
         "win_group": 0.0,
-        "advance": 0.435,
-        "reach_r32": 0.435,
-        "reach_r16": 0.0632,
-        "reach_qf": 0.009,
+        "advance": 0.4352,
+        "reach_r32": 0.4352,
+        "reach_r16": 0.0464,
+        "reach_qf": 0.0073,
         "reach_sf": 0.0008,
         "reach_final": 0.0001,
         "win_cup": 0.0
       },
       {
         "team": "Cape Verde",
-        "win_group": 0.0437,
-        "advance": 0.4677,
-        "reach_r32": 0.4677,
-        "reach_r16": 0.0597,
-        "reach_qf": 0.0106,
-        "reach_sf": 0.0017,
+        "win_group": 0.0451,
+        "advance": 0.468,
+        "reach_r32": 0.468,
+        "reach_r16": 0.061,
+        "reach_qf": 0.0119,
+        "reach_sf": 0.0019,
         "reach_final": 0.0002,
         "win_cup": 0.0
       },
       {
         "team": "Curaçao",
-        "win_group": 0.0012,
-        "advance": 0.0449,
-        "reach_r32": 0.0449,
-        "reach_r16": 0.0043,
-        "reach_qf": 0.0004,
+        "win_group": 0.0,
+        "advance": 0.0493,
+        "reach_r32": 0.0493,
+        "reach_r16": 0.0044,
+        "reach_qf": 0.0003,
         "reach_sf": 0.0,
         "reach_final": 0.0,
         "win_cup": 0.0
@@ -10988,78 +11003,67 @@
       {
         "team": "Czech Republic",
         "win_group": 0.0,
-        "advance": 0.0945,
-        "reach_r32": 0.0945,
-        "reach_r16": 0.0269,
-        "reach_qf": 0.0057,
-        "reach_sf": 0.0014,
-        "reach_final": 0.0003,
+        "advance": 0.0948,
+        "reach_r32": 0.0948,
+        "reach_r16": 0.0245,
+        "reach_qf": 0.0051,
+        "reach_sf": 0.0008,
+        "reach_final": 0.0001,
         "win_cup": 0.0
       },
       {
         "team": "Ghana",
-        "win_group": 0.0275,
-        "advance": 0.6409,
-        "reach_r32": 0.6409,
-        "reach_r16": 0.0993,
-        "reach_qf": 0.0148,
-        "reach_sf": 0.0017,
+        "win_group": 0.0272,
+        "advance": 0.6387,
+        "reach_r32": 0.6387,
+        "reach_r16": 0.0982,
+        "reach_qf": 0.0144,
+        "reach_sf": 0.0021,
         "reach_final": 0.0002,
         "win_cup": 0.0
       },
       {
         "team": "Haiti",
         "win_group": 0.0,
-        "advance": 0.0104,
-        "reach_r32": 0.0104,
-        "reach_r16": 0.0013,
-        "reach_qf": 0.0003,
-        "reach_sf": 0.0001,
+        "advance": 0.0105,
+        "reach_r32": 0.0105,
+        "reach_r16": 0.0012,
+        "reach_qf": 0.0002,
+        "reach_sf": 0.0,
         "reach_final": 0.0,
         "win_cup": 0.0
       },
       {
         "team": "Iraq",
-        "win_group": 0.0014,
-        "advance": 0.0995,
-        "reach_r32": 0.0995,
-        "reach_r16": 0.0189,
-        "reach_qf": 0.0035,
+        "win_group": 0.0017,
+        "advance": 0.099,
+        "reach_r32": 0.099,
+        "reach_r16": 0.0199,
+        "reach_qf": 0.0043,
         "reach_sf": 0.0005,
-        "reach_final": 0.0,
+        "reach_final": 0.0001,
         "win_cup": 0.0
       },
       {
         "team": "Jordan",
-        "win_group": 0.0013,
-        "advance": 0.1476,
-        "reach_r32": 0.1476,
-        "reach_r16": 0.033,
-        "reach_qf": 0.0083,
-        "reach_sf": 0.001,
-        "reach_final": 0.0002,
+        "win_group": 0.0015,
+        "advance": 0.1505,
+        "reach_r32": 0.1505,
+        "reach_r16": 0.0325,
+        "reach_qf": 0.0087,
+        "reach_sf": 0.0015,
+        "reach_final": 0.0003,
         "win_cup": 0.0
       },
       {
         "team": "Qatar",
         "win_group": 0.0,
-        "advance": 0.2795,
-        "reach_r32": 0.2795,
-        "reach_r16": 0.0265,
-        "reach_qf": 0.0026,
-        "reach_sf": 0.0002,
+        "advance": 0.2794,
+        "reach_r32": 0.2794,
+        "reach_r16": 0.0187,
+        "reach_qf": 0.0018,
+        "reach_sf": 0.0001,
         "reach_final": 0.0,
-        "win_cup": 0.0
-      },
-      {
-        "team": "Saudi Arabia",
-        "win_group": 0.0433,
-        "advance": 0.4422,
-        "reach_r32": 0.4422,
-        "reach_r16": 0.073,
-        "reach_qf": 0.015,
-        "reach_sf": 0.0027,
-        "reach_final": 0.0003,
         "win_cup": 0.0
       },
       {
@@ -11067,7 +11071,7 @@
         "win_group": 0.0,
         "advance": 0.1536,
         "reach_r32": 0.1536,
-        "reach_r16": 0.0301,
+        "reach_r16": 0.0295,
         "reach_qf": 0.0035,
         "reach_sf": 0.0004,
         "reach_final": 0.0,
@@ -11075,13 +11079,13 @@
       },
       {
         "team": "Tunisia",
-        "win_group": 0.0059,
-        "advance": 0.051,
-        "reach_r32": 0.051,
-        "reach_r16": 0.0071,
-        "reach_qf": 0.0012,
+        "win_group": 0.006,
+        "advance": 0.0517,
+        "reach_r32": 0.0517,
+        "reach_r16": 0.0066,
+        "reach_qf": 0.0013,
         "reach_sf": 0.0002,
-        "reach_final": 0.0001,
+        "reach_final": 0.0,
         "win_cup": 0.0
       }
     ],
@@ -11175,19 +11179,19 @@
         "expected_table": [
           {
             "team": "Germany",
-            "exp_points": 6.35
+            "exp_points": 7.54
           },
           {
             "team": "Ivory Coast",
-            "exp_points": 6.08
+            "exp_points": 5.16
           },
           {
             "team": "Ecuador",
-            "exp_points": 3.74
+            "exp_points": 3.69
           },
           {
             "team": "Curaçao",
-            "exp_points": 0.92
+            "exp_points": 0.96
           }
         ]
       },
@@ -11196,7 +11200,7 @@
         "expected_table": [
           {
             "team": "Netherlands",
-            "exp_points": 6.42
+            "exp_points": 6.43
           },
           {
             "team": "Japan",
@@ -11217,15 +11221,15 @@
         "expected_table": [
           {
             "team": "Belgium",
-            "exp_points": 4.64
+            "exp_points": 4.63
           },
           {
             "team": "Egypt",
-            "exp_points": 3.77
+            "exp_points": 3.78
           },
           {
             "team": "Iran",
-            "exp_points": 3.68
+            "exp_points": 3.67
           },
           {
             "team": "New Zealand",
@@ -11238,7 +11242,7 @@
         "expected_table": [
           {
             "team": "Spain",
-            "exp_points": 5.77
+            "exp_points": 5.76
           },
           {
             "team": "Uruguay",
@@ -11246,7 +11250,7 @@
           },
           {
             "team": "Cape Verde",
-            "exp_points": 2.83
+            "exp_points": 2.84
           },
           {
             "team": "Saudi Arabia",
@@ -11259,19 +11263,19 @@
         "expected_table": [
           {
             "team": "France",
-            "exp_points": 7.47
+            "exp_points": 7.48
           },
           {
             "team": "Norway",
-            "exp_points": 5.49
+            "exp_points": 5.5
           },
           {
             "team": "Senegal",
-            "exp_points": 3.02
+            "exp_points": 3.01
           },
           {
             "team": "Iraq",
-            "exp_points": 1.09
+            "exp_points": 1.1
           }
         ]
       },
@@ -11284,15 +11288,15 @@
           },
           {
             "team": "Austria",
-            "exp_points": 5.11
+            "exp_points": 5.08
           },
           {
             "team": "Algeria",
-            "exp_points": 2.92
+            "exp_points": 2.93
           },
           {
             "team": "Jordan",
-            "exp_points": 1.21
+            "exp_points": 1.22
           }
         ]
       },
@@ -11301,7 +11305,7 @@
         "expected_table": [
           {
             "team": "Colombia",
-            "exp_points": 6.88
+            "exp_points": 6.89
           },
           {
             "team": "Portugal",
@@ -11309,11 +11313,11 @@
           },
           {
             "team": "DR Congo",
-            "exp_points": 2.81
+            "exp_points": 2.79
           },
           {
             "team": "Uzbekistan",
-            "exp_points": 2.14
+            "exp_points": 2.16
           }
         ]
       },
@@ -11322,7 +11326,7 @@
         "expected_table": [
           {
             "team": "England",
-            "exp_points": 7.96
+            "exp_points": 7.97
           },
           {
             "team": "Croatia",
@@ -11330,11 +11334,11 @@
           },
           {
             "team": "Ghana",
-            "exp_points": 3.85
+            "exp_points": 3.84
           },
           {
             "team": "Panama",
-            "exp_points": 1.42
+            "exp_points": 1.41
           }
         ]
       }
@@ -11346,7 +11350,7 @@
     "model": {
       "a": 0.1842542461977606,
       "b": 0.7554585245447651,
-      "rho": -0.04804295037767619
+      "rho": -0.04804295037767494
     },
     "brier": 0.6129,
     "log_loss": 1.0498,
@@ -11356,37 +11360,37 @@
       {
         "bucket": "0%-20%",
         "n": 40,
-        "predicted": 0.14056133882468924,
+        "predicted": 0.1405613388246893,
         "actual": 0.2
       },
       {
         "bucket": "20%-40%",
         "n": 94,
-        "predicted": 0.27104463570267423,
+        "predicted": 0.2710446357026741,
         "actual": 0.2765957446808511
       },
       {
         "bucket": "40%-60%",
         "n": 38,
-        "predicted": 0.501194597232397,
+        "predicted": 0.5011945972323971,
         "actual": 0.4473684210526316
       },
       {
         "bucket": "60%-80%",
         "n": 18,
-        "predicted": 0.6735883610101718,
+        "predicted": 0.673588361010172,
         "actual": 0.7222222222222222
       },
       {
         "bucket": "80%-100%",
         "n": 2,
-        "predicted": 0.8646827489734352,
+        "predicted": 0.8646827489734353,
         "actual": 0.0
       }
     ],
     "holdout": {
       "scope": "all competitive internationals 2018+, walk-forward",
-      "n_matches": 5869,
+      "n_matches": 5870,
       "brier": 0.498,
       "log_loss": 0.849,
       "calibration": [
@@ -11404,9 +11408,9 @@
         },
         {
           "bucket": "20%-30%",
-          "n": 5618,
+          "n": 5620,
           "predicted": 0.2581,
-          "actual": 0.2599
+          "actual": 0.2598
         },
         {
           "bucket": "30%-40%",
@@ -11422,9 +11426,9 @@
         },
         {
           "bucket": "50%-60%",
-          "n": 1136,
+          "n": 1137,
           "predicted": 0.5501,
-          "actual": 0.5616
+          "actual": 0.562
         },
         {
           "bucket": "60%-70%",
