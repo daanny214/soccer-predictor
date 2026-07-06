@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-05T22:51:27Z",
+  "generated_at": "2026-07-06T02:04:43Z",
   "model_version": "elo-dc-1.0",
   "ratings": [
     {
@@ -13391,7 +13391,7 @@
       "id": "K760505",
       "stage": "r16",
       "group": "",
-      "date": "2026-07-06T00:00Z",
+      "date": "2026-07-06T01:00Z",
       "venue": "Mexico City",
       "neutral": false,
       "home": "Mexico",
