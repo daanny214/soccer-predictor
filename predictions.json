@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-07T01:59:59Z",
+  "generated_at": "2026-07-07T06:10:43Z",
   "model_version": "elo-dc-1.0",
   "ratings": [
     {
@@ -13803,7 +13803,12 @@
         }
       ],
       "confidence": "slight_favourite",
-      "rationale": "Belgium rated 110 Elo points above United States; home advantage."
+      "rationale": "Belgium rated 110 Elo points above United States; home advantage.",
+      "result": {
+        "home_score": 1,
+        "away_score": 4,
+        "advanced": "Belgium"
+      }
     },
     {
       "id": "K760509",
@@ -14214,6 +14219,142 @@
       "rationale": "France rated 149 Elo points above Morocco; neutral venue."
     },
     {
+      "id": "K760511",
+      "stage": "qf",
+      "group": "",
+      "date": "2026-07-10T19:00Z",
+      "venue": "Inglewood, California",
+      "neutral": true,
+      "home": "Spain",
+      "away": "Belgium",
+      "probs": {
+        "home": 0.5692,
+        "draw": 0.2503,
+        "away": 0.1805
+      },
+      "lambdas": {
+        "home": 1.7006,
+        "away": 0.8518
+      },
+      "goals": {
+        "over05": 0.9164,
+        "over15": 0.729,
+        "over25": 0.4696,
+        "over35": 0.2537,
+        "under25": 0.5304,
+        "btts": 0.4744
+      },
+      "double_chance": {
+        "home_draw": 0.8195,
+        "home_away": 0.7497,
+        "draw_away": 0.4308
+      },
+      "team_goals": {
+        "home_over05": 0.8174,
+        "home_over15": 0.5069,
+        "away_over05": 0.5734,
+        "away_over15": 0.2099
+      },
+      "clean_sheet": {
+        "home": 0.4266,
+        "away": 0.1826
+      },
+      "win_to_nil": {
+        "home": 0.343,
+        "away": 0.0989
+      },
+      "draw_no_bet": {
+        "home": 0.7592,
+        "away": 0.2408
+      },
+      "handicap": {
+        "home_minus15": 0.3204,
+        "away_minus15": 0.0587
+      },
+      "total_goals_dist": [
+        0.0836,
+        0.1873,
+        0.2595,
+        0.2159,
+        0.1377,
+        0.1159
+      ],
+      "score_grid": [
+        [
+          0.08364,
+          0.06061,
+          0.02826,
+          0.00802,
+          0.00171,
+          0.00029
+        ],
+        [
+          0.12672,
+          0.11858,
+          0.04806,
+          0.01365,
+          0.00291,
+          0.0005
+        ],
+        [
+          0.11263,
+          0.09594,
+          0.04086,
+          0.0116,
+          0.00247,
+          0.00042
+        ],
+        [
+          0.06385,
+          0.05439,
+          0.02316,
+          0.00658,
+          0.0014,
+          0.00024
+        ],
+        [
+          0.02714,
+          0.02312,
+          0.00985,
+          0.0028,
+          0.0006,
+          0.0001
+        ],
+        [
+          0.00923,
+          0.00786,
+          0.00335,
+          0.00095,
+          0.0002,
+          3e-05
+        ]
+      ],
+      "scorelines": [
+        {
+          "score": "1-0",
+          "p": 0.1267
+        },
+        {
+          "score": "1-1",
+          "p": 0.1186
+        },
+        {
+          "score": "2-0",
+          "p": 0.1126
+        },
+        {
+          "score": "2-1",
+          "p": 0.0959
+        },
+        {
+          "score": "0-0",
+          "p": 0.0836
+        }
+      ],
+      "confidence": "clear_favourite",
+      "rationale": "Spain rated 185 Elo points above Belgium; neutral venue."
+    },
+    {
       "id": "K760512",
       "stage": "qf",
       "group": "",
@@ -14360,9 +14501,9 @@
         "reach_r32": 1.0,
         "reach_r16": 1.0,
         "reach_qf": 1.0,
-        "reach_sf": 0.7646,
-        "reach_final": 0.46,
-        "win_cup": 0.2771
+        "reach_sf": 0.7269,
+        "reach_final": 0.4377,
+        "win_cup": 0.2641
       },
       {
         "team": "Argentina",
@@ -14373,7 +14514,7 @@
         "reach_qf": 0.8817,
         "reach_sf": 0.6211,
         "reach_final": 0.4068,
-        "win_cup": 0.2224
+        "win_cup": 0.2235
       },
       {
         "team": "France",
@@ -14383,8 +14524,8 @@
         "reach_r16": 1.0,
         "reach_qf": 1.0,
         "reach_sf": 0.6858,
-        "reach_final": 0.3529,
-        "win_cup": 0.1994
+        "reach_final": 0.3546,
+        "win_cup": 0.2006
       },
       {
         "team": "England",
@@ -14395,7 +14536,7 @@
         "reach_qf": 1.0,
         "reach_sf": 0.6428,
         "reach_final": 0.3067,
-        "win_cup": 0.1387
+        "win_cup": 0.1396
       },
       {
         "team": "Colombia",
@@ -14406,7 +14547,7 @@
         "reach_qf": 0.5926,
         "reach_sf": 0.2264,
         "reach_final": 0.1099,
-        "win_cup": 0.0417
+        "win_cup": 0.0421
       },
       {
         "team": "Morocco",
@@ -14416,8 +14557,8 @@
         "reach_r16": 1.0,
         "reach_qf": 1.0,
         "reach_sf": 0.3142,
-        "reach_final": 0.1077,
-        "win_cup": 0.0395
+        "reach_final": 0.1068,
+        "win_cup": 0.0391
       },
       {
         "team": "Norway",
@@ -14428,7 +14569,7 @@
         "reach_qf": 1.0,
         "reach_sf": 0.3572,
         "reach_final": 0.122,
-        "win_cup": 0.0379
+        "win_cup": 0.0383
       },
       {
         "team": "Belgium",
@@ -14436,10 +14577,10 @@
         "advance": 1.0,
         "reach_r32": 1.0,
         "reach_r16": 1.0,
-        "reach_qf": 0.6404,
-        "reach_sf": 0.1763,
-        "reach_final": 0.0653,
-        "win_cup": 0.0242
+        "reach_qf": 1.0,
+        "reach_sf": 0.2731,
+        "reach_final": 0.1009,
+        "win_cup": 0.0369
       },
       {
         "team": "Switzerland",
@@ -14450,18 +14591,7 @@
         "reach_qf": 0.4074,
         "reach_sf": 0.1223,
         "reach_final": 0.0484,
-        "win_cup": 0.0146
-      },
-      {
-        "team": "United States",
-        "win_group": 1.0,
-        "advance": 1.0,
-        "reach_r32": 1.0,
-        "reach_r16": 1.0,
-        "reach_qf": 0.3596,
-        "reach_sf": 0.059,
-        "reach_final": 0.0141,
-        "win_cup": 0.0036
+        "win_cup": 0.0148
       },
       {
         "team": "Egypt",
@@ -14860,6 +14990,17 @@
         "win_cup": 0.0
       },
       {
+        "team": "United States",
+        "win_group": 1.0,
+        "advance": 1.0,
+        "reach_r32": 1.0,
+        "reach_r16": 1.0,
+        "reach_qf": 0.0,
+        "reach_sf": 0.0,
+        "reach_final": 0.0,
+        "win_cup": 0.0
+      },
+      {
         "team": "Uruguay",
         "win_group": 0.0,
         "advance": 0.0,
@@ -15143,7 +15284,7 @@
     "model": {
       "a": 0.1842542461977606,
       "b": 0.7554585245447651,
-      "rho": -0.04804295037767494
+      "rho": -0.04804295037767619
     },
     "brier": 0.6129,
     "log_loss": 1.0498,
@@ -15153,31 +15294,31 @@
       {
         "bucket": "0%-20%",
         "n": 40,
-        "predicted": 0.1405613388246893,
+        "predicted": 0.14056133882468924,
         "actual": 0.2
       },
       {
         "bucket": "20%-40%",
         "n": 94,
-        "predicted": 0.2710446357026741,
+        "predicted": 0.27104463570267423,
         "actual": 0.2765957446808511
       },
       {
         "bucket": "40%-60%",
         "n": 38,
-        "predicted": 0.5011945972323971,
+        "predicted": 0.501194597232397,
         "actual": 0.4473684210526316
       },
       {
         "bucket": "60%-80%",
         "n": 18,
-        "predicted": 0.673588361010172,
+        "predicted": 0.6735883610101718,
         "actual": 0.7222222222222222
       },
       {
         "bucket": "80%-100%",
         "n": 2,
-        "predicted": 0.8646827489734353,
+        "predicted": 0.8646827489734352,
         "actual": 0.0
       }
     ],
