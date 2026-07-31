@@ -5,6 +5,7 @@ __pycache__/
 
 # data: downloaded fresh by the refresh workflow / locally via curl
 engine/data/results.csv
+engine/data/leagues/
 
 # frontend (phase 3)
 node_modules/
