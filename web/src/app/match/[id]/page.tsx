@@ -33,7 +33,7 @@ export async function generateMetadata({
   if (!f) return {};
   return {
     title: `${f.home} vs ${f.away} prediction`,
-    description: `World Cup 2026: ${f.home} vs ${f.away}. Modelled probabilities: ${f.home} ${pct(f.probs.home)}, draw ${pct(f.probs.draw)}, ${f.away} ${pct(f.probs.away)}. ${confidenceLabel(f.confidence)}.`,
+    description: `${f.home} vs ${f.away}. Modelled probabilities: ${f.home} ${pct(f.probs.home)}, draw ${pct(f.probs.draw)}, ${f.away} ${pct(f.probs.away)}. ${confidenceLabel(f.confidence)}.`,
   };
 }
 

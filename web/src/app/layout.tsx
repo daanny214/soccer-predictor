@@ -20,11 +20,11 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://dannystats.vercel.app"),
   title: {
-    default: "DannyStats — World Cup 2026 probability forecasts",
+    default: "DannyStats — football league probability forecasts",
     template: "%s · DannyStats",
   },
   description:
-    "Honest, data-driven probability forecasts for every 2026 FIFA World Cup match — powered by Elo ratings and 50,000 tournament simulations, with a published track record. Estimates, not guarantees.",
+    "Honest, data-driven probability forecasts for Europe's top football leagues — powered by Elo ratings and Monte Carlo season simulations, with a published track record. Estimates, not guarantees.",
   openGraph: {
     siteName: "DannyStats",
     type: "website",

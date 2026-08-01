@@ -21,7 +21,7 @@ export function Footer({
             </span>
           </div>
           <p className="max-w-xs text-[13px] leading-relaxed text-mut">
-            Data-driven probability forecasts for the 2026 FIFA World Cup.
+            Data-driven probability forecasts for the top football leagues.
             Honest numbers from open data — every forecast is backed by a
             published track record.
           </p>
@@ -42,13 +42,13 @@ export function Footer({
           <p className="text-[12.5px] leading-relaxed text-dim">
             Match data:{" "}
             <a
-              href="https://github.com/martj42/international_results"
+              href="https://www.football-data.co.uk"
               className="underline decoration-line2 underline-offset-2 hover:text-mut"
               rel="noopener"
             >
-              martj42/international_results
-            </a>{" "}
-            (CC0). Forecasts refresh after each match day.
+              football-data.co.uk
+            </a>
+            . Forecasts refresh after each match day.
           </p>
         </div>
 

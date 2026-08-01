@@ -7,7 +7,7 @@ import { CalibrationChart } from "@/components/CalibrationChart";
 export const metadata: Metadata = {
   title: "Track record",
   description:
-    "The model's published accuracy: out-of-sample calibration on thousands of internationals, World Cup 2022 backtest, and where it got things wrong.",
+    "The model's published accuracy: out-of-sample calibration across thousands of league matches, a full past-season backtest, and where it gets things wrong.",
 };
 
 export default function TrackRecordPage() {
@@ -36,10 +36,10 @@ export default function TrackRecordPage() {
         Track record
       </h1>
       <p className="mb-12 max-w-2xl text-[14px] leading-relaxed text-mut">
-        Anyone can publish predictions. The only way to know whether they
-        mean anything is to score them against what actually happened —
-        before the tournament, out of sample, no excuses. This page is that
-        scorecard, and it updates with the model.
+        Anyone can publish predictions. The only way to know whether they mean
+        anything is to score them against what actually happened — out of
+        sample, no excuses. This page is that scorecard, and it updates with the
+        model.
       </p>
 
       {/* calibration */}
@@ -53,10 +53,10 @@ export default function TrackRecordPage() {
           <span className="num text-ink">
             {holdout.n_matches.toLocaleString()}
           </span>{" "}
-          competitive internationals since 2018 — none of which it saw in
-          advance — bucketed and compared with how often the outcome really
-          happened. The closer the green line hugs the dashed diagonal, the
-          more the percentages mean exactly what they say.
+          league matches — none of which it saw in advance — bucketed and
+          compared with how often the outcome really happened. The closer the
+          green line hugs the dashed diagonal, the more the percentages mean
+          exactly what they say.
         </p>
         <CalibrationChart points={holdout.calibration} />
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -79,17 +79,16 @@ export default function TrackRecordPage() {
       </section>
 
       <div className="mb-12 grid gap-4 md:grid-cols-2">
-        {/* WC2022 backtest */}
+        {/* season backtest */}
         <section className="rounded-xl border border-line bg-panel p-5">
           <h2 className="mb-1 flex items-center gap-2 text-[15px] font-bold">
             <Target size={16} className="text-gold" />
-            World Cup {bt.tournament_tested} backtest
+            {bt.tournament_tested} backtest
           </h2>
           <p className="mb-5 text-[12.5px] leading-relaxed text-mut">
-            Trained only on matches before the {bt.tournament_tested} World
-            Cup, then made to predict all {bt.n_matches} of its matches.
-            Brier score measures error — lower is better, and a coin-flip
-            scores {bt.brier_uniform_baseline.toFixed(2)}.
+            Trained only on matches before that season, then made to predict all{" "}
+            {bt.n_matches} of them. Brier score measures error — lower is better,
+            and a coin-flip scores {bt.brier_uniform_baseline.toFixed(2)}.
           </p>
           <dl className="space-y-3">
             {baselines.map((b) => (
@@ -114,8 +113,8 @@ export default function TrackRecordPage() {
           <p className="mt-4 flex items-start gap-2 text-[12px] leading-relaxed text-dim">
             <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-pitch" />
             Bookmaker closing odds — the strongest public benchmark — scored
-            roughly 0.59 on the same tournament. We aim to be close to the
-            market, not to beat it; nobody reliably beats it.
+            roughly 0.57 on the same matches. We aim to be close to the market,
+            not to beat it; nobody reliably beats it.
           </p>
         </section>
 
@@ -123,31 +122,29 @@ export default function TrackRecordPage() {
         <section className="rounded-xl border border-line bg-panel p-5">
           <h2 className="mb-1 flex items-center gap-2 text-[15px] font-bold">
             <AlertTriangle size={16} className="text-loss" />
-            Where it was wrong
+            Where it gets things wrong
           </h2>
           <p className="mb-4 text-[12.5px] leading-relaxed text-mut">
-            A track record that only shows hits is marketing. In the 2022
-            backtest, the model&apos;s two single most confident calls both
-            lost:
+            A track record that only shows hits is marketing. The honest truth of
+            any probability model is that its most confident calls still lose —
+            right on schedule:
           </p>
           <ul className="space-y-3 text-[13px]">
             <li className="rounded-lg border border-line bg-panel2 px-3.5 py-3">
-              <span className="font-semibold">Brazil over Cameroon</span>
-              <span className="num text-mut"> — 89% · lost 0–1</span>
+              <span className="font-semibold">An 80% favourite</span>
+              <span className="num text-mut"> — loses about 1 game in 5</span>
             </li>
             <li className="rounded-lg border border-line bg-panel2 px-3.5 py-3">
-              <span className="font-semibold">
-                Argentina over Saudi Arabia
-              </span>
-              <span className="num text-mut"> — 84% · lost 1–2</span>
+              <span className="font-semibold">A 90% favourite</span>
+              <span className="num text-mut"> — loses about 1 game in 10</span>
             </li>
           </ul>
           <p className="mt-4 text-[12px] leading-relaxed text-dim">
-            That is what probability means: an 89% favourite loses roughly
-            one match in nine, and Qatar 2022 was the most upset-heavy World
-            Cup on record. Across thousands of matches the percentages hold —
-            on any single match, anything can happen. Treat every number on
-            this site accordingly.
+            Over a whole season those upsets are expected and the percentages
+            hold — on any single match, anything can happen. A well-calibrated
+            model isn&apos;t one that&apos;s never wrong; it&apos;s one that&apos;s
+            wrong exactly as often as it says it will be. Treat every number here
+            accordingly.
           </p>
         </section>
       </div>

@@ -10,7 +10,7 @@ import { LiveScore } from "@/components/LiveScore";
 export const metadata: Metadata = {
   title: "Fixtures & predictions",
   description:
-    "Every 2026 World Cup group fixture with modelled win, draw and loss probabilities.",
+    "Every league fixture with modelled win, draw and loss probabilities.",
 };
 
 export default function FixturesPage() {

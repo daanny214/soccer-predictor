@@ -141,7 +141,7 @@ export default function Home() {
             <span className="num text-ink">
               {holdout.n_matches.toLocaleString()}
             </span>{" "}
-            internationals out-of-sample. When we say 65%, it happens about
+            league matches out-of-sample. When we say 65%, it happens about
             65% of the time — see the curve.
           </p>
         </Link>
@@ -152,7 +152,7 @@ export default function Home() {
           <FlaskConical size={18} className="mb-3 text-away" />
           <h3 className="mb-1.5 text-[15px] font-bold">Open method</h3>
           <p className="text-[13px] leading-relaxed text-mut">
-            Elo ratings, a Poisson goals model and a simulated bracket — the
+            Elo ratings, a Poisson goals model and a simulated season — the
             whole approach explained in plain English, nothing hidden.
           </p>
         </Link>

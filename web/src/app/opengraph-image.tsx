@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "DannyStats — honest probabilities for the 2026 World Cup";
+export const alt = "DannyStats — honest probabilities for football's top leagues";
 
 export default function OGImage() {
   return new ImageResponse(
@@ -56,7 +56,7 @@ export default function OGImage() {
           <span>Honest probabilities for</span>
           <span style={{ display: "flex", gap: 18 }}>
             <span style={{ color: "#00e589" }}>every match</span>
-            <span>of the World Cup.</span>
+            <span>of the season.</span>
           </span>
         </div>
 
@@ -68,7 +68,7 @@ export default function OGImage() {
             color: "#8a94a6",
           }}
         >
-          <span>WORLD CUP 2026 · 50,000 SIMULATIONS</span>
+          <span>TOP FOOTBALL LEAGUES · SEASON SIMULATIONS</span>
           <span>Estimates, not guarantees · 18+</span>
         </div>
       </div>
