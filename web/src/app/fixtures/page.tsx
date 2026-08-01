@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, ChevronRight } from "lucide-react";
 import { fixturesByDate } from "@/lib/data";
-import { fmtDate, fmtTime, pct, stageLabel } from "@/lib/format";
+import { fmtDate, fmtTime, pct, matchdayLabel } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 import { ProbBar } from "@/components/ProbBar";
 import { LiveScore } from "@/components/LiveScore";
@@ -17,7 +17,7 @@ export default function FixturesPage() {
   const days = fixturesByDate();
   return (
     <div className="py-12">
-      <p className="label mb-1.5">Group stage · all 72 fixtures</p>
+      <p className="label mb-1.5">Every fixture, predicted</p>
       <h1 className="mb-2 text-3xl font-extrabold tracking-tight">
         Fixtures &amp; predictions
       </h1>
@@ -43,7 +43,7 @@ export default function FixturesPage() {
                   >
                     <span className="hidden sm:block">
                       <span className="label block">
-                        {stageLabel(f.stage, f.group)}
+                        {matchdayLabel(f.matchday)}
                       </span>
                       {fmtTime(f.date) && (
                         <span className="num mt-0.5 block text-[11px] text-dim">

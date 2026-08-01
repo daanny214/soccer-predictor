@@ -52264,5 +52264,11 @@
         }
       ]
     }
+  },
+  "league": {
+    "code": "E0",
+    "slug": "premier-league",
+    "name": "Premier League",
+    "country": "England"
   }
 }

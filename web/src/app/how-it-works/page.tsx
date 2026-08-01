@@ -101,7 +101,7 @@ export default function HowItWorksPage() {
             For the big questions — who wins the cup, who escapes the group —
             we simulate the entire remaining tournament{" "}
             <span className="num text-ink">
-              {data.tournament.simulations.toLocaleString()}
+              {data.season.simulations.toLocaleString()}
             </span>{" "}
             times: every group match sampled from its scoreline
             probabilities, group tables computed with FIFA&apos;s real

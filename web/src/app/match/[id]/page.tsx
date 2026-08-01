@@ -11,7 +11,7 @@ import {
   pct,
   pct1,
   slugify,
-  stageLabel,
+  matchdayLabel,
 } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 import { ProbsCard } from "@/components/ProbsCard";
@@ -32,7 +32,7 @@ export async function generateMetadata({
   const f = getFixture(id);
   if (!f) return {};
   return {
-    title: `${f.home} vs ${f.away} prediction — Group ${f.group}`,
+    title: `${f.home} vs ${f.away} prediction`,
     description: `World Cup 2026: ${f.home} vs ${f.away}. Modelled probabilities: ${f.home} ${pct(f.probs.home)}, draw ${pct(f.probs.draw)}, ${f.away} ${pct(f.probs.away)}. ${confidenceLabel(f.confidence)}.`,
   };
 }
@@ -52,7 +52,7 @@ function TeamPanel({ team }: { team: string }) {
           <div>
             <div className="text-[14.5px] font-bold leading-tight">{team}</div>
             <div className="num text-[11.5px] text-dim">
-              Elo {rating.elo} · #{rating.rank} of 48
+              Elo {rating.elo} · #{rating.rank} of {data.ratings.length}
             </div>
           </div>
         </div>
@@ -64,7 +64,7 @@ function TeamPanel({ team }: { team: string }) {
       <div className="flex items-center justify-between">
         <FormDots form={rating.form} />
         <span className="num text-[11.5px] text-mut">
-          Win cup {pct1(forecast.win_cup)}
+          Title {pct1(forecast.win_title)}
         </span>
       </div>
     </Link>
@@ -88,13 +88,7 @@ export default async function MatchPage({
           Fixtures
         </Link>
         <span>/</span>
-        {f.stage === "group" ? (
-          <Link href={`/group/${f.group}`} className="label hover:text-mut">
-            {stageLabel(f.stage, f.group)}
-          </Link>
-        ) : (
-          <span className="label">{stageLabel(f.stage)}</span>
-        )}
+        <span className="label">{matchdayLabel(f.matchday)}</span>
         <span className="num flex items-center gap-1">
           <CalendarDays size={12} /> {fmtKickoff(f.date)}
         </span>

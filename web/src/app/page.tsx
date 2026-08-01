@@ -7,14 +7,14 @@ import {
   ShieldAlert,
   Trophy,
 } from "lucide-react";
-import { cupRace, data, nextMatchday } from "@/lib/data";
+import { titleRace, data, nextMatchday, LEAGUE_NAME } from "@/lib/data";
 import { fmtDate, pct1, slugify } from "@/lib/format";
 import { FixtureCard } from "@/components/FixtureCard";
 import { TeamBadge } from "@/components/TeamBadge";
 
 export default function Home() {
-  const race = cupRace.slice(0, 10);
-  const maxCup = race[0].win_cup;
+  const race = titleRace.slice(0, 10);
+  const maxTitle = race[0].win_title;
   const matchday = nextMatchday();
   const holdout = data.backtest.holdout;
 
@@ -24,18 +24,18 @@ export default function Home() {
       <section className="pitchlines -mx-4 border-b border-line px-4 py-16 sm:-mx-6 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <p className="label mb-4">
-            FIFA World Cup 2026 · 48 teams · 104 matches
+            {LEAGUE_NAME} · {data.ratings.length} teams · {data.fixtures.length} matches
           </p>
           <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
             Honest probabilities for{" "}
-            <span className="text-pitch">every match</span> of the World Cup.
+            <span className="text-pitch">every match</span> of {LEAGUE_NAME}.
           </h1>
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-mut">
             No sure odds. No guaranteed tips. Just calibrated forecasts from{" "}
             <span className="num text-ink">
-              {data.tournament.simulations.toLocaleString()}
+              {data.season.simulations.toLocaleString()}
             </span>{" "}
-            tournament simulations on 150 years of match data — with the
+            season simulations on 20 years of match data — with the
             model&apos;s full track record published for anyone to check.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -43,7 +43,7 @@ export default function Home() {
               href="/forecast"
               className="inline-flex items-center gap-2 rounded-lg bg-pitch px-4 py-2.5 text-[14px] font-bold text-[#04130c] transition-opacity hover:opacity-90"
             >
-              Tournament forecast
+              Season forecast
               <ArrowRight size={16} strokeWidth={2.5} />
             </Link>
             <Link
@@ -64,14 +64,14 @@ export default function Home() {
             <p className="label mb-1.5">The title race</p>
             <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
               <Trophy size={22} className="text-gold" />
-              Who lifts the cup?
+              Who wins the title?
             </h2>
           </div>
           <Link
             href="/forecast"
             className="flex items-center gap-1 text-[13px] font-semibold text-mut hover:text-ink"
           >
-            All 48 teams <ArrowRight size={14} />
+            All {data.ratings.length} teams <ArrowRight size={14} />
           </Link>
         </div>
 
@@ -92,11 +92,11 @@ export default function Home() {
                 <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-panel2">
                   <span
                     className="block h-full rounded-full bg-linear-to-r from-gold/70 to-gold"
-                    style={{ width: `${(t.win_cup / maxCup) * 100}%` }}
+                    style={{ width: `${(t.win_title / maxTitle) * 100}%` }}
                   />
                 </span>
                 <span className="num w-14 text-right text-[13px] font-semibold">
-                  {pct1(t.win_cup)}
+                  {pct1(t.win_title)}
                 </span>
               </Link>
             </li>

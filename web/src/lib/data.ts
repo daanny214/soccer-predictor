@@ -1,11 +1,20 @@
-import raw from "../../../predictions.json";
-import type { Fixture, Predictions, Rating, TeamForecast } from "./types";
+import raw from "../../../sample-predictions.json";
+import type {
+  Fixture,
+  Predictions,
+  Rating,
+  SeasonForecast,
+  TableRow,
+} from "./types";
 import { slugify } from "./format";
 
 export const data = raw as unknown as Predictions;
 
+/** League display name, with a sensible fallback if the file omits it. */
+export const LEAGUE_NAME = data.league?.name ?? "the league";
+
 const ratingByTeam = new Map(data.ratings.map((r) => [r.team, r]));
-const forecastByTeam = new Map(data.tournament.teams.map((t) => [t.team, t]));
+const forecastByTeam = new Map(data.season.teams.map((t) => [t.team, t]));
 const teamBySlug = new Map(data.ratings.map((r) => [slugify(r.team), r.team]));
 const fixtureById = new Map(data.fixtures.map((f) => [f.id, f]));
 
@@ -13,7 +22,7 @@ export function getRating(team: string): Rating | undefined {
   return ratingByTeam.get(team);
 }
 
-export function getForecast(team: string): TeamForecast | undefined {
+export function getForecast(team: string): SeasonForecast | undefined {
   return forecastByTeam.get(team);
 }
 
@@ -29,9 +38,13 @@ export function fixturesForTeam(team: string): Fixture[] {
   return data.fixtures.filter((f) => f.home === team || f.away === team);
 }
 
-export function fixturesByGroup(group: string): Fixture[] {
-  return data.fixtures.filter((f) => f.group === group);
+export function fixturesByMatchday(md: number): Fixture[] {
+  return data.fixtures.filter((f) => f.matchday === md);
 }
+
+export const MATCHDAYS = [...new Set(data.fixtures.map((f) => f.matchday))].sort(
+  (a, b) => a - b,
+);
 
 /** YYYY-MM-DD in Nigeria time (WAT), so a late-night UTC kickoff lands on
  * the same calendar day its displayed time shows. */
@@ -59,16 +72,13 @@ export function fixturesByDate(): { date: string; fixtures: Fixture[] }[] {
 /** The next match day with unplayed fixtures (falls back to the last day). */
 export function nextMatchday(): { date: string; fixtures: Fixture[] } {
   const days = fixturesByDate();
-  return days.find((d) => d.fixtures.some((f) => !f.result)) ?? days[days.length - 1];
+  return (
+    days.find((d) => d.fixtures.some((f) => !f.result)) ?? days[days.length - 1]
+  );
 }
 
-export const GROUP_NAMES = [...new Set(data.fixtures.map((f) => f.group))].sort();
+/** Projected final standings, sorted by expected points (as the engine emits). */
+export const leagueTable: TableRow[] = data.season.table;
 
-export function groupTeams(group: string): Rating[] {
-  return data.ratings
-    .filter((r) => r.group === group)
-    .sort((a, b) => a.rank - b.rank);
-}
-
-/** Tournament forecast sorted by title chance (already sorted by engine). */
-export const cupRace: TeamForecast[] = data.tournament.teams;
+/** Title race — every team's forecast, sorted by title chance (engine order). */
+export const titleRace: SeasonForecast[] = data.season.teams;

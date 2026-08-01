@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { data, GROUP_NAMES } from "@/lib/data";
+import { data } from "@/lib/data";
 import { slugify } from "@/lib/format";
 
 const BASE = "https://dannystats.vercel.app";
@@ -26,17 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8, // the "[team] vs [team] prediction" SEO targets
   }));
 
-  const groups = GROUP_NAMES.map((g) => ({
-    url: `${BASE}/group/${g}`,
-    lastModified,
-    priority: 0.6,
-  }));
-
   const teams = data.ratings.map((r) => ({
     url: `${BASE}/team/${slugify(r.team)}`,
     lastModified,
     priority: 0.6,
   }));
 
-  return [...statics, ...matches, ...groups, ...teams];
+  return [...statics, ...matches, ...teams];
 }

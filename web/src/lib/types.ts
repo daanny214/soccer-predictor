@@ -1,6 +1,5 @@
 export interface Rating {
   team: string;
-  group: string;
   elo: number;
   rank: number;
   form: string[]; // most recent last, "W" | "D" | "L"
@@ -14,8 +13,7 @@ export interface Probs {
 
 export interface Fixture {
   id: string;
-  stage: string;
-  group: string;
+  matchday: number;
   date: string;
   venue: string;
   neutral: boolean;
@@ -61,21 +59,21 @@ export interface Fixture {
   result?: { home_score: number; away_score: number };
 }
 
-export interface TeamForecast {
+/** Per-team season forecast from the Monte Carlo simulation. */
+export interface SeasonForecast {
   team: string;
-  win_group: number;
-  advance: number;
-  reach_r32: number;
-  reach_r16: number;
-  reach_qf: number;
-  reach_sf: number;
-  reach_final: number;
-  win_cup: number;
+  win_title: number;
+  top4: number;
+  top6: number;
+  relegation: number;
+  exp_points: number;
+  exp_rank: number;
 }
 
-export interface GroupForecast {
-  group: string;
-  expected_table: { team: string; exp_points: number }[];
+export interface TableRow {
+  team: string;
+  exp_points: number;
+  exp_rank: number;
 }
 
 export interface CalibrationPoint {
@@ -102,15 +100,23 @@ export interface Backtest {
   };
 }
 
+export interface LeagueInfo {
+  code: string;
+  slug: string;
+  name: string;
+  country: string;
+}
+
 export interface Predictions {
   generated_at: string;
   model_version: string;
+  league?: LeagueInfo;
   ratings: Rating[];
   fixtures: Fixture[];
-  tournament: {
+  season: {
     simulations: number;
-    teams: TeamForecast[];
-    groups: GroupForecast[];
+    teams: SeasonForecast[]; // sorted by win_title
+    table: TableRow[]; // projected final standings, sorted by exp_points
   };
   backtest: Backtest;
 }

@@ -61,19 +61,8 @@ export function fmtKickoff(iso: string): string {
   return time ? `${fmtDate(iso)} · ${time} WAT` : fmtDate(iso);
 }
 
-const STAGE_LABELS: Record<string, string> = {
-  group: "Group stage",
-  r32: "Round of 32",
-  r16: "Round of 16",
-  qf: "Quarter-final",
-  sf: "Semi-final",
-  third: "Third-place play-off",
-  final: "Final",
-};
-
-export function stageLabel(stage: string, group?: string): string {
-  if (stage === "group" && group) return `Group ${group}`;
-  return STAGE_LABELS[stage] ?? stage;
+export function matchdayLabel(matchday: number): string {
+  return `Matchday ${matchday}`;
 }
 
 const CONFIDENCE_LABELS: Record<string, string> = {
