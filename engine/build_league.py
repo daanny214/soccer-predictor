@@ -92,13 +92,13 @@ def _form(played, teams):
     return {t: hist[t][-5:] for t in teams}
 
 
-def _backtest(matches, code, target):
+def _backtest(matches, code, target, model=None):
     """Real out-of-sample track record: fit before target-2, test the 2 seasons
     just before target (never the displayed season)."""
-    train = matches[matches.season_start < target - 2]
     test = matches[(matches.league == code)
                    & (matches.season_start >= target - 2) & (matches.season_start < target)]
-    model = fit_baselines(train)[code]
+    if model is None:
+        model = fit_baselines(matches[matches.season_start < target - 2])[code]
     P = model.predict_batch(test["elo_diff"].to_numpy())
     y = np.where(test.home_goals > test.away_goals, 0,
                  np.where(test.home_goals < test.away_goals, 2, 1))
@@ -120,9 +120,11 @@ def _backtest(matches, code, target):
     }
 
 
-def build_league(code, target, frac_played=0.66, out_dir=OUT_DIR):
+def build_league(code, target, frac_played=0.66, out_dir=OUT_DIR,
+                 matches=None, market_model=None, backtest_model=None):
     cfg = LEAGUES[code]
-    matches, _ = add_ratings(load_matches())
+    if matches is None:
+        matches, _ = add_ratings(load_matches())
 
     season = (matches[(matches.league == code) & (matches.season_start == target)]
               .sort_values("date").reset_index(drop=True))
@@ -137,7 +139,7 @@ def build_league(code, target, frac_played=0.66, out_dir=OUT_DIR):
         ratings.setdefault(g.away, g.away_elo)
     teams = sorted(ratings)
 
-    model = fit_baselines(matches[matches.season_start < target])[code]   # no leakage
+    model = market_model or fit_baselines(matches[matches.season_start < target])[code]
     form = _form(season[season.played], teams)
 
     ratings_block = [{"team": t, "elo": round(ratings[t]), "rank": i + 1, "form": form.get(t, [])}
@@ -160,7 +162,7 @@ def build_league(code, target, frac_played=0.66, out_dir=OUT_DIR):
         "ratings": ratings_block,
         "fixtures": fixtures,
         "season": {"simulations": N_SIMS, "teams": season_teams, "table": table},
-        "backtest": _backtest(matches, code, target),
+        "backtest": _backtest(matches, code, target, model=backtest_model),
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
