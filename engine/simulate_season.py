@@ -17,7 +17,7 @@ from leagues import LEAGUES
 
 
 def simulate_table(games: pd.DataFrame, ratings: dict, model, home_adv: float,
-                   relegation: int, europe: int, n: int = 20000, seed: int = 0) -> pd.DataFrame:
+                   relegation: int, n: int = 20000, seed: int = 0) -> pd.DataFrame:
     """games needs: home, away, played(bool), home_goals, away_goals (played only)."""
     rng = np.random.default_rng(seed)
     teams = sorted(set(games.home) | set(games.away))
@@ -64,9 +64,9 @@ def simulate_table(games: pd.DataFrame, ratings: dict, model, home_adv: float,
             "team": t,
             "exp_points": round(float(pts[:, j].mean()), 1),
             "exp_rank": round(float(r.mean()), 2),
-            "title": round(float((r == 1).mean()), 4),
+            "win_title": round(float((r == 1).mean()), 4),
             "top4": round(float((r <= 4).mean()), 4),
-            "europe": round(float((r <= europe).mean()), 4),
+            "top6": round(float((r <= 6).mean()), 4),
             "relegation": round(float((r > T - relegation).mean()), 4),
         })
     return pd.DataFrame(rows).sort_values("exp_points", ascending=False).reset_index(drop=True)
@@ -105,7 +105,7 @@ if __name__ == "__main__":
 
     season["played"] = np.arange(len(season)) < int(len(season) * FRAC)
     model = fit_baselines(matches[matches.season_start < TARGET])[CODE]   # no leakage
-    fc = simulate_table(season, ratings, model, cfg.home_adv, cfg.relegation, cfg.europe)
+    fc = simulate_table(season, ratings, model, cfg.home_adv, cfg.relegation)
 
     actual = _actual_standings(season)
     print(f"\n{cfg.name} {TARGET}/{(TARGET+1)%100} — forecast at {int(FRAC*100)}% played "
@@ -113,12 +113,12 @@ if __name__ == "__main__":
     print(f"  {'#':>2} {'team':<22}{'exp_pts':>8}{'title':>7}{'top4':>7}{'releg':>7}   actual")
     for i, row in fc.head(6).iterrows():
         pos = actual.index(row.team) + 1
-        print(f"  {i+1:>2} {row.team:<22}{row.exp_points:>8.1f}{row.title:>7.1%}"
+        print(f"  {i+1:>2} {row.team:<22}{row.exp_points:>8.1f}{row.win_title:>7.1%}"
               f"{row.top4:>7.1%}{row.relegation:>7.1%}   finished {pos}")
     print("  ...")
     for i, row in fc.tail(3).iterrows():
         pos = actual.index(row.team) + 1
-        print(f"  {i+1:>2} {row.team:<22}{row.exp_points:>8.1f}{row.title:>7.1%}"
+        print(f"  {i+1:>2} {row.team:<22}{row.exp_points:>8.1f}{row.win_title:>7.1%}"
               f"{row.top4:>7.1%}{row.relegation:>7.1%}   finished {pos}")
 
     predicted_champ = fc.iloc[0].team
