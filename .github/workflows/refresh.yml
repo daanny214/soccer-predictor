@@ -1,17 +1,21 @@
-# Re-run the prediction engine after each match day and commit the fresh
-# predictions.json (PROJECT_SPEC.md §11). The commit to main is what
-# triggers the Vercel redeploy once the frontend is wired up.
+# DORMANT — the World Cup is over and this refreshes the wrong thing.
 #
-# Every 2 hours during the tournament: martj42 history + an ESPN
-# final-score overlay (engine/live_results.py), so results feed the
-# model within ~2h of full time. Only commits when the forecast
-# materially changes (generated_at alone doesn't count).
+# It rebuilds the tournament predictions.json via engine/build.py, which the
+# site no longer reads: the league pages read web/src/data/<slug>.json, built
+# by engine/build_all.py. Left running unattended it added ~200 commits to
+# main between June and August, all touching only predictions.json.
+#
+# The schedule is removed so it cannot fire on its own; workflow_dispatch
+# stays so it can still be run by hand. Replace this with a build_all.py
+# refresh when the league site is deployed.
+#
+# Original behaviour: every 2 hours, martj42 history + an ESPN final-score
+# overlay (engine/live_results.py), committing only when the forecast
+# materially changed (generated_at alone didn't count).
 
 name: refresh-predictions
 
 on:
-  schedule:
-    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 permissions:
