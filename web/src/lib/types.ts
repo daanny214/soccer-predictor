@@ -83,21 +83,25 @@ export interface CalibrationPoint {
   actual: number;
 }
 
-export interface Backtest {
-  tournament_tested: string;
+/** How well a set of predictions scored against what actually happened. */
+export interface BacktestScores {
+  scope?: string;
   n_matches: number;
   brier: number;
   log_loss: number;
+  calibration: CalibrationPoint[];
+}
+
+export interface Backtest extends BacktestScores {
+  tournament_tested: string;
   brier_uniform_baseline: number;
   brier_base_rate_baseline: number;
-  calibration: CalibrationPoint[];
-  holdout: {
-    scope: string;
-    n_matches: number;
-    brier: number;
-    log_loss: number;
-    calibration: CalibrationPoint[];
-  };
+  /** Fitted Dixon-Coles parameters, when the engine publishes them. */
+  model?: Record<string, number>;
+  /** Optional walk-forward block. The engine's files score the whole
+   * backtest out of sample, so most omit it — read it through
+   * `getLeagueData().holdout`, which falls back to the backtest itself. */
+  holdout?: BacktestScores;
 }
 
 export interface LeagueInfo {

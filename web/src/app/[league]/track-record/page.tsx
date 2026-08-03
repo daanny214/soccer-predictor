@@ -1,18 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, LineChart, Target } from "lucide-react";
-import { data } from "@/lib/data";
+import { requireLeagueData } from "@/lib/data";
+import { getLeague } from "@/lib/leagues";
 import { CalibrationChart } from "@/components/CalibrationChart";
 
-export const metadata: Metadata = {
-  title: "Track record",
-  description:
-    "The model's published accuracy: out-of-sample calibration across thousands of league matches, a full past-season backtest, and where it gets things wrong.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ league: string }>;
+}): Promise<Metadata> {
+  const { league } = await params;
+  const l = getLeague(league);
+  if (!l) return {};
+  return {
+    title: `${l.name} track record`,
+    description: `The model's published accuracy in ${l.name}: out-of-sample calibration across thousands of matches, a full past-season backtest, and where it gets things wrong.`,
+  };
+}
 
-export default function TrackRecordPage() {
-  const bt = data.backtest;
-  const holdout = bt.holdout;
+export default async function TrackRecordPage({
+  params,
+}: {
+  params: Promise<{ league: string }>;
+}) {
+  const { league } = await params;
+  const d = requireLeagueData(league);
+  const bt = d.backtest;
+  const holdout = d.holdout;
 
   const baselines = [
     { label: "DannyStats model", brier: bt.brier, cls: "bg-pitch" },
@@ -31,15 +46,20 @@ export default function TrackRecordPage() {
 
   return (
     <div className="py-12">
-      <p className="label mb-1.5">Receipts, published</p>
+      <p className="label mb-1.5">
+        <Link href={`/${d.slug}`} className="transition-colors hover:text-mut">
+          {d.name}
+        </Link>{" "}
+        · receipts, published
+      </p>
       <h1 className="mb-2 text-3xl font-extrabold tracking-tight">
         Track record
       </h1>
       <p className="mb-12 max-w-2xl text-[14px] leading-relaxed text-mut">
         Anyone can publish predictions. The only way to know whether they mean
         anything is to score them against what actually happened — out of
-        sample, no excuses. This page is that scorecard, and it updates with the
-        model.
+        sample, no excuses. This page is that scorecard for {d.name}, and it
+        updates with the model.
       </p>
 
       {/* calibration */}
@@ -53,28 +73,26 @@ export default function TrackRecordPage() {
           <span className="num text-ink">
             {holdout.n_matches.toLocaleString()}
           </span>{" "}
-          league matches — none of which it saw in advance — bucketed and
+          {d.name} matches — none of which it saw in advance — bucketed and
           compared with how often the outcome really happened. The closer the
           green line hugs the dashed diagonal, the more the percentages mean
           exactly what they say.
         </p>
         <CalibrationChart points={holdout.calibration} />
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {holdout.calibration
-            .filter((c) => [2, 4, 6, 8].includes(holdout.calibration.indexOf(c)))
-            .map((c) => (
-              <div
-                key={c.bucket}
-                className="rounded-lg border border-line bg-panel2 px-3 py-2.5 text-center"
-              >
-                <div className="num text-[15px] font-bold text-pitch">
-                  {(c.actual * 100).toFixed(1)}%
-                </div>
-                <div className="text-[11px] text-dim">
-                  when we said {(c.predicted * 100).toFixed(0)}%
-                </div>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {holdout.calibration.map((c) => (
+            <div
+              key={c.bucket}
+              className="rounded-lg border border-line bg-panel2 px-3 py-2.5 text-center"
+            >
+              <div className="num text-[15px] font-bold text-pitch">
+                {(c.actual * 100).toFixed(1)}%
               </div>
-            ))}
+              <div className="text-[11px] text-dim">
+                when we said {(c.predicted * 100).toFixed(0)}%
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -86,9 +104,10 @@ export default function TrackRecordPage() {
             {bt.tournament_tested} backtest
           </h2>
           <p className="mb-5 text-[12.5px] leading-relaxed text-mut">
-            Trained only on matches before that season, then made to predict all{" "}
-            {bt.n_matches} of them. Brier score measures error — lower is better,
-            and a coin-flip scores {bt.brier_uniform_baseline.toFixed(2)}.
+            Trained only on matches before those seasons, then made to predict
+            all {bt.n_matches} of them. Brier score measures error — lower is
+            better, and a coin-flip scores{" "}
+            {bt.brier_uniform_baseline.toFixed(2)}.
           </p>
           <dl className="space-y-3">
             {baselines.map((b) => (

@@ -1,30 +1,51 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, ChevronRight } from "lucide-react";
-import { fixturesByDate } from "@/lib/data";
+import { requireLeagueData } from "@/lib/data";
+import { getLeague } from "@/lib/leagues";
 import { fmtDate, fmtTime, pct, matchdayLabel } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 import { ProbBar } from "@/components/ProbBar";
 import { LiveScore } from "@/components/LiveScore";
 
-export const metadata: Metadata = {
-  title: "Fixtures & predictions",
-  description:
-    "Every league fixture with modelled win, draw and loss probabilities.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ league: string }>;
+}): Promise<Metadata> {
+  const { league } = await params;
+  const l = getLeague(league);
+  if (!l) return {};
+  return {
+    title: `${l.name} fixtures & predictions`,
+    description: `Every ${l.name} fixture with modelled win, draw and loss probabilities.`,
+  };
+}
 
-export default function FixturesPage() {
-  const days = fixturesByDate();
+export default async function FixturesPage({
+  params,
+}: {
+  params: Promise<{ league: string }>;
+}) {
+  const { league } = await params;
+  const d = requireLeagueData(league);
+  const days = d.fixturesByDate();
+
   return (
     <div className="py-12">
-      <p className="label mb-1.5">Every fixture, predicted</p>
+      <p className="label mb-1.5">
+        <Link href={`/${d.slug}`} className="transition-colors hover:text-mut">
+          {d.name}
+        </Link>{" "}
+        · every fixture, predicted
+      </p>
       <h1 className="mb-2 text-3xl font-extrabold tracking-tight">
         Fixtures &amp; predictions
       </h1>
       <p className="mb-10 max-w-xl text-[14px] text-mut">
-        Modelled probabilities for every group match. Bars show home win,
-        draw and away win chances. Tap a fixture for goals markets,
-        scorelines and the reasoning.
+        Modelled probabilities for all {d.fixtures.length} {d.name} matches.
+        Bars show home win, draw and away win chances. Tap a fixture for goals
+        markets, scorelines and the reasoning.
       </p>
 
       <div className="space-y-10">
@@ -38,7 +59,7 @@ export default function FixturesPage() {
               {fixtures.map((f, i) => (
                 <li key={f.id} className={i > 0 ? "border-t border-line" : ""}>
                   <Link
-                    href={`/match/${f.id}`}
+                    href={`/${d.slug}/match/${f.id}`}
                     className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3.5 transition-colors hover:bg-panel2 sm:grid-cols-[6rem_1fr_minmax(8rem,12rem)_1fr_auto]"
                   >
                     <span className="hidden sm:block">

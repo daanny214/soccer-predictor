@@ -8,7 +8,8 @@ import {
   Scale,
   ShieldAlert,
 } from "lucide-react";
-import { data } from "@/lib/data";
+import { requireLeagueData } from "@/lib/data";
+import { LEAGUES } from "@/lib/leagues";
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -39,7 +40,9 @@ function Step({
 }
 
 export default function HowItWorksPage() {
-  const sims = data.season.simulations.toLocaleString();
+  // Every league is simulated the same number of times; read it off one
+  // rather than hard-coding the number in prose.
+  const sims = requireLeagueData(LEAGUES[0].slug).simulations.toLocaleString();
   return (
     <div className="py-12">
       <p className="label mb-1.5">The method, in plain English</p>
@@ -125,12 +128,13 @@ export default function HowItWorksPage() {
             (gradient boosting) and benchmarked it head-to-head: given the same
             information the two finish neck-and-neck, and once the ML model is
             handed the market&apos;s own odds it reaches bookmaker-level
-            accuracy. The full scorecard — including the misses — is on the{" "}
+            accuracy. The full scorecard — including the misses — is published
+            for every league:{" "}
             <Link
-              href="/track-record"
+              href={`/${LEAGUES[0].slug}/track-record`}
               className="text-ink underline underline-offset-2"
             >
-              track record page
+              see the {LEAGUES[0].name} track record
             </Link>
             .
           </p>

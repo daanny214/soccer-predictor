@@ -1,22 +1,18 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarDays,
-  FlaskConical,
-  LineChart,
-  ShieldAlert,
-  Trophy,
-} from "lucide-react";
-import { titleRace, data, nextMatchday, LEAGUE_NAME } from "@/lib/data";
-import { fmtDate, pct1, slugify } from "@/lib/format";
-import { FixtureCard } from "@/components/FixtureCard";
+import { ArrowRight, FlaskConical, ShieldAlert, Trophy } from "lucide-react";
+import { requireLeagueData } from "@/lib/data";
+import { LEAGUES, leagueFlag } from "@/lib/leagues";
+import { pct1 } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 
 export default function Home() {
-  const race = titleRace.slice(0, 10);
-  const maxTitle = race[0].win_title;
-  const matchday = nextMatchday();
-  const holdout = data.backtest.holdout;
+  const leagues = LEAGUES.map((l) => {
+    const d = requireLeagueData(l.slug);
+    return { ...l, favourite: d.titleRace[0], data: d };
+  });
+
+  const totalTeams = leagues.reduce((n, l) => n + l.data.ratings.length, 0);
+  const totalMatches = leagues.reduce((n, l) => n + l.data.fixtures.length, 0);
 
   return (
     <div>
@@ -24,127 +20,82 @@ export default function Home() {
       <section className="pitchlines -mx-4 border-b border-line px-4 py-16 sm:-mx-6 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <p className="label mb-4">
-            {LEAGUE_NAME} · {data.ratings.length} teams · {data.fixtures.length} matches
+            {leagues.length} leagues · {totalTeams} clubs ·{" "}
+            {totalMatches.toLocaleString()} matches predicted
           </p>
           <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-            Honest probabilities for{" "}
-            <span className="text-pitch">every match</span> of {LEAGUE_NAME}.
+            Pick a league. Get{" "}
+            <span className="text-pitch">honest probabilities</span> for every
+            match in it.
           </h1>
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-mut">
-            No sure odds. No guaranteed tips. Just calibrated forecasts from{" "}
-            <span className="num text-ink">
-              {data.season.simulations.toLocaleString()}
-            </span>{" "}
-            season simulations on 20 years of match data — with the
-            model&apos;s full track record published for anyone to check.
+            No sure odds. No guaranteed tips. Calibrated forecasts for Europe&apos;s
+            top divisions, built from 20 years of results and thousands of
+            simulated seasons — each with its own published track record.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="/forecast"
-              className="inline-flex items-center gap-2 rounded-lg bg-pitch px-4 py-2.5 text-[14px] font-bold text-[#04130c] transition-opacity hover:opacity-90"
-            >
-              Season forecast
-              <ArrowRight size={16} strokeWidth={2.5} />
-            </Link>
-            <Link
-              href="/track-record"
-              className="inline-flex items-center gap-2 rounded-lg border border-line2 px-4 py-2.5 text-[14px] font-semibold text-mut transition-colors hover:bg-panel2 hover:text-ink"
-            >
-              <LineChart size={16} />
-              See the track record
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* title race */}
+      {/* the picker */}
       <section className="py-14">
-        <div className="mb-6 flex items-end justify-between">
-          <div>
-            <p className="label mb-1.5">The title race</p>
-            <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
-              <Trophy size={22} className="text-gold" />
-              Who wins the title?
-            </h2>
-          </div>
-          <Link
-            href="/forecast"
-            className="flex items-center gap-1 text-[13px] font-semibold text-mut hover:text-ink"
-          >
-            All {data.ratings.length} teams <ArrowRight size={14} />
-          </Link>
+        <div className="mb-6">
+          <p className="label mb-1.5">Choose your league</p>
+          <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
+            <Trophy size={22} className="text-gold" />
+            Europe&apos;s top divisions
+          </h2>
         </div>
 
-        <ol className="overflow-hidden rounded-xl border border-line bg-panel">
-          {race.map((t, i) => (
-            <li key={t.team} className={i > 0 ? "border-t border-line" : ""}>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {leagues.map((l) => (
+            <li key={l.slug}>
               <Link
-                href={`/team/${slugify(t.team)}`}
-                className="flex items-center gap-2.5 px-4 py-3 transition-colors hover:bg-panel2 sm:gap-4"
+                href={`/${l.slug}`}
+                className="group flex h-full flex-col rounded-xl border border-line bg-panel p-4 transition-colors hover:border-pitch/40 hover:bg-panel2"
               >
-                <span className="num w-5 text-right text-[13px] text-dim">
-                  {i + 1}
-                </span>
-                <TeamBadge team={t.team} size="sm" />
-                <span className="w-24 shrink-0 truncate text-[13.5px] font-semibold sm:w-56 sm:text-[14px]">
-                  {t.team}
-                </span>
-                <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-panel2">
-                  <span
-                    className="block h-full rounded-full bg-linear-to-r from-gold/70 to-gold"
-                    style={{ width: `${(t.win_title / maxTitle) * 100}%` }}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[18px]" aria-hidden="true">
+                        {leagueFlag(l.country)}
+                      </span>
+                      <span className="truncate text-[15px] font-bold">
+                        {l.name}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-[12px] text-dim">{l.country}</p>
+                  </div>
+                  <ArrowRight
+                    size={15}
+                    className="mt-1 shrink-0 text-dim transition-transform group-hover:translate-x-0.5 group-hover:text-pitch"
                   />
-                </span>
-                <span className="num w-14 text-right text-[13px] font-semibold">
-                  {pct1(t.win_title)}
-                </span>
+                </div>
+
+                <div className="mt-4 border-t border-line pt-3">
+                  <p className="label mb-2">Title favourite</p>
+                  <div className="flex items-center gap-2">
+                    <TeamBadge team={l.favourite.team} size="sm" />
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">
+                      {l.favourite.team}
+                    </span>
+                    <span className="num text-[12.5px] font-semibold text-gold">
+                      {pct1(l.favourite.win_title)}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="num mt-3 text-[11.5px] text-dim">
+                  {l.data.ratings.length} teams ·{" "}
+                  {l.data.fixtures.length} matches
+                </p>
               </Link>
             </li>
           ))}
-        </ol>
-      </section>
-
-      {/* next match day */}
-      <section className="py-4">
-        <div className="mb-6 flex items-end justify-between">
-          <div>
-            <p className="label mb-1.5">Match day</p>
-            <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
-              <CalendarDays size={22} className="text-pitch" />
-              {fmtDate(matchday.date)}
-            </h2>
-          </div>
-          <Link
-            href="/fixtures"
-            className="flex items-center gap-1 text-[13px] font-semibold text-mut hover:text-ink"
-          >
-            All fixtures <ArrowRight size={14} />
-          </Link>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {matchday.fixtures.map((f) => (
-            <FixtureCard key={f.id} fixture={f} />
-          ))}
-        </div>
+        </ul>
       </section>
 
       {/* trust strip */}
-      <section className="grid gap-4 py-14 md:grid-cols-3">
-        <Link
-          href="/track-record"
-          className="group rounded-xl border border-line bg-panel p-5 transition-colors hover:border-line2"
-        >
-          <LineChart size={18} className="mb-3 text-pitch" />
-          <h3 className="mb-1.5 text-[15px] font-bold">Proven calibration</h3>
-          <p className="text-[13px] leading-relaxed text-mut">
-            Validated on{" "}
-            <span className="num text-ink">
-              {holdout.n_matches.toLocaleString()}
-            </span>{" "}
-            league matches out-of-sample. When we say 65%, it happens about
-            65% of the time — see the curve.
-          </p>
-        </Link>
+      <section className="grid gap-4 py-4 pb-14 md:grid-cols-2">
         <Link
           href="/how-it-works"
           className="group rounded-xl border border-line bg-panel p-5 transition-colors hover:border-line2"
@@ -152,8 +103,9 @@ export default function Home() {
           <FlaskConical size={18} className="mb-3 text-away" />
           <h3 className="mb-1.5 text-[15px] font-bold">Open method</h3>
           <p className="text-[13px] leading-relaxed text-mut">
-            Elo ratings, a Poisson goals model and a simulated season — the
-            whole approach explained in plain English, nothing hidden.
+            Elo ratings, a Poisson goals model and simulated seasons —
+            benchmarked against a machine-learning model and the bookmaker. The
+            whole approach in plain English, nothing hidden.
           </p>
         </Link>
         <Link

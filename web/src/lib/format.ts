@@ -128,6 +128,10 @@ export const FIFA_CODES: Record<string, string> = {
   Panama: "PAN",
 };
 
+/** Badge text for a team: its FIFA code for national sides, otherwise the
+ * first three letters of the club name ("Sp Lisbon" -> "SPL", not "SP "). */
 export function fifaCode(team: string): string {
-  return FIFA_CODES[team] ?? team.slice(0, 3).toUpperCase();
+  if (FIFA_CODES[team]) return FIFA_CODES[team];
+  const letters = team.normalize("NFD").replace(/[^a-zA-Z]/g, "");
+  return (letters || team).slice(0, 3).toUpperCase();
 }

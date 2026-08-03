@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getFixture } from "@/lib/data";
+import { getLeagueData } from "@/lib/data";
 import { fifaCode } from "@/lib/format";
 
 export const size = { width: 1200, height: 630 };
@@ -9,10 +9,10 @@ export const alt = "Match prediction";
 export default async function OGImage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ league: string; id: string }>;
 }) {
-  const { id } = await params;
-  const f = getFixture(id);
+  const { league, id } = await params;
+  const f = getLeagueData(league)?.getFixture(id);
 
   const pctText = (p: number) => `${Math.round(p * 100)}%`;
 

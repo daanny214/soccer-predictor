@@ -1,16 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Table2, Trophy } from "lucide-react";
-import { titleRace, leagueTable, data, LEAGUE_NAME } from "@/lib/data";
+import { requireLeagueData } from "@/lib/data";
+import { getLeague } from "@/lib/leagues";
 import { pct1, slugify } from "@/lib/format";
 import { TeamBadge } from "@/components/TeamBadge";
 
-const sims = data.season.simulations.toLocaleString();
-
-export const metadata: Metadata = {
-  title: "Season forecast",
-  description: `Every team's chance of winning ${LEAGUE_NAME}, finishing in the European places and being relegated — from ${sims} Monte Carlo season simulations.`,
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ league: string }>;
+}): Promise<Metadata> {
+  const { league } = await params;
+  const l = getLeague(league);
+  if (!l) return {};
+  const sims = requireLeagueData(league).simulations.toLocaleString();
+  return {
+    title: `${l.name} season forecast`,
+    description: `Every team's chance of winning ${l.name}, finishing in the European places and being relegated — from ${sims} Monte Carlo season simulations.`,
+  };
+}
 
 /** Probability cell with heat shading — the table reads at a glance. */
 function Heat({ p }: { p: number }) {
@@ -26,15 +35,28 @@ function Heat({ p }: { p: number }) {
   );
 }
 
-export default function ForecastPage() {
+export default async function ForecastPage({
+  params,
+}: {
+  params: Promise<{ league: string }>;
+}) {
+  const { league } = await params;
+  const d = requireLeagueData(league);
+  const sims = d.simulations.toLocaleString();
+
   return (
     <div className="py-12">
-      <p className="label mb-1.5">{sims} simulated seasons</p>
+      <p className="label mb-1.5">
+        <Link href={`/${d.slug}`} className="transition-colors hover:text-mut">
+          {d.name}
+        </Link>{" "}
+        · {sims} simulated seasons
+      </p>
       <h1 className="mb-2 text-3xl font-extrabold tracking-tight">
         Season forecast
       </h1>
       <p className="mb-10 max-w-xl text-[14px] text-mut">
-        Where each team finishes, on average, when the rest of {LEAGUE_NAME} is
+        Where each team finishes, on average, when the rest of {d.name} is
         simulated {sims} times. Updated after every match day.
       </p>
 
@@ -57,7 +79,7 @@ export default function ForecastPage() {
               </tr>
             </thead>
             <tbody>
-              {titleRace.map((t, i) => (
+              {d.titleRace.map((t, i) => (
                 <tr
                   key={t.team}
                   className="border-b border-line last:border-0 hover:bg-panel2"
@@ -65,7 +87,7 @@ export default function ForecastPage() {
                   <td className="num px-3 py-2 text-[12px] text-dim">{i + 1}</td>
                   <td className="px-2 py-2">
                     <Link
-                      href={`/team/${slugify(t.team)}`}
+                      href={`/${d.slug}/team/${slugify(t.team)}`}
                       className="flex items-center gap-2 font-semibold hover:text-pitch"
                     >
                       <TeamBadge team={t.team} size="sm" />
@@ -101,7 +123,7 @@ export default function ForecastPage() {
               </tr>
             </thead>
             <tbody>
-              {leagueTable.map((row, i) => (
+              {d.table.map((row, i) => (
                 <tr
                   key={row.team}
                   className="border-b border-line last:border-0 hover:bg-panel2"
@@ -109,7 +131,7 @@ export default function ForecastPage() {
                   <td className="num px-3 py-2 text-[12px] text-dim">{i + 1}</td>
                   <td className="px-2 py-2">
                     <Link
-                      href={`/team/${slugify(row.team)}`}
+                      href={`/${d.slug}/team/${slugify(row.team)}`}
                       className="flex items-center gap-2 font-semibold hover:text-pitch"
                     >
                       <TeamBadge team={row.team} size="sm" />

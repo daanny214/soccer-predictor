@@ -3,7 +3,7 @@ import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { LiveProvider } from "@/components/LiveProvider";
-import { data } from "@/lib/data";
+import { GENERATED_AT, MODEL_VERSION } from "@/lib/leagues";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -47,10 +47,7 @@ export default function RootLayout({
         <LiveProvider>
           <main className="mx-auto max-w-6xl px-4 sm:px-6">{children}</main>
         </LiveProvider>
-        <Footer
-          generatedAt={data.generated_at}
-          modelVersion={data.model_version}
-        />
+        <Footer generatedAt={GENERATED_AT} modelVersion={MODEL_VERSION} />
       </body>
     </html>
   );

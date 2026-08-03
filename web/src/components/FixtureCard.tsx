@@ -1,23 +1,33 @@
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { CalendarDays, MapPin } from "lucide-react";
 import type { Fixture } from "@/lib/types";
 import { fmtDateShort, fmtTime, matchdayLabel } from "@/lib/format";
 import { TeamBadge } from "./TeamBadge";
 import { ProbBar } from "./ProbBar";
 import { LiveScore } from "./LiveScore";
 
-export function FixtureCard({ fixture: f }: { fixture: Fixture }) {
+export function FixtureCard({
+  fixture: f,
+  league,
+}: {
+  fixture: Fixture;
+  /** League slug — match pages are namespaced per league. */
+  league: string;
+}) {
   const time = fmtTime(f.date);
   return (
     <Link
-      href={`/match/${f.id}`}
+      href={`/${league}/match/${f.id}`}
       className="group block rounded-xl border border-line bg-panel p-4 transition-colors hover:border-line2 hover:bg-panel2"
     >
       <div className="mb-3 flex items-center justify-between text-[11px]">
         <span className="label">{matchdayLabel(f.matchday)}</span>
+        {/* league results data carries no stadium names — show the venue
+            only when there is one */}
         <span className="num flex items-center gap-1 text-dim">
-          <MapPin size={11} />
-          {f.venue} · {fmtDateShort(f.date)}
+          {f.venue ? <MapPin size={11} /> : <CalendarDays size={11} />}
+          {f.venue && `${f.venue} · `}
+          {fmtDateShort(f.date)}
           {time && ` · ${time}`}
         </span>
       </div>
