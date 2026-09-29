@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from baseline import fit_baselines, log_loss, multiclass_brier
-from league_data import load_matches
+from league_data import current_season_start, load_matches
 from leagues import LEAGUES
 from ratings import add_ratings
 from simulate_season import _actual_standings, simulate_table
@@ -77,6 +77,8 @@ def _fixture(row, ratings, model, home_adv):
         "confidence": _confidence(p["home"], p["away"]),
         "rationale": _rationale(row.home, row.away, diff),
     }
+    if getattr(row, "date_estimated", False):
+        entry["date_estimated"] = True      # real schedule is not published
     if row.played:
         entry["result"] = {"home_score": int(row.home_goals), "away_score": int(row.away_goals)}
     return entry
@@ -120,24 +122,114 @@ def _backtest(matches, code, target, model=None):
     }
 
 
+def _remaining_fixtures(played: pd.DataFrame, cfg, start_matchday: int) -> pd.DataFrame:
+    """The fixtures a season in progress still has to play.
+
+    football-data publishes results, not schedules — its file for the current
+    season holds only matches already played, so the rest of the season is
+    simply absent. These leagues are full double round-robins though, which
+    pins the remainder exactly: every ordered (home, away) pair, minus the
+    pairs already played. No external schedule needed.
+
+    Dates are ESTIMATED — one round per week from the next Saturday — because
+    nothing we read publishes the real schedule. The simulation ignores them
+    (it only needs who plays whom); they exist so upcoming fixtures render in
+    a sensible order. Rows carry date_estimated=True so the site can say so.
+    """
+    # Division size comes from the data, not the config: leagues resize (the
+    # Super Lig went 20 -> 18 in 2025) and a stale constant would either drop a
+    # team from the table or invent fixtures for a team that is not in it.
+    teams = sorted(set(played.home) | set(played.away))
+    if len(teams) % 2 or len(teams) < 10:
+        raise ValueError(f"{cfg.code}: {len(teams)} teams is not a plausible division")
+    if len(teams) != cfg.n_teams:
+        print(f"    note: {cfg.name} fielded {len(teams)} teams this season, "
+              f"config says {cfg.n_teams} — trusting the data")
+
+    seen = {(r.home, r.away) for r in played.itertuples()}
+    todo = [(h, a) for h in teams for a in teams if h != a and (h, a) not in seen]
+    if not todo:
+        return pd.DataFrame(columns=played.columns)
+
+    # Greedily pack into rounds where no team appears twice — a real matchday.
+    rounds, pool = [], todo
+    while pool:
+        used, this_round, rest = set(), [], []
+        for h, a in pool:
+            if h in used or a in used:
+                rest.append((h, a))
+            else:
+                this_round.append((h, a))
+                used.update((h, a))
+        rounds.append(this_round)
+        pool = rest
+
+    # Spread the rounds evenly over what is left of the season rather than one
+    # a week — real calendars use midweek rounds, and weekly spacing would push
+    # fixtures past the final matchday into a month with no football in it.
+    last = played.date.max()
+    first = last + pd.Timedelta(days=((5 - last.weekday()) % 7) or 7)
+    ends = pd.Timestamp(year=int(played.season_start.iat[0]) + 1, month=5, day=24)
+    if ends <= first:
+        ends = first + pd.Timedelta(weeks=len(rounds))
+    step = (ends - first) / (len(rounds) - 1) if len(rounds) > 1 else pd.Timedelta(0)
+
+    rows = []
+    for i, rnd in enumerate(rounds):
+        when = first + step * i
+        for home, away in rnd:
+            rows.append({
+                "date": when, "time": "15:00",
+                "league": cfg.code, "league_name": cfg.name,
+                "season": played.season.iat[0], "season_start": played.season_start.iat[0],
+                "home": home, "away": away,
+                "played": False, "matchday": start_matchday + i + 1,
+                "date_estimated": True,
+            })
+    return pd.DataFrame(rows)
+
+
 def build_league(code, target, frac_played=0.66, out_dir=OUT_DIR,
-                 matches=None, market_model=None, backtest_model=None):
+                 matches=None, market_model=None, backtest_model=None,
+                 live_ratings=None):
     cfg = LEAGUES[code]
     if matches is None:
-        matches, _ = add_ratings(load_matches())
+        matches, finals = add_ratings(load_matches())
+        live_ratings = live_ratings or finals.get(code)
 
     season = (matches[(matches.league == code) & (matches.season_start == target)]
               .sort_values("date").reset_index(drop=True))
-    half = max(1, cfg.n_teams // 2)
+    half = max(1, len(set(season.home) | set(season.away)) // 2)
     season["matchday"] = season.index // half + 1
+    season["date_estimated"] = False
+    live = target >= current_season_start()
+
+    if live:
+        # Every row football-data has for a season in progress is a result; the
+        # fixtures still to come are absent and must be derived.
+        season["played"] = True
+        season = pd.concat(
+            [season, _remaining_fixtures(season, cfg, int(season.matchday.max()))],
+            ignore_index=True)
+    else:
+        # Demo/backtest build: replay a finished season from a mid-season cutoff.
+        season["played"] = np.arange(len(season)) < int(len(season) * frac_played)
+
     season["id"] = [f"M{i+1:03d}" for i in range(len(season))]
-    season["played"] = np.arange(len(season)) < int(len(season) * frac_played)
 
     ratings = {}                                   # preseason snapshot per team
-    for g in season.itertuples():
+    for g in season[season.played].itertuples():
         ratings.setdefault(g.home, g.home_elo)
         ratings.setdefault(g.away, g.away_elo)
-    teams = sorted(ratings)
+    teams = sorted(set(season.home) | set(season.away))
+    for t in teams:
+        ratings.setdefault(t, 1500.0)
+
+    if live and live_ratings is not None:
+        # A live forecast has to rate teams as they are NOW. The preseason
+        # snapshot above ignores every match already played this season, which
+        # is the whole point of forecasting mid-season.
+        ratings = {t: float(live_ratings.get(t, 1500.0)) for t in teams}
 
     model = market_model or fit_baselines(matches[matches.season_start < target])[code]
     form = _form(season[season.played], teams)
