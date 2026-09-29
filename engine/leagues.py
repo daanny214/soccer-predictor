@@ -30,7 +30,7 @@ LEAGUES: dict[str, League] = {
     "F1":  League("F1",  "ligue-1",        "Ligue 1",        "France",      18, 2, 4),
     "N1":  League("N1",  "eredivisie",     "Eredivisie",     "Netherlands", 18, 2, 3),
     "P1":  League("P1",  "primeira-liga",  "Primeira Liga",  "Portugal",    18, 2, 3),
-    "T1":  League("T1",  "super-lig",      "Süper Lig",      "Turkey",      20, 4, 3),
+    "T1":  League("T1",  "super-lig",      "Süper Lig",      "Turkey",      18, 4, 3),
 }
 
 # Split/playoff-format leagues (Belgium B1, Scotland SC0, Greece G1) load fine as
