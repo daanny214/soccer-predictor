@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { CalendarDays, MapPin } from "lucide-react";
 import type { Fixture } from "@/lib/types";
-import { fmtDateShort, fmtTime, matchdayLabel } from "@/lib/format";
+import {
+  fmtDateApprox,
+  fmtDateShort,
+  fmtTime,
+  matchdayLabel,
+} from "@/lib/format";
 import { TeamBadge } from "./TeamBadge";
 import { ProbBar } from "./ProbBar";
 import { LiveScore } from "./LiveScore";
@@ -14,7 +19,9 @@ export function FixtureCard({
   /** League slug — match pages are namespaced per league. */
   league: string;
 }) {
-  const time = fmtTime(f.date);
+  // An estimated date has no real kickoff time either — the engine writes a
+  // placeholder, so showing it would invent precision we do not have.
+  const time = f.date_estimated ? "" : fmtTime(f.date);
   return (
     <Link
       href={`/${league}/match/${f.id}`}
@@ -27,7 +34,7 @@ export function FixtureCard({
         <span className="num flex items-center gap-1 text-dim">
           {f.venue ? <MapPin size={11} /> : <CalendarDays size={11} />}
           {f.venue && `${f.venue} · `}
-          {fmtDateShort(f.date)}
+          {f.date_estimated ? fmtDateApprox(f.date) : fmtDateShort(f.date)}
           {time && ` · ${time}`}
         </span>
       </div>

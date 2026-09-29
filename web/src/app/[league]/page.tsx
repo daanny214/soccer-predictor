@@ -10,7 +10,13 @@ import {
 } from "lucide-react";
 import { requireLeagueData } from "@/lib/data";
 import { getLeague, leagueFlag } from "@/lib/leagues";
-import { fmtDate, pct1, slugify } from "@/lib/format";
+import {
+  ESTIMATED_DATE_NOTE,
+  fmtDate,
+  fmtDateApprox,
+  pct1,
+  slugify,
+} from "@/lib/format";
 import { FixtureCard } from "@/components/FixtureCard";
 import { TeamBadge } from "@/components/TeamBadge";
 
@@ -61,8 +67,8 @@ export default async function LeagueHome({
             <span className="num text-ink">
               {d.simulations.toLocaleString()}
             </span>{" "}
-            season simulations on 20 years of match data — with the
-            model&apos;s full track record published for anyone to check.
+            season simulations on 20 years of match data — with the model&apos;s
+            full track record published for anyone to check.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
@@ -137,8 +143,13 @@ export default async function LeagueHome({
             <p className="label mb-1.5">Match day</p>
             <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
               <CalendarDays size={22} className="text-pitch" />
-              {fmtDate(matchday.date)}
+              {matchday.fixtures.every((f) => f.date_estimated)
+                ? fmtDateApprox(matchday.date)
+                : fmtDate(matchday.date)}
             </h2>
+            {matchday.fixtures.every((f) => f.date_estimated) && (
+              <p className="mt-1 text-[12px] text-dim">{ESTIMATED_DATE_NOTE}</p>
+            )}
           </div>
           <Link
             href={`/${d.slug}/fixtures`}

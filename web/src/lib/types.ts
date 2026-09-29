@@ -15,6 +15,10 @@ export interface Fixture {
   id: string;
   matchday: number;
   date: string;
+  /** True when the engine derived this fixture rather than reading it from a
+   * calendar. The pairing is exact (it is what the round-robin still owes);
+   * the date is an even spread across the rest of the season. */
+  date_estimated?: boolean;
   venue: string;
   neutral: boolean;
   home: string;
@@ -51,10 +55,7 @@ export interface Fixture {
   score_grid: number[][];
   scorelines: { score: string; p: number }[];
   confidence:
-    | "close_match"
-    | "slight_favourite"
-    | "clear_favourite"
-    | "strong_favourite";
+    "close_match" | "slight_favourite" | "clear_favourite" | "strong_favourite";
   rationale: string;
   result?: { home_score: number; away_score: number };
 }

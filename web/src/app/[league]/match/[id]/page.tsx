@@ -7,6 +7,7 @@ import { ScorelinesPanel } from "@/components/ScorelinesPanel";
 import { getLeagueData, requireLeagueData, type LeagueData } from "@/lib/data";
 import {
   confidenceLabel,
+  fmtDateApprox,
   fmtKickoff,
   pct,
   pct1,
@@ -101,7 +102,8 @@ export default async function MatchPage({
         <span>/</span>
         <span className="label">{matchdayLabel(f.matchday)}</span>
         <span className="num flex items-center gap-1">
-          <CalendarDays size={12} /> {fmtKickoff(f.date)}
+          <CalendarDays size={12} />{" "}
+          {f.date_estimated ? fmtDateApprox(f.date) : fmtKickoff(f.date)}
         </span>
         {f.venue && (
           <span className="num flex items-center gap-1">

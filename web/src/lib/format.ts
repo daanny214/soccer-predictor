@@ -65,6 +65,17 @@ export function matchdayLabel(matchday: number): string {
   return `Matchday ${matchday}`;
 }
 
+/** How an estimated date reads. Fixtures still to be played are derived from
+ * the round-robin — who plays whom is certain, the day is not, because no
+ * source we read publishes the calendar. Say "week of" rather than print a
+ * guess that looks like a confirmed kickoff. */
+export function fmtDateApprox(iso: string): string {
+  return `week of ${fmtDateShort(iso)}`;
+}
+
+export const ESTIMATED_DATE_NOTE =
+  "Fixture dates are estimated — the pairings are exact, the calendar is not yet published.";
+
 const CONFIDENCE_LABELS: Record<string, string> = {
   close_match: "Close match",
   slight_favourite: "Slight favourite",
@@ -95,7 +106,7 @@ export const FIFA_CODES: Record<string, string> = {
   Australia: "AUS",
   Turkey: "TUR",
   Germany: "GER",
-  "Curaçao": "CUW",
+  Curaçao: "CUW",
   "Ivory Coast": "CIV",
   Ecuador: "ECU",
   Netherlands: "NED",
