@@ -1,25 +1,20 @@
-# DORMANT — the World Cup is over and this refreshes the wrong thing.
-#
-# It rebuilds the tournament predictions.json via engine/build.py, which the
-# site no longer reads: the league pages read web/src/data/<slug>.json, built
-# by engine/build_all.py. Left running unattended it added ~200 commits to
-# main between June and August, all touching only predictions.json.
-#
-# The schedule is removed so it cannot fire on its own; workflow_dispatch
-# stays so it can still be run by hand. Replace this with a build_all.py
-# refresh when the league site is deployed.
-#
-# Original behaviour: every 2 hours, martj42 history + an ESPN final-score
-# overlay (engine/live_results.py), committing only when the forecast
-# materially changed (generated_at alone didn't count).
-
 name: refresh-predictions
 
+# Rebuilds every league forecast from the matches played so far and commits
+# the result the site reads. Daily at 06:00 UTC — after even the latest
+# European kickoff has finished and football-data has published the scores.
+
 on:
+  schedule:
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: refresh-predictions
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -36,34 +31,37 @@ jobs:
       - name: Install dependencies
         run: pip install -r engine/requirements.txt
 
-      - name: Download latest results
-        run: |
-          mkdir -p engine/data
-          curl -sSfL --retry 3 \
-            -o engine/data/results.csv \
-            https://raw.githubusercontent.com/martj42/international_results/master/results.csv
-          wc -l engine/data/results.csv
-
-      - name: Overlay live final scores (ESPN)
-        run: python engine/live_results.py
-
-      - name: Run tests against fresh data
+      - name: Run tests
         run: python -m pytest engine/tests/ -q
-        # also guards against upstream format/team-name changes
 
-      - name: Build predictions.json
-        run: cd engine && python build.py
+      - name: Build every league
+        # Downloads the current season from football-data, so no separate
+        # fetch step. Writes predictions/<slug>.json + index.json.
+        run: cd engine && python build_all.py
 
-      - name: Commit and push if forecasts changed
+      - name: Stage for the site
+        run: cp predictions/*.json web/src/data/
+
+      - name: Commit if the forecasts moved
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git show HEAD:predictions.json | jq 'del(.generated_at)' > /tmp/old.json || true
-          jq 'del(.generated_at)' predictions.json > /tmp/new.json
-          if cmp -s /tmp/old.json /tmp/new.json; then
+
+          # generated_at changes on every run, so compare without it —
+          # otherwise this commits daily whether or not a ball was kicked.
+          changed=0
+          for f in web/src/data/*.json; do
+            git show "HEAD:$f" 2>/dev/null | jq -S 'del(.generated_at)' > /tmp/old.json || echo '{}' > /tmp/old.json
+            jq -S 'del(.generated_at)' "$f" > /tmp/new.json
+            if ! cmp -s /tmp/old.json /tmp/new.json; then
+              changed=1
+              git add "$f"
+            fi
+          done
+
+          if [ "$changed" -eq 0 ]; then
             echo "no material change — skipping commit"
           else
-            git add predictions.json
-            git commit -m "refresh predictions $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "refresh league forecasts $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
