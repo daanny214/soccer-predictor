@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useContext,
@@ -22,6 +23,10 @@ export function useLiveMatches(): Map<string, LiveMatch> {
  * first client render always agree. */
 export function LiveProvider({ children }: { children: ReactNode }) {
   const [matches, setMatches] = useState<Map<string, LiveMatch>>(new Map());
+  // The provider is mounted once in the root layout, so the league comes from
+  // the URL — first path segment. Off a league page this is not a slug and
+  // fetchLive polls nothing, rather than hitting all eight scoreboards.
+  const league = usePathname().split("/")[1] ?? "";
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
@@ -30,7 +35,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
     const tick = async () => {
       if (!document.hidden) {
         try {
-          const next = await fetchLive();
+          const next = await fetchLive(league);
           if (!cancelled) setMatches(next);
         } catch {
           // feed unavailable — keep whatever we had
@@ -52,7 +57,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, []);
+  }, [league]);
 
   return (
     <LiveContext.Provider value={matches}>{children}</LiveContext.Provider>

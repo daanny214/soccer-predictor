@@ -1,6 +1,4 @@
-import { FIFA_CODES } from "./format";
-
-/** Client-side livescore feed: ESPN's public World Cup scoreboard.
+/** Client-side livescore feed: ESPN's public league scoreboards.
  * Display-only — model probabilities stay pre-match (see /how-it-works). */
 
 export interface LiveMatch {
@@ -11,19 +9,101 @@ export interface LiveMatch {
   clock: string;
 }
 
-const CODE_TO_TEAM: Record<string, string> = Object.fromEntries(
-  Object.entries(FIFA_CODES).map(([team, code]) => [code, team])
-);
+/** Our league slug -> ESPN's competition code. */
+const ESPN_LEAGUE: Record<string, string> = {
+  "premier-league": "eng.1",
+  "la-liga": "esp.1",
+  "serie-a": "ita.1",
+  bundesliga: "ger.1",
+  "ligue-1": "fra.1",
+  eredivisie: "ned.1",
+  "primeira-liga": "por.1",
+  "super-lig": "tur.1",
+};
 
-/** ESPN display names that differ from our canonical (martj42) spellings. */
-const NAME_ALIASES: Record<string, string> = {
-  Czechia: "Czech Republic",
-  "Bosnia-Herzegovina": "Bosnia and Herzegovina",
-  "Türkiye": "Turkey",
-  "Côte d'Ivoire": "Ivory Coast",
-  "Cabo Verde": "Cape Verde",
-  "Congo DR": "DR Congo",
-  USA: "United States",
+/** ESPN display name -> our canonical (football-data) spelling.
+ *
+ * football-data abbreviates heavily and ESPN spells clubs out, so almost no
+ * league matches on name alone. Only the names that actually differ are
+ * listed; anything absent is already identical on both sides. Verified to
+ * cover all 150 teams across the eight leagues, with no two mapping to the
+ * same club. */
+const ESPN_TO_TEAM: Record<string, string> = {
+  // Premier League
+  "AFC Bournemouth": "Bournemouth",
+  "Brighton & Hove Albion": "Brighton",
+  "Coventry City": "Coventry",
+  "Hull City": "Hull",
+  "Ipswich Town": "Ipswich",
+  "Leeds United": "Leeds",
+  "Manchester City": "Man City",
+  "Manchester United": "Man United",
+  "Newcastle United": "Newcastle",
+  "Nottingham Forest": "Nott'm Forest",
+  "Tottenham Hotspur": "Tottenham",
+  // La Liga
+  Alavés: "Alaves",
+  "Athletic Club": "Ath Bilbao",
+  "Atlético Madrid": "Ath Madrid",
+  "Real Betis": "Betis",
+  "Celta Vigo": "Celta",
+  Espanyol: "Espanol",
+  Deportivo: "La Coruna",
+  Málaga: "Malaga",
+  "Racing Santander": "Santander",
+  "Real Sociedad": "Sociedad",
+  "Rayo Vallecano": "Vallecano",
+  // Serie A
+  Internazionale: "Inter",
+  "AC Milan": "Milan",
+  "AS Roma": "Roma",
+  // Bundesliga
+  "FC Augsburg": "Augsburg",
+  "Borussia Dortmund": "Dortmund",
+  "Eintracht Frankfurt": "Ein Frankfurt",
+  "SV Elversberg": "Elversberg",
+  "FC Cologne": "FC Koln",
+  "SC Freiburg": "Freiburg",
+  "Hamburg SV": "Hamburg",
+  "TSG Hoffenheim": "Hoffenheim",
+  "Bayer Leverkusen": "Leverkusen",
+  "Borussia Mönchengladbach": "M'gladbach",
+  "SC Paderborn 07": "Paderborn",
+  "VfB Stuttgart": "Stuttgart",
+  "1. FC Union Berlin": "Union Berlin",
+  // Ligue 1
+  "AJ Auxerre": "Auxerre",
+  "Le Havre AC": "Le Havre",
+  "AS Monaco": "Monaco",
+  "Paris Saint-Germain": "Paris SG",
+  "Stade Rennais": "Rennes",
+  // Eredivisie
+  "Ajax Amsterdam": "Ajax",
+  "SC Cambuur": "Cambuur",
+  "ADO Den Haag": "Den Haag",
+  "Feyenoord Rotterdam": "Feyenoord",
+  "Fortuna Sittard": "For Sittard",
+  "FC Groningen": "Groningen",
+  "NEC Nijmegen": "Nijmegen",
+  "FC Twente": "Twente",
+  "FC Utrecht": "Utrecht",
+  "PEC Zwolle": "Zwolle",
+  // Primeira Liga
+  "Académico de Viseu": "Academico Viseu",
+  "FC Famalicao": "Famalicao",
+  "Vitória de Guimaraes": "Guimaraes",
+  "C.D. Nacional": "Nacional",
+  "FC Porto": "Porto",
+  Braga: "Sp Braga",
+  "Sporting CP": "Sp Lisbon",
+  // Süper Lig
+  "Amed SFK": "Amedspor",
+  "Istanbul Basaksehir": "Buyuksehyr",
+  "Çorum FK": "Corum",
+  "Erzurum BB": "Erzurumspor",
+  "Gaziantep FK": "Gaziantep",
+  Goztepe: "Goztep",
+  "Caykur Rizespor": "Rizespor",
 };
 
 interface EspnTeam {
@@ -32,33 +112,36 @@ interface EspnTeam {
 }
 
 function canonical(team: EspnTeam): string | null {
-  const byCode = team.abbreviation && CODE_TO_TEAM[team.abbreviation];
-  if (byCode) return byCode;
-  const name = team.displayName ?? "";
-  if (NAME_ALIASES[name]) return NAME_ALIASES[name];
-  return name in FIFA_CODES ? name : null;
+  const name = team.displayName;
+  if (!name) return null;
+  // Unlisted names already match ours; an unknown club simply finds no
+  // fixture to attach to, which is the same as having no live score.
+  return ESPN_TO_TEAM[name] ?? name;
 }
 
 export function liveKey(home: string, away: string): string {
   return `${home}|${away}`;
 }
 
-const TOURNAMENT_END = Date.UTC(2026, 6, 21); // stop polling after Jul 21
-
 function yyyymmdd(d: Date): string {
   return d.toISOString().slice(0, 10).replace(/-/g, "");
 }
 
-export async function fetchLive(): Promise<Map<string, LiveMatch>> {
+/** Live scores for one league. Unknown slugs return an empty map, so pages
+ * outside a league (the picker, /how-it-works) simply poll nothing. */
+export async function fetchLive(
+  leagueSlug: string,
+): Promise<Map<string, LiveMatch>> {
   const out = new Map<string, LiveMatch>();
-  const now = Date.now();
-  if (now > TOURNAMENT_END) return out;
+  const code = ESPN_LEAGUE[leagueSlug];
+  if (!code) return out;
 
   // yesterday..tomorrow UTC: covers timezone spans and late finishes
+  const now = Date.now();
   const from = yyyymmdd(new Date(now - 86_400_000));
   const to = yyyymmdd(new Date(now + 86_400_000));
   const url =
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/" +
+    `https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/` +
     `scoreboard?dates=${from}-${to}&limit=100`;
 
   const resp = await fetch(url, { cache: "no-store" });
