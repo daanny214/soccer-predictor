@@ -2,9 +2,14 @@
 
 > **Working title.** Rename/brand later (candidates: *BracketIQ*, *KickOdds*, *GroupStage*, *ElevenPredict*).
 
-**Status:** Spec / pre-build
+**Status:** 📦 historical — this is the *World Cup* specification, delivered
+in full and then superseded. The project now forecasts eight European club
+leagues; see [LEAGUE_PIVOT_PLAN.md](LEAGUE_PIVOT_PLAN.md) for what changed
+and the [README](../README.md) for what the project is today. Kept because
+the modelling decisions here (Elo, Dixon-Coles, calibration, the honesty
+rules) all carried over.
 **Owner:** Daniel
-**Last updated:** 2026-06-11
+**Last updated:** 2026-06-11 — superseded 2026-09
 
 ---
 

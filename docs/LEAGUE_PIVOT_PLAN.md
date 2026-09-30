@@ -1,8 +1,17 @@
 # Pivot Plan: World Cup → Club Leagues
 
-**Status:** planning — not started
+**Status:** ✅ done — shipped September 2026. Kept as the record of what
+changed and why; it is history now, not a to-do list.
 **Goal:** point the existing engine at a club league (Premier League, La Liga, etc.)
 and forecast the **final league table** instead of a knockout trophy.
+
+**How it landed:** eight leagues rather than one — Premier League, La Liga,
+Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Süper Lig. The
+engine forecasts the season being played, rebuilt daily by CI. Two things
+this plan did not anticipate: football-data publishes results but not
+schedules, so the remaining fixtures are derived from the round-robin, and
+`live_results.py` was not adapted — live scores are fetched client-side from
+ESPN's league scoreboards instead, and are display-only.
 
 The World Cup 2026 is over and the engine called it correctly (predicted Spain,
 Spain won). Rather than let the project go dormant, we repurpose the same

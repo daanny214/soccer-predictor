@@ -1,5 +1,14 @@
 # Web Build Plan — World Cup → Club League
 
+**Status:** ✅ built — the league site is live at dannystats.vercel.app.
+Kept as the record of the engine/web contract, not as work outstanding.
+
+**One correction to what follows:** the site does not read a single
+`predictions.json`. It reads one file per league —
+`web/src/data/<slug>.json` — plus an `index.json` listing them, so the
+league picker and nav can load without pulling every league's data into the
+browser. The shape of each file is otherwise as described here.
+
 **For:** the web developer. **Scope:** everything under `web/`. You never
 touch the Python engine.
 
