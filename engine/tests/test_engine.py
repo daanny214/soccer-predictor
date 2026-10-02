@@ -13,6 +13,16 @@ import simulate
 from fixtures_2026 import GROUPS, ROUND_OF_32, validate
 
 
+# The World Cup dataset (engine/data/results.csv) is gitignored and downloaded
+# on demand, so it is absent on a fresh checkout. Tests that read it skip rather
+# than fail: the league refresh never touches it, and CI has no reason to pull
+# 3.6 MB of international results just to exercise the dormant World Cup engine.
+needs_wc_dataset = pytest.mark.skipif(
+    not elo.RESULTS_CSV.exists(),
+    reason="engine/data/results.csv absent (World Cup dataset, fetched on demand)",
+)
+
+
 # --- Elo ------------------------------------------------------------------
 
 def test_expected_score_symmetry():
@@ -86,6 +96,7 @@ def test_even_match_is_symmetric(model):
 
 # --- Fixtures encoding ----------------------------------------------------
 
+@needs_wc_dataset
 def test_structure_matches_dataset():
     summary = validate()
     assert summary["problems"] == []
@@ -160,6 +171,7 @@ def test_completed_knockout_forces_real_winner():
     assert probs[1] == 1.0
 
 
+@needs_wc_dataset
 def test_undecided_knockout_still_uses_model():
     df = elo.load_results()
     ratings, train = elo.replay(df, collect_from="2015-01-01")
@@ -184,6 +196,7 @@ def test_stage_for_date_windows():
     assert build.stage_for_date("2026-07-19T19:00Z") == "final"
 
 
+@needs_wc_dataset
 def test_no_knockouts_means_unchanged_behaviour():
     """Regression: during the group stage (empty knockout feed) the
     forecast must be identical to the pre-conditioning engine."""
@@ -195,6 +208,7 @@ def test_no_knockouts_means_unchanged_behaviour():
     assert base == conditioned
 
 
+@needs_wc_dataset
 def test_small_simulation_is_coherent():
     df = elo.load_results()
     ratings, train = elo.replay(df, collect_from="2015-01-01")
