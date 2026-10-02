@@ -256,3 +256,109 @@ def test_log_loss_does_not_blow_up_on_a_zero():
     poison the whole average — it has to be clipped."""
     y = np.array([2])
     assert np.isfinite(baseline.log_loss(np.array([[0.5, 0.5, 0.0]]), y))
+
+
+# --- Remaining-fixture derivation -----------------------------------------
+# football-data publishes results, not schedules, so every upcoming fixture on
+# the site is reconstructed from what the round-robin still owes. If this is
+# wrong the whole season forecast is wrong, and nothing else would notice.
+
+import build_league  # noqa: E402
+
+_CFG = LEAGUES["E0"]
+
+
+def _part_season(n_teams=10, n_played=20):
+    """A season in progress: the first n_played pairings of a double
+    round-robin, in a frame shaped like the real loader's output."""
+    teams = [f"T{i:02d}" for i in range(n_teams)]
+    pairs = [(h, a) for h in teams for a in teams if h != a][:n_played]
+    return pd.DataFrame([
+        {"date": pd.Timestamp("2026-08-15") + pd.Timedelta(days=i),
+         "league": "E0", "season": "2026/27", "season_start": 2026,
+         "home": h, "away": a, "home_goals": 1, "away_goals": 0,
+         "played": True, "matchday": i // (n_teams // 2) + 1,
+         "date_estimated": False}
+        for i, (h, a) in enumerate(pairs)
+    ])
+
+
+def test_derived_plus_played_is_the_whole_round_robin():
+    played = _part_season(n_teams=10, n_played=20)
+    rest = build_league._remaining_fixtures(played, _CFG, 2)
+    assert len(played) + len(rest) == 10 * 9          # every ordered pair, once
+
+
+def test_no_fixture_is_scheduled_twice():
+    played = _part_season()
+    rest = build_league._remaining_fixtures(played, _CFG, 2)
+    pairs = [(r.home, r.away) for r in rest.itertuples()]
+    assert len(pairs) == len(set(pairs))
+
+
+def test_already_played_pairings_are_not_repeated():
+    played = _part_season()
+    rest = build_league._remaining_fixtures(played, _CFG, 2)
+    done = {(r.home, r.away) for r in played.itertuples()}
+    assert not done & {(r.home, r.away) for r in rest.itertuples()}
+
+
+def test_every_team_meets_every_other_home_and_away():
+    played = _part_season()
+    rest = build_league._remaining_fixtures(played, _CFG, 2)
+    both = {(r.home, r.away) for r in played.itertuples()}
+    both |= {(r.home, r.away) for r in rest.itertuples()}
+    teams = sorted(set(played.home) | set(played.away))
+    assert both == {(h, a) for h in teams for a in teams if h != a}
+    assert not any(h == a for h, a in both)          # nobody plays themselves
+
+
+def test_a_team_plays_at_most_once_per_matchday():
+    played = _part_season()
+    rest = build_league._remaining_fixtures(played, _CFG, 2)
+    for md, group in rest.groupby("matchday"):
+        sides = list(group.home) + list(group.away)
+        assert len(sides) == len(set(sides)), f"matchday {md} double-books a team"
+
+
+def test_matchdays_continue_from_the_season_so_far():
+    played = _part_season()
+    rest = build_league._remaining_fixtures(played, _CFG, start_matchday=7)
+    assert rest.matchday.min() == 8
+    assert rest.matchday.is_monotonic_increasing
+
+
+def test_derived_dates_are_flagged_as_estimates():
+    """The pairings are exact; the dates are not. If this flag is lost the
+    site presents a guess in the same typeface as a confirmed kickoff."""
+    rest = build_league._remaining_fixtures(_part_season(), _CFG, 2)
+    assert rest.date_estimated.all()
+    assert not rest.played.any()
+
+
+def test_derived_dates_stay_inside_the_season():
+    """Spacing them a week apart overran into a month with no football."""
+    played = _part_season()
+    rest = build_league._remaining_fixtures(played, _CFG, 2)
+    assert rest.date.min() > played.date.max()
+    assert rest.date.max() <= pd.Timestamp("2027-06-01")
+
+
+def test_a_finished_season_owes_nothing():
+    played = _part_season(n_teams=10, n_played=90)       # 10*9, all of it
+    assert len(build_league._remaining_fixtures(played, _CFG, 18)) == 0
+
+
+def test_an_implausible_division_is_rejected():
+    """Better to fail the build than to publish a table with a team missing."""
+    with pytest.raises(ValueError):
+        build_league._remaining_fixtures(_part_season(n_teams=11, n_played=20), _CFG, 2)
+    with pytest.raises(ValueError):
+        build_league._remaining_fixtures(_part_season(n_teams=4, n_played=6), _CFG, 2)
+
+
+def test_division_size_comes_from_the_data_not_the_config():
+    """The Super Lig went 20 -> 18 and the config said 20. The data wins."""
+    played = _part_season(n_teams=18, n_played=40)
+    rest = build_league._remaining_fixtures(played, LEAGUES["E0"], 2)   # cfg says 20
+    assert len(played) + len(rest) == 18 * 17
