@@ -600,3 +600,105 @@ def test_committed_league_files_match_the_contract(path):
     assert FIXTURE_FIELDS <= set(payload["fixtures"][0])
     assert FORECAST_FIELDS <= set(payload["season"]["teams"][0])
     assert BACKTEST_FIELDS <= set(payload["backtest"])
+
+
+# --- ML features: no leakage ----------------------------------------------
+# The benchmark's whole claim is that the model is scored out of sample. If a
+# feature sees its own match, the scores are flattering fiction and nothing
+# about the output would look wrong.
+
+import features as feat  # noqa: E402
+
+
+def _fixture_run(n_teams=6, rounds=4, seed=1):
+    rng = np.random.default_rng(seed)
+    teams = [f"T{i}" for i in range(n_teams)]
+    pairs = [(h, a) for h in teams for a in teams if h != a][: n_teams * rounds]
+    rows = [{
+        "date": pd.Timestamp("2024-08-10") + pd.Timedelta(days=7 * i),
+        "league": "E0", "season_start": 2024,
+        "home": h, "away": a,
+        "home_goals": int(rng.integers(0, 4)), "away_goals": int(rng.integers(0, 4)),
+    } for i, (h, a) in enumerate(pairs)]
+    rated, _ = club_ratings.add_ratings(pd.DataFrame(rows))
+    return rated.reset_index(drop=True)
+
+
+def test_a_match_never_sees_its_own_result():
+    """Flip one match's score. Its OWN features must not move — only matches
+    after it may. This is the property the out-of-sample claim rests on."""
+    m = _fixture_run()
+    base, _, _ = feat.build_features(m)
+
+    target = len(m) // 2
+    flipped = m.copy()
+    flipped.loc[target, "home_goals"] = 9        # a result nothing could ignore
+    flipped.loc[target, "away_goals"] = 0
+    after, _, _ = feat.build_features(flipped)
+
+    pd.testing.assert_series_equal(
+        base.iloc[target], after.iloc[target], check_names=False)
+
+
+def test_a_changed_result_does_reach_later_matches():
+    """Guards the test above from being vacuous: if features ignored history
+    entirely, 'own result invisible' would pass for the wrong reason."""
+    m = _fixture_run()
+    base, _, _ = feat.build_features(m)
+    flipped = m.copy()
+    flipped.loc[0, "home_goals"] = 9
+    flipped.loc[0, "away_goals"] = 0
+    after, _, _ = feat.build_features(flipped)
+    assert not base.equals(after), "features appear not to use history at all"
+
+
+def test_a_teams_first_match_has_no_form():
+    """Nothing precedes it, so form must be absent rather than invented."""
+    m = _fixture_run()
+    f, _, _ = feat.build_features(m)
+    first = m.index[(m.home == m.home.iat[0])][0]
+    assert np.isnan(f.home_form.iat[first])
+
+
+def test_form_averages_only_earlier_matches():
+    m = _fixture_run()
+    f, _, _ = feat.build_features(m)
+    team = m.home.iat[0]
+
+    earlier_points = []
+    for row in m.itertuples():
+        if row.home == team or row.away == team:
+            gf, ga = ((row.home_goals, row.away_goals) if row.home == team
+                      else (row.away_goals, row.home_goals))
+            pts = 3 if gf > ga else 0 if gf < ga else 1
+            idx = row.Index
+            if idx > 0 and (m.home.iat[idx] == team) and earlier_points:
+                want = np.mean(earlier_points[-feat.WINDOW:])
+                assert f.home_form.iat[idx] == pytest.approx(want)
+            earlier_points.append(pts)
+
+
+def test_feature_matrix_matches_the_declared_columns():
+    m = _fixture_run()
+    f, y, out = feat.build_features(m)
+    assert list(f.columns) == feat.FEATURES
+    assert len(f) == len(y) == len(out) == len(m)
+
+
+def test_labels_encode_the_outcome():
+    m = _fixture_run()
+    _, y, out = feat.build_features(m)
+    for i, row in enumerate(out.itertuples()):
+        expected = (0 if row.home_goals > row.away_goals
+                    else 2 if row.home_goals < row.away_goals else 1)
+        assert y[i] == expected
+
+
+def test_rest_days_are_capped():
+    """An uncapped gap (a promoted side's summer) would dwarf every other
+    feature's scale."""
+    m = _fixture_run()
+    f, _, _ = feat.build_features(m)
+    rest = pd.concat([f.home_rest, f.away_rest]).dropna()
+    assert rest.max() <= 14
+    assert (rest >= 0).all()
