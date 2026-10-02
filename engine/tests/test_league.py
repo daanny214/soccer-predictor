@@ -471,3 +471,132 @@ def test_every_team_appears_exactly_once():
     assert len(fc) == 8
     assert fc.team.is_unique
     assert set(fc.team) == set(games.home) | set(games.away)
+
+
+# --- The engine/web contract ----------------------------------------------
+# predictions/<slug>.json is the entire interface to the site. If the engine
+# drops a field, the build stays green and the page breaks in the browser —
+# so the shape is asserted here, against web/src/lib/types.ts.
+
+import json  # noqa: E402
+import tempfile  # noqa: E402
+
+FIXTURE_FIELDS = {
+    "id", "matchday", "date", "venue", "neutral", "home", "away", "probs",
+    "lambdas", "goals", "double_chance", "team_goals", "clean_sheet",
+    "win_to_nil", "draw_no_bet", "handicap", "total_goals_dist", "score_grid",
+    "scorelines", "confidence", "rationale",
+}
+FORECAST_FIELDS = {"team", "win_title", "top4", "top6", "relegation",
+                   "exp_points", "exp_rank"}
+BACKTEST_FIELDS = {"tournament_tested", "n_matches", "brier", "log_loss",
+                   "brier_uniform_baseline", "brier_base_rate_baseline",
+                   "calibration"}
+CONFIDENCE = {"close_match", "slight_favourite", "clear_favourite",
+              "strong_favourite"}
+
+
+@pytest.fixture(scope="module")
+def built():
+    """One synthetic league through the real build, start to finish."""
+    rng = np.random.default_rng(0)
+    teams = [f"T{i:02d}" for i in range(10)]
+    rows = []
+    for season in (2024, 2025, 2026):
+        pairs = [(h, a) for h in teams for a in teams if h != a]
+        if season == 2026:
+            pairs = pairs[:20]                      # season in progress
+        for i, (h, a) in enumerate(pairs):
+            rows.append({
+                "date": pd.Timestamp(f"{season}-08-15") + pd.Timedelta(days=i),
+                "time": "15:00", "league": "E0", "league_name": "Premier League",
+                "season": f"{season}/{(season + 1) % 100:02d}", "season_start": season,
+                "home": h, "away": a,
+                "home_goals": int(rng.integers(0, 4)),
+                "away_goals": int(rng.integers(0, 4)),
+            })
+    rated, finals = club_ratings.add_ratings(pd.DataFrame(rows))
+    with tempfile.TemporaryDirectory() as d:
+        payload, _ = build_league.build_league(
+            "E0", 2026, matches=rated, market_model=_M, backtest_model=_M,
+            live_ratings=finals["E0"], out_dir=Path(d))
+    return payload
+
+
+def test_payload_has_every_block_the_site_reads(built):
+    assert set(built) >= {"generated_at", "model_version", "league", "ratings",
+                          "fixtures", "season", "backtest"}
+    assert set(built["league"]) >= {"code", "slug", "name", "country"}
+    assert set(built["season"]) >= {"simulations", "teams", "table"}
+
+
+def test_every_fixture_carries_every_field(built):
+    for f in built["fixtures"]:
+        assert FIXTURE_FIELDS <= set(f), FIXTURE_FIELDS - set(f)
+        assert f["confidence"] in CONFIDENCE
+        assert set(f["probs"]) == {"home", "draw", "away"}
+        assert sum(f["probs"].values()) == pytest.approx(1.0, abs=0.02)
+
+
+def test_only_played_fixtures_carry_a_result(built):
+    played = [f for f in built["fixtures"] if "result" in f]
+    assert played, "a season in progress must have some results"
+    assert len(played) < len(built["fixtures"]), "and some still to come"
+    for f in played:
+        assert set(f["result"]) == {"home_score", "away_score"}
+    for f in built["fixtures"]:
+        if "result" not in f:
+            assert f.get("date_estimated") is True
+
+
+def test_score_grid_is_a_distribution(built):
+    for f in built["fixtures"][:5]:
+        grid = np.array(f["score_grid"])
+        assert grid.ndim == 2
+        assert (grid >= 0).all()
+        assert grid.sum() <= 1.0 + 1e-6
+        assert len(f["total_goals_dist"]) >= 5
+
+
+def test_every_team_has_a_full_season_forecast(built):
+    teams = {r["team"] for r in built["ratings"]}
+    for t in built["season"]["teams"]:
+        assert FORECAST_FIELDS <= set(t)
+        for k in ("win_title", "top4", "top6", "relegation"):
+            assert 0.0 <= t[k] <= 1.0, (t["team"], k, t[k])
+    assert {t["team"] for t in built["season"]["teams"]} == teams
+
+
+def test_backtest_block_is_complete(built):
+    bt = built["backtest"]
+    assert BACKTEST_FIELDS <= set(bt)
+    assert bt["n_matches"] > 0
+    assert bt["calibration"]
+    for point in bt["calibration"]:
+        assert {"bucket", "predicted", "actual"} <= set(point)
+
+
+def test_ids_are_unique(built):
+    ids = [f["id"] for f in built["fixtures"]]
+    assert len(ids) == len(set(ids))
+
+
+# --- The data actually committed for the site -----------------------------
+
+DATA_DIR = Path(__file__).parent.parent.parent / "web" / "src" / "data"
+
+
+@pytest.mark.skipif(not DATA_DIR.exists(), reason="site data not present")
+@pytest.mark.parametrize("path", sorted(DATA_DIR.glob("*.json")))
+def test_committed_league_files_match_the_contract(path):
+    payload = json.loads(path.read_text())
+    if path.name == "index.json":
+        assert {"generated_at", "model_version", "leagues"} <= set(payload)
+        for lg in payload["leagues"]:
+            assert {"code", "slug", "name", "country"} <= set(lg)
+        return
+    assert set(payload) >= {"generated_at", "model_version", "league",
+                            "ratings", "fixtures", "season", "backtest"}
+    assert FIXTURE_FIELDS <= set(payload["fixtures"][0])
+    assert FORECAST_FIELDS <= set(payload["season"]["teams"][0])
+    assert BACKTEST_FIELDS <= set(payload["backtest"])
