@@ -362,3 +362,112 @@ def test_division_size_comes_from_the_data_not_the_config():
     played = _part_season(n_teams=18, n_played=40)
     rest = build_league._remaining_fixtures(played, LEAGUES["E0"], 2)   # cfg says 20
     assert len(played) + len(rest) == 18 * 17
+
+
+# --- Season Monte Carlo ---------------------------------------------------
+# The title / top-four / relegation numbers the site leads with.
+
+import simulate_season  # noqa: E402
+
+
+def _season(n_teams=6, played_frac=0.5, seed=0):
+    """A part-played season: real results in the first half, the rest open."""
+    rng = np.random.default_rng(seed)
+    teams = [f"T{i}" for i in range(n_teams)]
+    pairs = [(h, a) for h in teams for a in teams if h != a]
+    cut = int(len(pairs) * played_frac)
+    rows = []
+    for i, (h, a) in enumerate(pairs):
+        done = i < cut
+        rows.append({
+            "home": h, "away": a, "played": done,
+            "home_goals": int(rng.integers(0, 4)) if done else 0,
+            "away_goals": int(rng.integers(0, 4)) if done else 0,
+        })
+    return pd.DataFrame(rows), {t: 1500.0 for t in teams}
+
+
+def _points_so_far(games):
+    pts = {t: 0 for t in set(games.home) | set(games.away)}
+    for g in games[games.played].itertuples():
+        if g.home_goals > g.away_goals:
+            pts[g.home] += 3
+        elif g.home_goals < g.away_goals:
+            pts[g.away] += 3
+        else:
+            pts[g.home] += 1; pts[g.away] += 1
+    return pts
+
+
+def test_played_results_are_banked_not_resimulated():
+    """Points already won carry into every simulation unchanged. With nothing
+    left to play the forecast must reproduce the real table exactly — if the
+    played matches were re-rolled instead, it would drift off it."""
+    games, ratings = _season(played_frac=1.0)
+    fc = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=1, n=200)
+    real = _points_so_far(games)
+    for r in fc.itertuples():
+        assert r.exp_points == pytest.approx(real[r.team], abs=0.01)
+
+
+def test_a_completed_season_has_no_uncertainty_left():
+    games, ratings = _season(played_frac=1.0)
+    fc = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=1, n=200)
+    assert fc.win_title.max() == pytest.approx(1.0)
+    assert (fc.win_title > 0).sum() == 1          # exactly one champion
+
+
+def test_exactly_one_team_wins_each_simulation():
+    games, ratings = _season()
+    fc = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=1, n=500)
+    assert fc.win_title.sum() == pytest.approx(1.0, abs=0.01)
+
+
+def test_relegation_probabilities_fill_the_available_places():
+    games, ratings = _season(n_teams=6)
+    for places in (1, 2, 3):
+        fc = simulate_season.simulate_table(
+            games, ratings, _M, 60.0, relegation=places, n=500)
+        assert fc.relegation.sum() == pytest.approx(places, abs=0.02)
+
+
+def test_finishing_positions_nest():
+    """Winning the league is a subset of finishing top four, which is a
+    subset of top six. A ranking bug breaks that ordering."""
+    games, ratings = _season(n_teams=8)
+    fc = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=2, n=500)
+    for r in fc.itertuples():
+        assert r.win_title <= r.top4 + 1e-9 <= r.top6 + 1e-9
+
+
+def test_expected_points_never_fall_below_points_already_won():
+    games, ratings = _season()
+    banked = _points_so_far(games)
+    fc = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=1, n=500)
+    for r in fc.itertuples():
+        assert r.exp_points >= banked[r.team] - 0.01
+
+
+def test_a_stronger_side_is_favoured():
+    games, ratings = _season(played_frac=0.0)
+    ratings["T0"] = 1900.0                        # clearly the best side
+    fc = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=1, n=500)
+    best = fc.sort_values("win_title", ascending=False).iloc[0]
+    assert best.team == "T0"
+    assert best.win_title > 0.5
+
+
+def test_same_seed_gives_the_same_forecast():
+    """The published numbers have to be reproducible from the committed data."""
+    games, ratings = _season()
+    a = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=1, n=300, seed=7)
+    b = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=1, n=300, seed=7)
+    pd.testing.assert_frame_equal(a, b)
+
+
+def test_every_team_appears_exactly_once():
+    games, ratings = _season(n_teams=8)
+    fc = simulate_season.simulate_table(games, ratings, _M, 60.0, relegation=2, n=200)
+    assert len(fc) == 8
+    assert fc.team.is_unique
+    assert set(fc.team) == set(games.home) | set(games.away)
