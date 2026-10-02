@@ -79,7 +79,10 @@ def test_combined_cache_expires():
 
 import pandas as pd  # noqa: E402
 
+import numpy as np  # noqa: E402
+
 import ratings as club_ratings  # noqa: E402
+from leagues import LEAGUES  # noqa: E402
 
 
 def _matches(rows, league="E0"):
@@ -170,3 +173,86 @@ def test_each_league_is_its_own_rating_pool():
     assert set(finals) == {"E0", "SP1"}
     assert set(finals["E0"]) == {"A", "B"}
     assert set(finals["SP1"]) == {"X", "Y"}
+
+
+# --- Dixon-Coles baseline -------------------------------------------------
+
+import baseline  # noqa: E402
+import match_model  # noqa: E402
+
+_M = match_model.MatchModel(a=0.18, b=0.75, rho=-0.05)
+
+
+def test_predict_probs_survives_a_filtered_frame():
+    """Regression: probabilities were written by index LABEL into a
+    positional array. On a fresh 0..n-1 frame the two coincide and all is
+    well; filter the frame first — the obvious thing to do — and it either
+    runs off the end or silently lands on the wrong rows."""
+    df = pd.DataFrame({"league": ["E0"] * 6,
+                       "elo_diff": [0.0, 50, -50, 100, -100, 25]})
+    tail = df.iloc[3:].copy()                      # index 3,4,5 — not 0,1,2
+    got = baseline.predict_probs(tail, {"E0": _M}).p_home.to_numpy()
+    want = _M.predict_batch(tail.elo_diff.to_numpy())[:, 0]
+    assert got == pytest.approx(want)
+
+
+def test_predict_probs_keeps_each_league_on_its_own_rows():
+    """Two leagues interleaved: a row must get its own league's model, not
+    whichever one happened to be processed last."""
+    df = pd.DataFrame({
+        "league": ["E0", "SP1", "E0", "SP1"],
+        "elo_diff": [100.0, 100.0, -100.0, -100.0],
+    })
+    strong, weak = _M, match_model.MatchModel(a=0.30, b=0.60, rho=-0.02)
+    out = baseline.predict_probs(df, {"E0": strong, "SP1": weak})
+    for i, code in enumerate(df.league):
+        model = strong if code == "E0" else weak
+        assert out.p_home.iat[i] == pytest.approx(
+            model.predict_batch(np.array([df.elo_diff.iat[i]]))[0, 0])
+
+
+def test_probabilities_sum_to_one():
+    df = pd.DataFrame({"league": ["E0"] * 4, "elo_diff": [-300.0, 0, 120, 400]})
+    out = baseline.predict_probs(df, {"E0": _M})
+    total = out.p_home + out.p_draw + out.p_away
+    assert total.to_numpy() == pytest.approx(1.0)
+
+
+def test_fit_baselines_gives_every_league_its_own_model():
+    m = pd.concat([
+        _matches([("2020-08-01", 2020, "A", "B", 2, 1),
+                  ("2020-08-08", 2020, "B", "A", 0, 0)], league="E0"),
+        _matches([("2020-08-01", 2020, "X", "Y", 3, 2),
+                  ("2020-08-08", 2020, "Y", "X", 1, 1)], league="SP1"),
+    ], ignore_index=True)
+    rated, _ = club_ratings.add_ratings(m)
+    models = baseline.fit_baselines(rated)
+    assert set(models) == {"E0", "SP1"}
+    assert models["E0"] is not models["SP1"]
+
+
+def test_train_frame_uses_the_league_home_advantage():
+    """Home advantage is per league. Picking up the wrong one skews every
+    price in that division."""
+    rated, _ = club_ratings.add_ratings(
+        _matches([("2020-08-01", 2020, "A", "B", 1, 0)], league="E0"))
+    assert baseline._train_frame(rated).home_adv.iat[0] == LEAGUES["E0"].home_adv
+
+
+# --- Scoring (the published track record) ---------------------------------
+
+def test_brier_rewards_confidence_only_when_right():
+    y = np.array([0, 0])
+    certain_right = np.array([[1.0, 0, 0], [1.0, 0, 0]])
+    certain_wrong = np.array([[0.0, 0, 1.0], [0.0, 0, 1.0]])
+    hedged = np.array([[1 / 3, 1 / 3, 1 / 3]] * 2)
+    assert baseline.multiclass_brier(certain_right, y) == pytest.approx(0.0)
+    assert baseline.multiclass_brier(certain_wrong, y) == pytest.approx(2.0)
+    assert 0 < baseline.multiclass_brier(hedged, y) < 2.0
+
+
+def test_log_loss_does_not_blow_up_on_a_zero():
+    """A model that assigns 0 to what happened would give infinite loss and
+    poison the whole average — it has to be clipped."""
+    y = np.array([2])
+    assert np.isfinite(baseline.log_loss(np.array([[0.5, 0.5, 0.0]]), y))

@@ -38,7 +38,11 @@ def predict_probs(matches: pd.DataFrame,
     ph = np.empty(len(matches)); pd_ = np.empty(len(matches)); pa = np.empty(len(matches))
     for code, g in matches.groupby("league", sort=False):
         probs = models[code].predict_batch(g["elo_diff"].to_numpy())  # (n,3)
-        idx = g.index.to_numpy()
+        # Positions, not index labels: the two only coincide on a fresh
+        # 0..n-1 index. Filter the frame first — the obvious thing to do —
+        # and label indexing either runs off the end or, worse, writes a
+        # league's probabilities onto another league's rows.
+        idx = matches.index.get_indexer(g.index)
         ph[idx], pd_[idx], pa[idx] = probs[:, 0], probs[:, 1], probs[:, 2]
     out = matches.copy()
     out["p_home"], out["p_draw"], out["p_away"] = ph, pd_, pa
