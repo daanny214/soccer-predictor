@@ -73,3 +73,100 @@ def test_combined_cache_expires():
     pin every later build to the matchday of the first one."""
     assert league_data.CACHE_TTL > 0
     assert league_data.CACHE_TTL <= 24 * 3600
+
+
+# --- Club Elo replay ------------------------------------------------------
+
+import pandas as pd  # noqa: E402
+
+import ratings as club_ratings  # noqa: E402
+
+
+def _matches(rows, league="E0"):
+    """Build the minimal frame _replay_one needs: one row per played match."""
+    return pd.DataFrame([
+        {"date": pd.Timestamp(d), "league": league, "season_start": s,
+         "home": h, "away": a, "home_goals": hg, "away_goals": ag}
+        for d, s, h, a, hg, ag in rows
+    ])
+
+
+def test_recorded_ratings_are_pre_match():
+    """home_elo/away_elo must be the ratings BEFORE the result is applied.
+    If a match ever saw its own outcome, every backtest score is fiction."""
+    g, _ = club_ratings._replay_one(_matches([
+        ("2020-08-01", 2020, "A", "B", 5, 0),
+    ]))
+    assert g.home_elo.iat[0] == club_ratings.START
+    assert g.away_elo.iat[0] == club_ratings.START
+
+
+def test_elo_updates_are_zero_sum():
+    g, final = club_ratings._replay_one(_matches([
+        ("2020-08-01", 2020, "A", "B", 2, 0),
+    ]))
+    moved = final["A"] - club_ratings.START
+    assert moved > 0                                   # winner gains
+    assert final["B"] - club_ratings.START == pytest.approx(-moved)
+
+
+def test_rating_total_is_conserved_within_a_season():
+    g, final = club_ratings._replay_one(_matches([
+        ("2020-08-01", 2020, "A", "B", 2, 0),
+        ("2020-08-08", 2020, "B", "C", 1, 1),
+        ("2020-08-15", 2020, "C", "A", 0, 3),
+        ("2020-08-22", 2020, "A", "B", 1, 2),
+    ]))
+    assert sum(final.values()) == pytest.approx(3 * club_ratings.START)
+
+
+def test_bigger_win_moves_more():
+    _, narrow = club_ratings._replay_one(_matches([("2020-08-01", 2020, "A", "B", 1, 0)]))
+    _, rout = club_ratings._replay_one(_matches([("2020-08-01", 2020, "A", "B", 5, 0)]))
+    assert rout["A"] > narrow["A"]
+
+
+def test_promoted_team_starts_below_average():
+    """A side appearing for the first time in season two is newly promoted and
+    must not inherit the 1500 default, or it is rated as mid-table on day one."""
+    g, _ = club_ratings._replay_one(_matches([
+        ("2020-08-01", 2020, "A", "B", 1, 0),
+        ("2021-08-01", 2021, "A", "NEW", 0, 0),
+    ]))
+    newcomer = g[g.season_start == 2021].away_elo.iat[0]
+    assert newcomer == pytest.approx(club_ratings.PROMOTED)
+    assert newcomer < club_ratings.START
+
+
+def test_continuing_team_regresses_toward_the_mean():
+    """Between seasons a strong side gives back part of its edge — without
+    this, one dominant season echoes forever."""
+    rows = [("2020-08-01", 2020, "A", "B", 5, 0)]
+    _, after_one = club_ratings._replay_one(_matches(rows))
+    strong = after_one["A"]
+
+    g, _ = club_ratings._replay_one(_matches(
+        rows + [("2021-08-01", 2021, "A", "B", 0, 0)]))
+    carried = g[g.season_start == 2021].home_elo.iat[0]
+
+    assert club_ratings.START < carried < strong
+    expected = club_ratings.START + club_ratings.CARRYOVER * (strong - club_ratings.START)
+    assert carried == pytest.approx(expected, abs=0.1)
+
+
+def test_elo_diff_carries_home_advantage():
+    g, _ = club_ratings._replay_one(_matches([("2020-08-01", 2020, "A", "B", 0, 0)]))
+    assert g.elo_diff.iat[0] == pytest.approx(60.0)   # E0 home_adv, equal sides
+
+
+def test_each_league_is_its_own_rating_pool():
+    """Our data has no cross-league fixtures, so a La Liga side and a Premier
+    League side share no scale — ratings must not be pooled."""
+    m = pd.concat([
+        _matches([("2020-08-01", 2020, "A", "B", 3, 0)], league="E0"),
+        _matches([("2020-08-01", 2020, "X", "Y", 3, 0)], league="SP1"),
+    ], ignore_index=True)
+    _, finals = club_ratings.add_ratings(m)
+    assert set(finals) == {"E0", "SP1"}
+    assert set(finals["E0"]) == {"A", "B"}
+    assert set(finals["SP1"]) == {"X", "Y"}
