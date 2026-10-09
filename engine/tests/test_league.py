@@ -749,3 +749,53 @@ def test_the_stall_that_happened_would_be_flagged():
 
 def test_a_normal_matchweek_gap_is_not_flagged():
     assert build_all.days_stale("2026-10-02", _date(2026, 10, 9)) <= build_all.STALE_AFTER_DAYS
+
+
+# --- Season calibration yardstick ------------------------------------------
+# season_calibration.py is how every change to the season forecast gets
+# judged. If it could see the future, it would flatter whatever it measured.
+
+import season_calibration as cal  # noqa: E402
+
+
+def _two_seasons():
+    return _matches([
+        ("2023-08-01", 2023, "A", "B", 2, 0),
+        ("2023-08-08", 2023, "B", "A", 1, 1),
+        ("2024-08-01", 2024, "A", "B", 0, 1),
+        ("2024-08-08", 2024, "B", "A", 3, 0),   # after the cutoff below
+    ])
+
+
+def test_calibration_ratings_never_see_past_the_cutoff():
+    """Change a result after the cutoff: the starting ratings must not move."""
+    league = _two_seasons()
+    season = league[league.season_start == 2024].reset_index(drop=True)
+    before = cal.ratings_at(league, season, n_played=1)
+
+    league.loc[3, ["home_goals", "away_goals"]] = [0, 9]
+    season = league[league.season_start == 2024].reset_index(drop=True)
+    assert cal.ratings_at(league, season, n_played=1) == before
+
+
+def test_calibration_ratings_do_use_games_before_the_cutoff():
+    """Guards the test above from passing because nothing is used at all."""
+    league = _two_seasons()
+    season = league[league.season_start == 2024].reset_index(drop=True)
+    before = cal.ratings_at(league, season, n_played=1)
+
+    league.loc[2, ["home_goals", "away_goals"]] = [9, 0]
+    season = league[league.season_start == 2024].reset_index(drop=True)
+    assert cal.ratings_at(league, season, n_played=1) != before
+
+
+def test_reliability_reports_overconfidence():
+    """Says 95% and is right half the time: 'actual' must read 0.5, not 0.95."""
+    p = np.array([0.95, 0.95, 0.05, 0.05])
+    hit = np.array([1, 0, 0, 0])
+    table = cal.reliability(p, hit)
+    top = table.loc[table.predicted > 0.9].iloc[0]
+    assert top.n == 2
+    assert top.predicted == pytest.approx(0.95)
+    assert top.actual == pytest.approx(0.5)
+    assert table.n.sum() == len(p)
