@@ -247,8 +247,16 @@ def build_league(code, target, frac_played=0.66, out_dir=OUT_DIR,
     table = [{"team": r.team, "exp_points": r.exp_points, "exp_rank": r.exp_rank}
              for r in fc.itertuples()]   # fc already sorted by exp_points
 
+    # When the newest RESULT is from, as opposed to when the build ran. The
+    # two drifted three weeks apart in October 2026 while football-data
+    # published nothing, and the site went on advertising the build time —
+    # technically true, and silent about forecasting from stale results.
+    done = season[season.played]
+    data_through = f"{done.date.max():%Y-%m-%d}" if len(done) else None
+
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "data_through": data_through,
         "model_version": MODEL_VERSION,
         "league": {"code": code, "slug": cfg.slug, "name": cfg.name, "country": cfg.country},
         "ratings": ratings_block,

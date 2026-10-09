@@ -702,3 +702,50 @@ def test_rest_days_are_capped():
     rest = pd.concat([f.home_rest, f.away_rest]).dropna()
     assert rest.max() <= 14
     assert (rest >= 0).all()
+
+
+# --- Data freshness -------------------------------------------------------
+# A build can succeed perfectly and still forecast from football that stopped
+# arriving weeks ago. In October 2026 football-data published nothing for
+# three weeks while the site kept stamping a fresh "last updated" on it.
+
+import build_all  # noqa: E402
+from datetime import date as _date  # noqa: E402
+
+
+def test_payload_says_how_fresh_the_results_are(built):
+    """generated_at is when the build ran; data_through is how recent the
+    football is. Conflating them is what let the site look live while it
+    was not."""
+    assert built["data_through"] is not None
+    played = [f for f in built["fixtures"] if "result" in f]
+    assert built["data_through"] == max(f["date"][:10] for f in played)
+
+
+def test_data_through_never_runs_ahead_of_the_build():
+    rest = build_league._remaining_fixtures(_part_season(), _CFG, 2)
+    assert rest.date.min() > _part_season().date.max()
+
+
+@pytest.mark.parametrize("through, today, expected", [
+    ("2026-10-09", _date(2026, 10, 9), 0),     # played today
+    ("2026-10-02", _date(2026, 10, 9), 7),     # a normal week
+    ("2026-09-20", _date(2026, 10, 9), 19),    # the real October stall
+])
+def test_days_stale_counts_from_the_last_result(through, today, expected):
+    assert build_all.days_stale(through, today) == expected
+
+
+def test_days_stale_handles_a_season_not_started():
+    assert build_all.days_stale(None) is None
+
+
+def test_the_stall_that_happened_would_be_flagged():
+    """19 days with no football must trip the threshold. An international
+    break is about 10, so the limit has to sit above that and below this."""
+    assert build_all.days_stale("2026-09-20", _date(2026, 10, 9)) > build_all.STALE_AFTER_DAYS
+    assert build_all.STALE_AFTER_DAYS > 10, "an international break must not trip it"
+
+
+def test_a_normal_matchweek_gap_is_not_flagged():
+    assert build_all.days_stale("2026-10-02", _date(2026, 10, 9)) <= build_all.STALE_AFTER_DAYS
