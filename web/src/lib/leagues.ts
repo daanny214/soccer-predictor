@@ -14,6 +14,11 @@ export const LEAGUE_SLUGS: string[] = LEAGUES.map((l) => l.slug);
 
 /** When the engine last rebuilt every league. */
 export const GENERATED_AT: string = index.generated_at;
+
+/** The newest RESULT behind the forecasts. Deliberately separate from
+ * GENERATED_AT: the engine can run daily while the data source publishes
+ * nothing, and showing only the build time makes that look like freshness. */
+export const DATA_THROUGH: string | undefined = index.data_through;
 export const MODEL_VERSION: string = index.model_version;
 
 const bySlug = new Map(LEAGUES.map((l) => [l.slug, l]));

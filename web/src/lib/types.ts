@@ -114,6 +114,10 @@ export interface LeagueInfo {
 
 export interface Predictions {
   generated_at: string;
+  /** Date of the newest RESULT behind these forecasts (YYYY-MM-DD).
+   * Distinct from generated_at, which is only when the engine last ran —
+   * the two drift apart whenever the data source stops publishing. */
+  data_through?: string;
   model_version: string;
   league?: LeagueInfo;
   ratings: Rating[];

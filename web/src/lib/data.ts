@@ -41,6 +41,8 @@ export interface LeagueData {
   /** Display name, e.g. "Premier League". */
   name: string;
   generatedAt: string;
+  /** Newest result behind the forecasts, not when the build ran. */
+  dataThrough?: string;
   modelVersion: string;
   ratings: Rating[];
   fixtures: Fixture[];
@@ -69,7 +71,9 @@ export interface LeagueData {
  * the same calendar day its displayed time shows. */
 function watDate(iso: string): string {
   if (iso.includes("T00:00:00")) return iso.slice(0, 10); // date-only fallback
-  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Africa/Lagos" });
+  return new Date(iso).toLocaleDateString("en-CA", {
+    timeZone: "Africa/Lagos",
+  });
 }
 
 function build(slug: string, league: LeagueInfo): LeagueData {
@@ -98,6 +102,7 @@ function build(slug: string, league: LeagueInfo): LeagueData {
     league,
     name: p.league?.name ?? league.name,
     generatedAt: p.generated_at,
+    dataThrough: p.data_through,
     modelVersion: p.model_version,
     ratings: p.ratings,
     fixtures: p.fixtures,

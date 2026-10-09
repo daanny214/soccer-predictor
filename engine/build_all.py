@@ -66,8 +66,13 @@ def build_all(target=None, frac=FRAC):
               f"through {payload['data_through']}   "
               f"Brier {payload['backtest']['brier']}")
 
+    # The newest result anywhere, so the site can state what the forecasts are
+    # actually built on next to when the build ran.
+    through = max((t for _, t in stale if t), default=None)
+
     (OUT_DIR / "index.json").write_text(json.dumps({
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "data_through": through,
         "model_version": payload["model_version"],
         "leagues": index,
     }, indent=2, ensure_ascii=False))

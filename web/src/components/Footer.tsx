@@ -1,15 +1,30 @@
 import Link from "next/link";
-import { Database, GitBranch, ShieldAlert } from "lucide-react";
+import { CalendarCheck, Database, GitBranch, ShieldAlert } from "lucide-react";
 import { LogoMark } from "./Logo";
 
 export function Footer({
   generatedAt,
+  dataThrough,
   modelVersion,
 }: {
   generatedAt: string;
+  /** Newest result behind the forecasts — not when the build ran. */
+  dataThrough?: string;
   modelVersion: string;
 }) {
-  const updated = new Date(generatedAt).toUTCString().replace(":00 GMT", " UTC");
+  const updated = new Date(generatedAt)
+    .toUTCString()
+    .replace(":00 GMT", " UTC");
+  // Shown as a date rather than "x days ago" on purpose: this page is static,
+  // so a countdown would freeze at whatever it said when the page was built.
+  const through =
+    dataThrough &&
+    new Date(`${dataThrough}T00:00:00Z`).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
   return (
     <footer className="mt-20 border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
@@ -39,6 +54,14 @@ export function Footer({
               Updated <span className="num">{updated}</span>
             </span>
           </div>
+          {through && (
+            <div className="flex items-center gap-2 text-mut">
+              <CalendarCheck size={14} className="text-dim" />
+              <span>
+                Results through <span className="num">{through}</span>
+              </span>
+            </div>
+          )}
           <p className="text-[12.5px] leading-relaxed text-dim">
             Match data:{" "}
             <a
@@ -57,8 +80,8 @@ export function Footer({
           <div className="flex items-start gap-2 text-mut">
             <ShieldAlert size={14} className="mt-0.5 shrink-0 text-dim" />
             <p className="leading-relaxed">
-              These are statistical estimates, not guarantees, and not
-              financial advice. 18+ only.{" "}
+              These are statistical estimates, not guarantees, and not financial
+              advice. 18+ only.{" "}
               <Link
                 href="/responsible"
                 className="underline decoration-line2 underline-offset-2 hover:text-ink"
