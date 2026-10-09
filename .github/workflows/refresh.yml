@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    # Pinned: GitHub moves ubuntu-latest to 26.04 on 19 Oct 2026. Upgrade on purpose, not by surprise.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
 
