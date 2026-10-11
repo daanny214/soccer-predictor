@@ -10,6 +10,23 @@ import {
 } from "lucide-react";
 import { requireLeagueData } from "@/lib/data";
 import { LEAGUES } from "@/lib/leagues";
+// Written by engine/season_calibration.py --write: past seasons replayed
+// exactly as the live forecast runs, scored against what really happened.
+import seasonCheck from "@/data/season-calibration.json";
+
+const SURE_LABELS = [
+  ["win_title", "title calls"],
+  ["top4", "top-four calls"],
+  ["relegation", "relegation calls"],
+] as const;
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+// The title band furthest off, so the page names its weakest spot itself
+// instead of carrying a hand-typed claim that goes stale on the next rerun.
+const weakest = seasonCheck.title_bands.reduce((a, b) =>
+  Math.abs(b.actual - b.predicted) > Math.abs(a.actual - a.predicted) ? b : a,
+);
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -137,6 +154,43 @@ export default function HowItWorksPage() {
               see the {LEAGUES[0].name} track record
             </Link>
             .
+          </p>
+          <p>
+            The season forecasts get the same treatment. We replayed{" "}
+            <span className="num text-ink">{seasonCheck.forecasts}</span>{" "}
+            forecasts across {seasonCheck.leagues} leagues and the{" "}
+            {seasonCheck.seasons} seasons, made from points as early as{" "}
+            {pct(seasonCheck.sure_early.cutoff)} of the way through, then
+            checked them against the final tables. When we said{" "}
+            {pct(seasonCheck.sure_threshold)} or more:
+          </p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {SURE_LABELS.map(([key, label]) => {
+              const t = seasonCheck.sure[key];
+              return (
+                <div
+                  key={key}
+                  className="rounded-lg border border-line bg-panel2 px-3 py-2.5 text-center"
+                >
+                  <div className="num text-[15px] font-bold text-pitch">
+                    {t.came_true} of {t.n}
+                  </div>
+                  <div className="text-[11px] text-dim">{label} came true</div>
+                </div>
+              );
+            })}
+          </div>
+          <p>
+            That includes{" "}
+            <span className="num text-ink">
+              {seasonCheck.sure_early.came_true} of {seasonCheck.sure_early.n}
+            </span>{" "}
+            title calls made only about seven games in. It is not perfect in the
+            middle: title chances we put between{" "}
+            {pct(weakest.from)} and {pct(weakest.to)} averaged{" "}
+            {pct(weakest.predicted)} and came true {pct(weakest.actual)}{" "}
+            of the time. Small samples at the top end too — so read this as &quot;no
+            sign of overconfidence&quot;, not a guarantee.
           </p>
         </Step>
 
