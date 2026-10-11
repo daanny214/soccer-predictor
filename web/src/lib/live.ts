@@ -136,19 +136,29 @@ export async function fetchLive(
   const code = ESPN_LEAGUE[leagueSlug];
   if (!code) return out;
 
-  // yesterday..tomorrow UTC: covers timezone spans and late finishes
+  // yesterday, today, tomorrow UTC: covers timezone spans and late finishes.
+  // One request per day — since Oct 2026 ESPN answers a date RANGE with
+  // HTTP 400, which silently blanked every live score. A day that fails is
+  // skipped rather than taking the other two down with it.
   const now = Date.now();
-  const from = yyyymmdd(new Date(now - 86_400_000));
-  const to = yyyymmdd(new Date(now + 86_400_000));
-  const url =
-    `https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/` +
-    `scoreboard?dates=${from}-${to}&limit=100`;
+  const days = [-1, 0, 1].map((d) => yyyymmdd(new Date(now + d * 86_400_000)));
+  const payloads = await Promise.all(
+    days.map(async (day) => {
+      try {
+        const resp = await fetch(
+          `https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/` +
+            `scoreboard?dates=${day}&limit=100`,
+          { cache: "no-store" },
+        );
+        return resp.ok ? await resp.json() : null;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  const events = payloads.flatMap((p) => p?.events ?? []);
 
-  const resp = await fetch(url, { cache: "no-store" });
-  if (!resp.ok) return out;
-  const payload = await resp.json();
-
-  for (const event of payload.events ?? []) {
+  for (const event of events) {
     const comp = event.competitions?.[0];
     if (!comp) continue;
     const sides: Record<string, { team: EspnTeam; score?: string }> = {};
