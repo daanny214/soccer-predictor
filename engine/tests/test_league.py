@@ -590,6 +590,11 @@ DATA_DIR = Path(__file__).parent.parent.parent / "web" / "src" / "data"
 @pytest.mark.parametrize("path", sorted(DATA_DIR.glob("*.json")))
 def test_committed_league_files_match_the_contract(path):
     payload = json.loads(path.read_text())
+    if path.name == "season-calibration.json":
+        assert {"seasons", "forecasts", "sure", "sure_early", "title_bands"} <= set(payload)
+        for t in [*payload["sure"].values(), payload["sure_early"]]:
+            assert 0 <= t["came_true"] <= t["n"]
+        return
     if path.name == "index.json":
         assert {"generated_at", "model_version", "leagues"} <= set(payload)
         for lg in payload["leagues"]:
@@ -865,3 +870,19 @@ def test_reliability_reports_overconfidence():
     assert top.predicted == pytest.approx(0.95)
     assert top.actual == pytest.approx(0.5)
     assert table.n.sum() == len(p)
+
+
+def test_calibration_summary_counts_sure_calls_honestly():
+    """The site quotes these numbers verbatim, so they must be exact counts."""
+    rows = pd.DataFrame({
+        "league": "E0", "season": 2024, "cutoff": cal.CUTOFFS[0],
+        "team": ["A", "B", "C", "D"],
+        "win_title": [0.95, 0.92, 0.03, 0.00], "won_title": [True, False, False, False],
+        "top4": [0.99, 0.99, 0.50, 0.10], "made_top4": [True, True, True, False],
+        "relegation": [0.0, 0.0, 0.2, 0.95], "relegated": [False, False, False, True],
+    })
+    s = cal.summary(rows)
+    assert s["sure"]["win_title"] == {"n": 2, "came_true": 1, "predicted": 0.935}
+    assert s["sure_early"]["n"] == 2 and s["sure_early"]["came_true"] == 1
+    assert s["sure"]["relegation"]["came_true"] == 1
+    assert s["forecasts"] == 1

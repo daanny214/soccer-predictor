@@ -14,7 +14,12 @@ Then every (team, market) probability is set against what really happened.
 
 Measure only — this changes nothing in the forecast. It is the yardstick for
 the calibration work: run it before and after any change to the simulation.
-    engine/.venv/bin/python engine/season_calibration.py
+    engine/.venv/bin/python engine/season_calibration.py           # report
+    engine/.venv/bin/python engine/season_calibration.py --write   # + site file
+
+--write saves the headline numbers to web/src/data/season-calibration.json
+for the How it works page. Not part of the daily build (it takes a minute and
+only changes when the model does) — rerun it after any change to the model.
 
 First reading (2026-10-09, 160 forecasts): NOT overconfident at the top end.
 Every title call at >= 90% came true (44 of 44), including 6 of 6 made only
@@ -22,6 +27,11 @@ Every title call at >= 90% came true (44 of 44), including 6 of 6 made only
 chances of 10-30% happen 13% against 18% predicted. Small samples at the top,
 so this says "no sign of a problem", not "proven calibrated".
 """
+
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -86,6 +96,36 @@ def forecast_rows(matches: pd.DataFrame, code: str, target: int,
 
 
 OUTCOME = {"win_title": "won_title", "top4": "made_top4", "relegation": "relegated"}
+SITE_FILE = Path(__file__).parent.parent / "web" / "src" / "data" / "season-calibration.json"
+SURE = 0.90          # what the site calls a "near-certain" call
+
+
+def summary(allf: pd.DataFrame) -> dict:
+    """The headline numbers the site publishes: how often near-certain calls
+    came true, overall and from early in the season, plus title-odds bands."""
+    def tally(rows, mkt):
+        return {"n": int(len(rows)), "came_true": int(rows[OUTCOME[mkt]].sum()),
+                "predicted": round(float(rows[mkt].mean()), 4) if len(rows) else None}
+
+    early = allf[allf.cutoff == min(CUTOFFS)]
+    p, hit = allf.win_title.to_numpy(), allf.won_title.to_numpy()
+    bands = reliability(p, hit, [.02, .10, .30, .50, .70, .90, 1.0])
+    return {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "seasons": f"{min(TARGETS)}/{(min(TARGETS)+1) % 100:02d}–"
+                   f"{max(TARGETS)}/{(max(TARGETS)+1) % 100:02d}",
+        "leagues": int(allf.league.nunique()),
+        "forecasts": int(len(allf.groupby(["league", "season", "cutoff"]))),
+        "cutoffs": list(CUTOFFS),
+        "sure_threshold": SURE,
+        "sure": {m: tally(allf[allf[m] >= SURE], m) for m in MARKETS},
+        "sure_early": {"cutoff": min(CUTOFFS),
+                       **tally(early[early.win_title >= SURE], "win_title")},
+        "title_bands": [{"from": round(float(b.left), 2), "to": round(float(b.right), 2), "n": int(r.n),
+                         "predicted": round(float(r.predicted), 4),
+                         "actual": round(float(r.actual), 4)}
+                        for b, r in bands.iterrows()],
+    }
 
 
 if __name__ == "__main__":
@@ -109,6 +149,10 @@ if __name__ == "__main__":
         brier = float(((p - hit) ** 2).mean())
         print(f"\n{mkt} — Brier {brier:.4f}")
         print(reliability(p, hit).to_string(float_format=lambda x: f"{x:.3f}"))
+
+    if "--write" in sys.argv:
+        SITE_FILE.write_text(json.dumps(summary(allf), indent=2, ensure_ascii=False) + "\n")
+        print(f"\nwrote {SITE_FILE}")
 
     # The headline: when the model is near-certain, how often is it right?
     print("\nsure things (p >= 0.90), by cutoff:")

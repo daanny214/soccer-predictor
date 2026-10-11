@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-10-11T19:39:01Z",
+  "seasons": "2021/22–2025/26",
+  "leagues": 8,
+  "forecasts": 160,
+  "cutoffs": [
+    0.18,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "sure_threshold": 0.9,
+  "sure": {
+    "win_title": {
+      "n": 44,
+      "came_true": 44,
+      "predicted": 0.9694
+    },
+    "top4": {
+      "n": 359,
+      "came_true": 351,
+      "predicted": 0.9833
+    },
+    "relegation": {
+      "n": 80,
+      "came_true": 77,
+      "predicted": 0.9682
+    }
+  },
+  "sure_early": {
+    "cutoff": 0.18,
+    "n": 6,
+    "came_true": 6,
+    "predicted": 0.9313
+  },
+  "title_bands": [
+    {
+      "from": 0.02,
+      "to": 0.1,
+      "n": 125,
+      "predicted": 0.0501,
+      "actual": 0.056
+    },
+    {
+      "from": 0.1,
+      "to": 0.3,
+      "n": 119,
+      "predicted": 0.1837,
+      "actual": 0.1345
+    },
+    {
+      "from": 0.3,
+      "to": 0.5,
+      "n": 56,
+      "predicted": 0.4021,
+      "actual": 0.4821
+    },
+    {
+      "from": 0.5,
+      "to": 0.7,
+      "n": 38,
+      "predicted": 0.6085,
+      "actual": 0.6316
+    },
+    {
+      "from": 0.7,
+      "to": 0.9,
+      "n": 52,
+      "predicted": 0.8036,
+      "actual": 0.8077
+    },
+    {
+      "from": 0.9,
+      "to": 1.0,
+      "n": 44,
+      "predicted": 0.9694,
+      "actual": 1.0
+    }
+  ]
+}
