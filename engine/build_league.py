@@ -3,7 +3,7 @@
 Wires the whole engine together for one league: current Elo ratings + form, a
 Dixon-Coles market model for every fixture (all the betting markets the site
 renders), and a Monte Carlo season forecast (title / top-4 / relegation). The
-output schema matches sample-predictions.json / docs/WEB_BUILD_PLAN.md.
+output schema matches docs/WEB_BUILD_PLAN.md and the files in web/src/data/.
 
 Demo build uses the latest season we have, forecast from a mid-season cutoff, so
 the artifact has played fixtures (with results), upcoming fixtures (with
