@@ -730,7 +730,7 @@ def test_data_through_never_runs_ahead_of_the_build():
 @pytest.mark.parametrize("through, today, expected", [
     ("2026-10-09", _date(2026, 10, 9), 0),     # played today
     ("2026-10-02", _date(2026, 10, 9), 7),     # a normal week
-    ("2026-09-20", _date(2026, 10, 9), 19),    # the real October stall
+    ("2026-09-20", _date(2026, 10, 9), 19),    # the October 2026 break
 ])
 def test_days_stale_counts_from_the_last_result(through, today, expected):
     assert build_all.days_stale(through, today) == expected
@@ -740,15 +740,81 @@ def test_days_stale_handles_a_season_not_started():
     assert build_all.days_stale(None) is None
 
 
-def test_the_stall_that_happened_would_be_flagged():
-    """19 days with no football must trip the threshold. An international
-    break is about 10, so the limit has to sit above that and below this."""
-    assert build_all.days_stale("2026-09-20", _date(2026, 10, 9)) > build_all.STALE_AFTER_DAYS
-    assert build_all.STALE_AFTER_DAYS > 10, "an international break must not trip it"
-
-
 def test_a_normal_matchweek_gap_is_not_flagged():
     assert build_all.days_stale("2026-10-02", _date(2026, 10, 9)) <= build_all.STALE_AFTER_DAYS
+
+
+# --- Freshness: behind, or just no football? -------------------------------
+# In October 2026 a 19-day gap was taken for a stalled source. It was an
+# international break. These pin the difference.
+
+from datetime import timedelta  # noqa: E402
+
+import freshness  # noqa: E402
+
+
+def _scoreboard(finished=0, scheduled=0):
+    done = {"status": {"type": {"completed": True}}}
+    todo = {"status": {"type": {"completed": False}}}
+    return {"events": [done] * finished + [todo] * scheduled}
+
+
+def test_a_break_with_no_football_is_not_behind():
+    """The October 2026 case: 19 days, nothing played anywhere -> healthy."""
+    n = freshness.missing_results("E0", "2026-09-20", _date(2026, 10, 9),
+                                  fetch=lambda url: _scoreboard())
+    assert n == 0
+    flagged = build_all.report_freshness(
+        [("E0", "Premier League", "2026-09-20")], _date(2026, 10, 9),
+        check=lambda *a: 0)
+    assert flagged == []
+
+
+def test_matches_espn_has_and_we_lack_are_flagged():
+    n = freshness.missing_results("E0", "2026-09-20", _date(2026, 10, 9),
+                                  fetch=lambda url: _scoreboard(finished=1))
+    assert n > 0
+    flagged = build_all.report_freshness(
+        [("E0", "Premier League", "2026-09-20")], _date(2026, 10, 9),
+        check=lambda *a: 3)
+    assert flagged == ["Premier League"]
+
+
+def test_only_finished_matches_count():
+    assert freshness.finished(_scoreboard(finished=2, scheduled=5)) == 2
+
+
+def test_recent_results_get_time_to_appear():
+    """football-data publishes twice a week. A match played yesterday that is
+    not in the file yet is normal, not a stall."""
+    asked = []
+    freshness.missing_results("E0", "2026-10-08", _date(2026, 10, 11),
+                              fetch=lambda url: asked.append(url) or _scoreboard(1))
+    assert asked == []
+    days = freshness.days_to_check("2026-10-01", _date(2026, 10, 11))
+    assert days[0] == _date(2026, 10, 2)
+    assert days[-1] == _date(2026, 10, 11) - timedelta(days=freshness.GRACE_DAYS)
+
+
+def test_espn_is_asked_one_day_at_a_time():
+    """ESPN rejects date ranges with HTTP 400 — every URL must be one day."""
+    asked = []
+    freshness.missing_results("SP1", "2026-09-20", _date(2026, 10, 9),
+                              fetch=lambda url: asked.append(url) or _scoreboard())
+    assert asked and all("esp.1" in u and "-" not in u.split("dates=")[1] for u in asked)
+
+
+def test_unreachable_espn_falls_back_to_counting_days():
+    assert freshness.missing_results("E0", "2026-09-20", _date(2026, 10, 9),
+                                     fetch=lambda url: None) is None
+    flagged = build_all.report_freshness(
+        [("E0", "Premier League", "2026-09-20"), ("SP1", "La Liga", "2026-10-05")],
+        _date(2026, 10, 9), check=lambda *a: None)
+    assert flagged == ["Premier League"]       # 19 days trips it, 4 does not
+
+
+def test_every_league_has_an_espn_feed():
+    assert set(freshness.ESPN) == set(LEAGUES)
 
 
 # --- Season calibration yardstick ------------------------------------------
