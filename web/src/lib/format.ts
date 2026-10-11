@@ -139,10 +139,27 @@ export const FIFA_CODES: Record<string, string> = {
   Panama: "PAN",
 };
 
-/** Badge text for a team: its FIFA code for national sides, otherwise the
- * first three letters of the club name ("Sp Lisbon" -> "SPL", not "SP "). */
+/** Clubs whose first three letters collide with a league rival — both
+ * Manchester clubs would otherwise read "MAN". Uses the codes fans know. */
+const CLUB_CODES: Record<string, string> = {
+  "Man City": "MCI",
+  "Man United": "MUN",
+  "Ath Madrid": "ATM",
+  "Ath Bilbao": "ATH",
+  Vallecano: "RAY",
+  Valencia: "VAL",
+  "Paris SG": "PSG",
+  "Paris FC": "PFC",
+  Estrela: "EAM",
+  Estoril: "EST",
+};
+
+/** Badge text for a team: its FIFA code for national sides, a fixed code for
+ * clubs that would clash, otherwise the first three letters of the club name
+ * ("Sp Lisbon" -> "SPL", not "SP "). */
 export function fifaCode(team: string): string {
   if (FIFA_CODES[team]) return FIFA_CODES[team];
+  if (CLUB_CODES[team]) return CLUB_CODES[team];
   const letters = team.normalize("NFD").replace(/[^a-zA-Z]/g, "");
   return (letters || team).slice(0, 3).toUpperCase();
 }
