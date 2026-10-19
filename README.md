@@ -88,6 +88,7 @@ has actually moved.
 |---|---|
 | `engine/leagues.py` | the eight leagues — size, relegation places, home advantage |
 | `engine/league_data.py` | download + clean football-data CSVs into one table |
+| `engine/elo.py` | the Elo formulas: win expectancy and goal-margin multiplier |
 | `engine/ratings.py` | per-league Elo replay (pre-match ratings, no leakage) |
 | `engine/match_model.py` | Elo diff -> expected goals -> Dixon-Coles scoreline matrix |
 | `engine/baseline.py` | fit the per-league Dixon-Coles market model |
@@ -99,9 +100,11 @@ has actually moved.
 | `engine/build_all.py` | build every league — the refresh entry point |
 | `web/` | Next.js site; reads `web/src/data/<slug>.json` |
 
-The World Cup engine this grew out of (`build.py`, `simulate.py`,
-`fixtures_2026.py`, `live_results.py`) is still present and still tested.
-`elo.py` and `match_model.py` are shared by both.
+Two files carried over from the 2026 World Cup engine this grew out of:
+`engine/elo.py` (the Elo formulas `ratings.py` uses) and
+`engine/match_model.py` (the Dixon-Coles goals model). The rest of the World
+Cup engine was removed in October 2026; it is in the git history if ever
+needed.
 
 ## Data
 

@@ -11,6 +11,11 @@ rules) all carried over.
 **Owner:** Daniel
 **Last updated:** 2026-06-11 — superseded 2026-09
 
+> **October 2026:** the World Cup code this describes (`build.py`,
+> `simulate.py`, `fixtures_2026.py`, `live_results.py`, `backtest.py`,
+> `evaluate.py` and the international-results loader in `elo.py`) has been
+> removed from the repo. It survives in git history before that change.
+
 ---
 
 ## 1. What this is (and what it is NOT)

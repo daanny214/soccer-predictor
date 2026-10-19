@@ -2,6 +2,11 @@
 
 **Status:** ✅ done — shipped September 2026. Kept as the record of what
 changed and why; it is history now, not a to-do list.
+
+> **October 2026:** the World Cup code this describes (`build.py`,
+> `simulate.py`, `fixtures_2026.py`, `live_results.py`, `backtest.py`,
+> `evaluate.py` and the international-results loader in `elo.py`) has been
+> removed from the repo. It survives in git history before that change.
 **Goal:** point the existing engine at a club league (Premier League, La Liga, etc.)
 and forecast the **final league table** instead of a knockout trophy.
 
