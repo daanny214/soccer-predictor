@@ -139,15 +139,3 @@ def recent_form(df: pd.DataFrame, teams: list[str], n: int = 5) -> dict[str, lis
         form[team] = results[::-1]
     return form
 
-
-if __name__ == "__main__":
-    df = load_results()
-    ratings, _ = replay(df)
-    from fixtures_2026 import ALL_TEAMS
-
-    table = sorted(
-        ((ratings.get(t, START_RATING), t) for t in ALL_TEAMS), reverse=True
-    )
-    print(f"{len(df)} matches replayed. 2026 WC teams by Elo:")
-    for i, (r, t) in enumerate(table, 1):
-        print(f"{i:2d}. {t:25s} {r:7.1f}")
