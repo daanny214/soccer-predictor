@@ -886,3 +886,57 @@ def test_calibration_summary_counts_sure_calls_honestly():
     assert s["sure_early"]["n"] == 2 and s["sure_early"]["came_true"] == 1
     assert s["sure"]["relegation"]["came_true"] == 1
     assert s["forecasts"] == 1
+
+
+# --- Club badges never clash within a league --------------------------------
+# The site badges a club with three letters (fifaCode in web/src/lib/format.ts):
+# a fixed code if it has one, else the first three letters of its name. In
+# October 2026 five pairs of league rivals shared a badge (both Manchester
+# clubs read MAN). This reads the site's own code lists, so a newly promoted
+# club that collides fails CI instead of quietly shipping.
+
+import re  # noqa: E402
+import unicodedata  # noqa: E402
+
+FORMAT_TS = Path(__file__).parent.parent.parent / "web" / "src" / "lib" / "format.ts"
+
+
+def _ts_codes(name: str) -> dict:
+    """The `name` Record from format.ts, parsed: {"Man City": "MCI", ...}."""
+    src = FORMAT_TS.read_text()
+    body = re.search(rf"{name}: Record<string, string> = \{{(.*?)\n\}};", src, re.S).group(1)
+    pairs = re.findall(r'^\s*(?:"([^"]+)"|(\w+)):\s*"([A-Z]{3})"', body, re.M)
+    return {quoted or bare: code for quoted, bare, code in pairs}
+
+
+def _badge(team: str, fixed: dict) -> str:
+    """Python twin of fifaCode()."""
+    if team in fixed:
+        return fixed[team]
+    letters = re.sub(r"[^a-zA-Z]", "", unicodedata.normalize("NFD", team))
+    return (letters or team)[:3].upper()
+
+
+@pytest.mark.skipif(not FORMAT_TS.exists(), reason="site source not present")
+def test_badge_code_lists_parse():
+    """Guards the test below: an unparsed list would make it pass vacuously."""
+    clubs = _ts_codes("CLUB_CODES")
+    assert clubs["Man City"] == "MCI" and clubs["Man United"] == "MUN"
+    assert len(_ts_codes("FIFA_CODES")) >= 40
+
+
+@pytest.mark.skipif(not FORMAT_TS.exists() or not DATA_DIR.exists(),
+                    reason="site source or data not present")
+def test_no_two_clubs_in_a_league_share_a_badge():
+    fixed = {**_ts_codes("FIFA_CODES"), **_ts_codes("CLUB_CODES")}
+    clashes = []
+    for path in sorted(DATA_DIR.glob("*.json")):
+        payload = json.loads(path.read_text())
+        if "ratings" not in payload:
+            continue
+        seen = {}
+        for team in (r["team"] for r in payload["ratings"]):
+            seen.setdefault(_badge(team, fixed), []).append(team)
+        clashes += [f"{path.stem}: {code} = {teams}" for code, teams in seen.items()
+                    if len(teams) > 1]
+    assert not clashes, "clubs share a badge — add them to CLUB_CODES:\n" + "\n".join(clashes)
