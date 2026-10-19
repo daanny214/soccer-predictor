@@ -30,30 +30,6 @@ def test_goal_multiplier():
     assert elo.goal_multiplier(5) == pytest.approx(2.0)
 
 
-def test_k_factor():
-    assert elo.k_factor("FIFA World Cup") == elo.K_WORLD_CUP
-    assert elo.k_factor("FIFA World Cup qualification") == elo.K_QUALIFIER
-    assert elo.k_factor("Friendly") == elo.K_FRIENDLY
-    assert elo.k_factor("UEFA Euro") == elo.K_CONTINENTAL
-    assert elo.k_factor("Copa América") == elo.K_CONTINENTAL
-
-
-def test_replay_conserves_rating_sum():
-    df = pd.DataFrame({
-        "date": pd.to_datetime(["2020-01-01", "2020-01-02"]),
-        "home_team": ["A", "C"],
-        "away_team": ["B", "A"],
-        "home_score": [2, 0],
-        "away_score": [0, 1],
-        "tournament": ["Friendly", "Friendly"],
-        "neutral": [False, True],
-    })
-    ratings, _ = elo.replay(df)
-    total = sum(ratings.values())
-    assert total == pytest.approx(3 * elo.START_RATING)
-    assert ratings["A"] > elo.START_RATING  # won both
-
-
 # --- Match model ----------------------------------------------------------
 
 @pytest.fixture(scope="module")

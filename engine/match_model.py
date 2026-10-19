@@ -1,9 +1,9 @@
 """Elo difference → expected goals → Dixon-Coles-corrected scoreline matrix.
 
-Two-step fit (PROJECT_SPEC.md §5.2):
+Two-step fit, once per league (baseline.fit_baselines):
 1. Poisson regression: log(λ_side) = a + b · (own_elo_adj − opp_elo_adj)/400,
-   fitted by MLE on the modern era. Symmetric — one (a, b) for both sides;
-   home advantage enters through the Elo adjustment, as in elo.py.
+   fitted by MLE. Symmetric — one (a, b) for both sides; home advantage
+   enters through the Elo adjustment.
 2. Dixon-Coles ρ: low-score correction fitted by scoreline MLE with λs fixed.
 
 predict() returns the full scoreline matrix plus the derived markets.
@@ -17,7 +17,6 @@ import pandas as pd
 from scipy.optimize import minimize, minimize_scalar
 
 MAX_GOALS = 10  # matrix is (MAX_GOALS+1) x (MAX_GOALS+1)
-TRAIN_FROM = "2002-01-01"  # modern era — pre-fit ratings are converged by then
 
 
 @dataclass
@@ -142,8 +141,8 @@ def _adjusted_diff(train: pd.DataFrame) -> np.ndarray:
 def fit(train: pd.DataFrame) -> MatchModel:
     """Fit (a, b) by Poisson MLE, then ρ by scoreline MLE.
 
-    train: per-match frame from elo.replay(collect_from=...) — pre-match
-    ratings, home_adv, and final score.
+    train: per-match frame from baseline._train_frame — pre-match ratings,
+    home_adv, and final score.
     """
     d = _adjusted_diff(train)
     hg = train["home_goals"].to_numpy(dtype=float)
@@ -178,18 +177,3 @@ def fit(train: pd.DataFrame) -> MatchModel:
     res_rho = minimize_scalar(nll_rho, bounds=(-0.3, 0.3), method="bounded")
     return MatchModel(a=float(a), b=float(b), rho=float(res_rho.x))
 
-
-if __name__ == "__main__":
-    import elo
-
-    df = elo.load_results()
-    _, train = elo.replay(df, collect_from=TRAIN_FROM)
-    model = fit(train)
-    print(f"fitted on {len(train)} matches: a={model.a:.4f} b={model.b:.4f} "
-          f"rho={model.rho:.4f}")
-    lam = model.expected_goals(0)
-    print(f"even match: λ={lam[0]:.2f} each")
-    for diff in (100, 200, 300, 400):
-        p = model.predict(diff)["probs"]
-        print(f"Elo diff +{diff}: home {p['home']:.1%}  draw {p['draw']:.1%}  "
-              f"away {p['away']:.1%}")
