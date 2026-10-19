@@ -1,0 +1,26 @@
+# Weekly update PRs for the engine, the site and the CI workflow.
+# Minor and patch bumps are grouped into one PR per ecosystem so the queue
+# stays readable; major versions arrive on their own, because those are the
+# ones that break things (web/ runs a non-standard Next.js — see web/AGENTS.md).
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /engine
+    schedule:
+      interval: weekly
+    groups:
+      engine-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    groups:
+      web-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
