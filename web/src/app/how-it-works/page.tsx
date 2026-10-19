@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  Cpu,
   Dices,
   FlaskConical,
   Goal,
@@ -195,8 +196,29 @@ export default function HowItWorksPage() {
         </Step>
 
         <Step
+          icon={<Cpu size={18} className="text-away" />}
+          title="5 · Which model you are looking at"
+        >
+          <p>
+            Every probability on this site comes from the statistical model in
+            steps 1–3, not the machine-learning one. Tested on more than 11,000
+            matches it had never seen, the ML model working from the same
+            information scored no better — more moving parts, no extra
+            accuracy.
+          </p>
+          <p>
+            Handed the bookmakers&apos; odds, the ML model does pull ahead, by
+            about 2%. But it gets there by learning from the bookmaker: it ends
+            up level with the market, which makes it the market&apos;s opinion
+            served back, not a second one. An independent read on the season
+            is the point of DannyStats, so the independent model is the one
+            that ships.
+          </p>
+        </Step>
+
+        <Step
           icon={<Scale size={18} className="text-mut" />}
-          title="5 · What this model knowingly leaves out"
+          title="6 · What this model knowingly leaves out"
         >
           <p>
             Injuries, suspensions, line-ups, manager changes, morale: none of it
@@ -210,7 +232,7 @@ export default function HowItWorksPage() {
 
         <Step
           icon={<ShieldAlert size={18} className="text-gold" />}
-          title="6 · What these numbers are for"
+          title="7 · What these numbers are for"
         >
           <p>
             Context, perspective, and honest expectation-setting — not picking
